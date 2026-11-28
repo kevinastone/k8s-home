@@ -10,8 +10,6 @@ resource "keycloak_realm" "homelab" {
   sso_session_max_lifespan             = "8760h"
   sso_session_idle_timeout_remember_me = "720h"
   sso_session_max_lifespan_remember_me = "8760h"
-  offline_session_idle_timeout         = "8760h"
-  offline_session_max_lifespan_enabled = false
 }
 
 resource "keycloak_ldap_user_federation" "lldap" {

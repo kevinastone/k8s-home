@@ -24,7 +24,6 @@ spec:
       idToken: IdToken-kc
     codeVerifierTTL: 2m
     csrfTokenTTL: 2m
-    defaultRefreshTokenTTL: 8760h
     denyRedirect:
       headers:
       - name: sec-fetch-mode
@@ -42,7 +41,6 @@ spec:
     - profile
     - email
     - groups
-    - offline_access
   jwt:
     providers:
     - name: keycloak
