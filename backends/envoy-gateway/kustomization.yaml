@@ -5,6 +5,7 @@ namespace: envoy
 resources:
 - envoy-proxy.yaml
 - http-route.yaml
+- oauth2-client.yaml
 - security-policy.yaml
 components:
 - ../../components/oidc-client

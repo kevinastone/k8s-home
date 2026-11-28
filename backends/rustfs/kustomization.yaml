@@ -6,6 +6,7 @@ resources:
 - helmrelease.yaml
 - gateway.yaml
 - http-route.yaml
+- oauth2-client.yaml
 - rustfs-root-secret.yaml
 - rustfs-kubernetes-store.yaml
 - prometheus-rule.yaml

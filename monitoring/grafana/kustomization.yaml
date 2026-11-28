@@ -5,6 +5,7 @@ namespace: grafana
 resources:
 - helmrelease.yaml
 - http-route.yaml
+- oauth2-client.yaml
 components:
 - ../../components/namespace
 - ../../components/goldilocks

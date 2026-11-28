@@ -1,0 +1,34 @@
+apiVersion: kaniop.rs/v1beta1
+kind: KanidmOAuth2Client
+metadata:
+  name: envoy-gateway
+spec:
+  kanidmRef:
+    name: kanidm
+    namespace: kanidm
+  displayname: Envoy Gateway
+  origin: https://envoy.k8s.kevinastone.com
+  redirectUrl:
+  - https://envoy.k8s.kevinastone.com/oauth2/callback
+  disableConsentPrompt: true
+  preferShortUsername: true
+  refreshTokenExpiry: 2592000
+  scopeMap:
+  - group: idm_all_persons
+    scopes:
+    - openid
+    - profile
+    - email
+  claimMap:
+  - name: roles
+    joinStrategy: array
+    valuesMap:
+    - group: admin
+      values:
+      - admin
+    - group: media
+      values:
+      - media
+  secretKeyAliases:
+    clientSecret:
+    - client-secret
