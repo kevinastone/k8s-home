@@ -17,9 +17,9 @@ spec:
       action: Allow
       principal:
         jwt:
-          provider: keycloak
+          provider: kanidm
           claims:
-          - name: groups
+          - name: roles
             valueType: StringArray
             values:
             - media

@@ -13,15 +13,17 @@ spec:
     allowCredentials: true
   oidc:
     provider:
-      issuer: https://sso.k8s.kevinastone.com/realms/homelab
+      issuer: https://idm.k8s.kevinastone.com/oauth2/openid/envoy-gateway
     clientID: envoy-gateway
     clientSecret:
-      name: oidc-client-secret
+      name: envoy-gateway-kanidm-oauth2-credentials
     redirectURL: https://envoy.k8s.kevinastone.com/oauth2/callback
     cookieDomain: k8s.kevinastone.com
     cookieNames:
-      suffix: kc
-      idToken: IdToken-kc
+      suffix: kd
+      idToken: IdToken-kd
+    # 1 year (in hours)
+    defaultRefreshTokenTTL: 8760h
     codeVerifierTTL: 2m
     csrfTokenTTL: 2m
     denyRedirect:
@@ -40,18 +42,18 @@ spec:
     - openid
     - profile
     - email
-    - groups
+    - offline_access
   jwt:
     providers:
-    - name: keycloak
-      issuer: https://sso.k8s.kevinastone.com/realms/homelab
+    - name: kanidm
+      issuer: https://idm.k8s.kevinastone.com/oauth2/openid/envoy-gateway
       audiences:
       - envoy-gateway
       remoteJWKS:
-        uri: https://sso.k8s.kevinastone.com/realms/homelab/protocol/openid-connect/certs
+        uri: https://idm.k8s.kevinastone.com/oauth2/openid/envoy-gateway/public_key.jwk
       extractFrom:
         cookies:
-        - IdToken-kc
+        - IdToken-kd
       claimToHeaders:
       - claim: preferred_username
         header: Remote-User
@@ -66,9 +68,9 @@ spec:
       action: Allow
       principal:
         jwt:
-          provider: keycloak
+          provider: kanidm
           claims:
-          - name: groups
+          - name: roles
             valueType: StringArray
             values:
             - admin
