@@ -17,6 +17,13 @@ spec:
   - idm.k8s.kevinastone.com
   rules:
   - backendRefs:
+    - name: kanidm-token-coalescer
+      port: 8080
+    matches:
+    - path:
+        type: Exact
+        value: /oauth2/token
+  - backendRefs:
     - name: kanidm
       port: 8443
     sessionPersistence:

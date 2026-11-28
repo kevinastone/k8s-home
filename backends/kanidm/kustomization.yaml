@@ -5,11 +5,17 @@ namespace: kanidm
 resources:
 - certificate.yaml
 - kanidm.yaml
+- helmrelease-token-coalescer.yaml
 - http-route.yaml
 - backup.yaml
 - groups.yaml
 - persons.yaml
+configMapGenerator:
+- name: kanidm-token-coalescer-config
+  files:
+  - resources/nginx.conf
 components:
+- ../../components/kustomizeconfig
 - ../../components/rustfs-bucket
 patches:
 - target:

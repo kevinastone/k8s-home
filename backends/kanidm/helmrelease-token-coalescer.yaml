@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/refs/heads/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: kanidm-token-coalescer
+spec:
+  interval: 5m
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+    namespace: flux-system
+  values:
+    controllers:
+      main:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        replicas: 1
+        strategy: RollingUpdate
+        containers:
+          main:
+            image:
+              repository: docker.io/nginx/nginx-unprivileged
+              tag: 1.31.10-alpine-slim@sha256:f4afc48254dc77ea692ec6979d220e5b1176331c636a4d51c502ffdded6789bd
+            command:
+            - nginx
+            - -e
+            - stderr
+            - -g
+            - daemon off;
+            ports:
+            - containerPort: &httpPort 8080
+              name: http
+            probes:
+              liveness: &probes
+                enabled: true
+                type: HTTP
+                path: /healthz
+                port: http
+              readiness: *probes
+              startup: *probes
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop:
+                - ALL
+            resources:
+              requests:
+                cpu: 10m
+                memory: 16Mi
+              limits:
+                memory: 64Mi
+    defaultPodOptions:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
+    service:
+      main:
+        controller: main
+        ports:
+          http:
+            port: *httpPort
+            targetPort: http
+    persistence:
+      config:
+        type: configMap
+        name: kanidm-token-coalescer-config # overriden by kustomizeconfig
+        globalMounts:
+        - path: /etc/nginx/nginx.conf
+          subPath: nginx.conf
+          readOnly: true
+      ca:
+        type: configMap
+        name: kanidm-ca
+        globalMounts:
+        - path: /etc/nginx/kanidm-ca
+          readOnly: true
+      cache:
+        type: emptyDir
+        medium: Memory
+        sizeLimit: 16Mi
+        globalMounts:
+        - path: /var/cache/nginx
+      tmp:
+        type: emptyDir
+        medium: Memory
+        sizeLimit: 16Mi
+        globalMounts:
+        - path: /tmp
