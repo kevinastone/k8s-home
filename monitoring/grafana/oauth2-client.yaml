@@ -12,13 +12,15 @@ spec:
   - https://grafana.k8s.kevinastone.com/login/generic_oauth
   disableConsentPrompt: true
   preferShortUsername: true
-  refreshTokenExpiry: 2592000
+  # 1 year (in seconds)
+  refreshTokenExpiry: 31536000
   scopeMap:
   - group: idm_all_persons
     scopes:
     - openid
     - profile
     - email
+    - offline_access
   claimMap:
   - name: roles
     joinStrategy: array

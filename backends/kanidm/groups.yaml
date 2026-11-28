@@ -1,6 +1,18 @@
 apiVersion: kaniop.rs/v1beta1
 kind: KanidmGroup
 metadata:
+  name: all-persons
+spec:
+  kanidmRef:
+    name: kanidm
+  kanidmName: idm_all_persons
+  accountPolicy:
+    # 1 year (in seconds)
+    authSessionExpiry: 31536000
+---
+apiVersion: kaniop.rs/v1beta1
+kind: KanidmGroup
+metadata:
   name: admins
 spec:
   kanidmRef:

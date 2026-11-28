@@ -32,6 +32,7 @@ spec:
             - {{ (index . "email") | quote }}
             {{- end }}
           credentialBootstrapDelivery: event
+          # 24 hours (in seconds; Kanidm's maximum reset token TTL)
           credentialsTokenTtl: 86400
   dataFrom:
   - extract:
