@@ -44,12 +44,13 @@ Once an account has credentials enrolled, `kaniop` stops generating bootstrap to
 kubectl get secret -n kanidm kanidm-admin-passwords \
   -o jsonpath='{.data.idm_admin}' | base64 -d && echo
 
-# Exec into kanidm-default-0 to authenticate and issue a reset token
-kubectl exec -it -n kanidm kanidm-default-0 -c kanidm -- sh -c '
-  kanidm login -H https://localhost:8443 --accept-invalid-certs -D idm_admin &&
-  kanidm person credential create-reset-token -H https://localhost:8443 --accept-invalid-certs kstone
-'
+# Authenticate via the Kanidm CLI and issue a 24h reset token
+nix run nixpkgs#kanidm_1_9 -- login -H https://idm.k8s.kevinastone.com -D idm_admin
+nix run nixpkgs#kanidm_1_9 -- person credential create-reset-token \
+  -H https://idm.k8s.kevinastone.com -D idm_admin --ttl 86400 kstone
 ```
+
+*(Note on Safari + 1Password passkeys: ensure `https://idm.k8s.kevinastone.com` is in the **#1 website slot** on the 1Password Login item so macOS's `ASCredentialIdentityStore` indexes it for AutoFill.)*
 
 Open `https://idm.k8s.kevinastone.com/ui/reset` and enter the printed reset token (or open the printed reset link directly) to register a replacement passkey.
 

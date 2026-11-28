@@ -10,8 +10,6 @@ resources:
 - dragonfly
 - envoy-gateway
 - kanidm
-- keycloak
-- ldap
 - mqtt
 - one-password
 - postgres

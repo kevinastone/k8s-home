@@ -28,7 +28,8 @@ flowchart TD
             Tofu["tofu-controller (OpenTofu / Terraform)"]
         end
 
-        subgraph Security ["Secrets & Policy"]
+        subgraph Security ["Identity, Secrets & Policy"]
+            Kanidm["Kanidm + kaniop (OIDC / Passkeys)"]
             ESO["External Secrets Operator"]
             SOPS["SOPS (age encryption)"]
         end
@@ -86,8 +87,9 @@ ______________________________________________________________________
 - **Infrastructure as Code**: [tofu-controller](https://github.com/flux-iac/tofu-controller) managing OpenTofu/Terraform infrastructure modules (e.g. S3 buckets, cloud configs).
 - **Automated Updates**: [Renovate](https://github.com/renovatebot/renovate) with custom regex managers and automated digest pinning.
 
-### Secrets Management
+### Identity & Secrets Management
 
+- **Identity & SSO**: [Kanidm](https://kanidm.com/) managed declaratively via the [kaniop](https://github.com/pando85/kaniop) operator (`Kanidm`, `KanidmGroup`, `KanidmPersonAccount`, `KanidmOAuth2Client`) providing OIDC and WebAuthn/Passkey authentication.
 - **Primary (Runtime Secrets)**: [External Secrets Operator](https://external-secrets.io/) fetching secrets directly from **1Password** via the 1Password SDK / Connect `ClusterSecretStore`.
 - **Bootstrap Secrets**: [SOPS](https://github.com/getsops/sops) with `age` encryption for cluster bootstrap tokens (1Password credentials, Flux webhooks).
 
@@ -118,7 +120,7 @@ The deployment flow is defined by the top-level Flux `Kustomization` manifests:
 ├── crds/           # Custom Resource Definitions & CRD controllers
 ├── system/         # Core infrastructure (Cilium, Envoy Gateway, Storage, Cert-Manager)
 ├── monitoring/     # Observability stack (VictoriaMetrics, VictoriaLogs, Grafana, Alerting Rules, Vector)
-├── backends/       # Foundational shared services (DNS, Authelia, ClickHouse, LDAP, MQTT, RustFS)
+├── backends/       # Foundational shared services (DNS, Kanidm, ClickHouse, MQTT, RustFS)
 ├── media/          # Media stack (Radarr, Sonarr, Prowlarr, SABnzbd, qBittorrent, Transcoder)
 ├── apps/           # User-facing applications (Homepage, Zigbee2MQTT, Web & IoT services)
 ├── cue/
