@@ -61,6 +61,18 @@
       "autoReplaceStringTemplate": "imageName: {{{depName}}}:{{{newValue}}}{{#if newDigest}}@{{{newDigest}}}{{/if}}",
       "datasourceTemplate": "docker"
     },
+    {
+      "customType": "regex",
+      "description": "Track Kanidm cluster images",
+      "managerFilePatterns": [
+        "/(^|/)kanidm\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "image:\\s*[\"']?(?<depName>[^\\s\"':@]+):(?<currentValue>[^\\s\"':@]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?[\"']?"
+      ],
+      "autoReplaceStringTemplate": "image: {{{depName}}}:{{{newValue}}}{{#if newDigest}}@{{{newDigest}}}{{/if}}",
+      "datasourceTemplate": "docker"
+    },
     // Temporary workaround until https://github.com/renovatebot/renovate/pull/47438 lands
     {
       "customType": "regex",

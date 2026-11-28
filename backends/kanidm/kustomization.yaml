@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: kanidm
+resources:
+- certificate.yaml
+- kanidm.yaml
+- http-route.yaml
+- backup.yaml
+- groups.yaml
+- persons.yaml
+components:
+- ../../components/namespace
+- ../../components/goldilocks
+- ../../components/rustfs-bucket
+patches:
+- target:
+    group: external-secrets.io
+    version: v1
+    kind: ExternalSecret
+    name: s3-creds
+  patch: |-
+    - op: replace
+      path: /spec/target/template/data/AWS_ACCESS_KEY_ID
+      value: kanidm

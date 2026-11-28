@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/gateway.networking.k8s.io/httproute_v1.json
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: kanidm
+  annotations:
+    gethomepage.dev/enabled: "true"
+    gethomepage.dev/group: Servers
+    gethomepage.dev/icon: /assets/icons/svg/kanidm.svg
+    gethomepage.dev/name: Kanidm
+spec:
+  parentRefs:
+  - name: public-gateway
+    namespace: envoy
+    sectionName: https
+  hostnames:
+  - idm.k8s.kevinastone.com
+  rules:
+  - backendRefs:
+    - name: kanidm
+      port: 8443
+    sessionPersistence:
+      sessionName: kanidm_session
+      type: Cookie
+      cookieConfig:
+        lifetimeType: Session
+    matches:
+    - path:
+        type: PathPrefix
+        value: /
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: BackendTLSPolicy
+metadata:
+  name: kanidm
+spec:
+  targetRefs:
+  - group: ""
+    kind: Service
+    name: kanidm
+    sectionName: https
+  validation:
+    hostname: idm.k8s.kevinastone.com
+    wellKnownCaCertificates: System

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/external-secrets.io/externalsecret_v1.json
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: kstone
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: one-password
+  target:
+    name: kstone
+    creationPolicy: Owner
+    manifest:
+      apiVersion: kaniop.rs/v1beta1
+      kind: KanidmPersonAccount
+    template:
+      engineVersion: v2
+      templateFrom:
+      - target: spec
+        literal: |
+          kanidmRef:
+            name: kanidm
+          kanidmName: {{ .username | quote }}
+          personAttributes:
+            displayname: {{ (default .username (index . "display_name")) | quote }}
+            {{- if index . "email" }}
+            mail:
+            - {{ (index . "email") | quote }}
+            {{- end }}
+          credentialsTokenTtl: 86400
+  dataFrom:
+  - extract:
+      key: Home LDAP

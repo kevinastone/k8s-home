@@ -11,6 +11,7 @@ resources:
 - envoy-gateway
 - external-secrets
 - flux-operator
+- kaniop
 - kopiur
 - node-feature-discovery
 - postgres

@@ -1,0 +1,21 @@
+apiVersion: kaniop.rs/v1beta1
+kind: KanidmGroup
+metadata:
+  name: admin
+spec:
+  kanidmRef:
+    name: kanidm
+  description: Homelab administrators
+  members:
+  - kstone
+---
+apiVersion: kaniop.rs/v1beta1
+kind: KanidmGroup
+metadata:
+  name: media
+spec:
+  kanidmRef:
+    name: kanidm
+  description: Media stack users
+  members:
+  - kstone

@@ -9,6 +9,7 @@ resources:
 - dns
 - dragonfly
 - envoy-gateway
+- kanidm
 - keycloak
 - ldap
 - mqtt
