@@ -15,7 +15,7 @@ spec:
   preferShortUsername: true
   refreshTokenExpiry: 2592000
   scopeMap:
-  - group: admin
+  - group: admins
     scopes:
     - openid
     - profile

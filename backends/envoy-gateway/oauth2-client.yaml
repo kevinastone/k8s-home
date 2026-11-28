@@ -23,7 +23,7 @@ spec:
   - name: roles
     joinStrategy: array
     valuesMap:
-    - group: admin
+    - group: admins
       values:
       - admin
     - group: media

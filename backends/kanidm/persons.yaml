@@ -4,7 +4,7 @@ kind: ExternalSecret
 metadata:
   name: kstone
 spec:
-  refreshInterval: 1h
+  refreshPolicy: OnChange
   secretStoreRef:
     kind: ClusterSecretStore
     name: one-password
@@ -16,6 +16,9 @@ spec:
       kind: KanidmPersonAccount
     template:
       engineVersion: v2
+      metadata:
+        finalizers:
+        - kanidmpersonsaccounts.kaniop.rs/finalizer
       templateFrom:
       - target: spec
         literal: |
@@ -28,6 +31,7 @@ spec:
             mail:
             - {{ (index . "email") | quote }}
             {{- end }}
+          credentialBootstrapDelivery: event
           credentialsTokenTtl: 86400
   dataFrom:
   - extract:
