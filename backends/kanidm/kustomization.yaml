@@ -10,8 +10,6 @@ resources:
 - groups.yaml
 - persons.yaml
 components:
-- ../../components/namespace
-- ../../components/goldilocks
 - ../../components/rustfs-bucket
 patches:
 - target:
