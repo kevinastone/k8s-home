@@ -28,6 +28,7 @@
             },
             "fieldConfig": {
                 "defaults": {
+                    "displayName": "${__field.labels.host}",
                     "unit": "celsius",
                     "mappings": [],
                     "custom": {
@@ -79,6 +80,7 @@
             },
             "fieldConfig": {
                 "defaults": {
+                    "displayName": "${__field.labels.host}",
                     "unit": "percent",
                     "mappings": [],
                     "custom": {
@@ -130,6 +132,7 @@
             },
             "fieldConfig": {
                 "defaults": {
+                    "displayName": "${__field.labels.host}",
                     "mappings": [],
                     "custom": {
                         "drawStyle": "line",
@@ -180,6 +183,7 @@
             },
             "fieldConfig": {
                 "defaults": {
+                    "displayName": "${__field.labels.host}",
                     "mappings": [],
                     "custom": {
                         "drawStyle": "line",
@@ -230,6 +234,7 @@
             },
             "fieldConfig": {
                 "defaults": {
+                    "displayName": "${__field.labels.host}",
                     "unit": "percent",
                     "min": 0,
                     "max": 100,

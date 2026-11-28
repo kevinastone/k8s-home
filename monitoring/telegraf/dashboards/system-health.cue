@@ -11,9 +11,12 @@ let _clickhouseDS = {type: "grafana-clickhouse-datasource", uid: "clickhouse"}
 #HealthTimeseries: grafana.#TimeSeriesPanel & {
 	datasource: _clickhouseDS
 	options: legend: showLegend: true
-	fieldConfig: defaults: custom: {
-		spanNulls:   div(time.ParseDuration("1h"), time.Millisecond)
-		fillOpacity: 0
+	fieldConfig: defaults: {
+		displayName: "${__field.labels.host}"
+		custom: {
+			spanNulls:   div(time.ParseDuration("1h"), time.Millisecond)
+			fillOpacity: 0
+		}
 	}
 }
 
@@ -103,9 +106,10 @@ let diskGauge = grafana.#GaugePanel & {
 	datasource: _clickhouseDS
 	gridPos: h: 7
 	fieldConfig: defaults: {
-		unit: "percent"
-		min:  0
-		max:  100
+		displayName: "${__field.labels.host}"
+		unit:        "percent"
+		min:         0
+		max:         100
 		thresholds: {
 			mode: "absolute"
 			steps: [
