@@ -42,4 +42,7 @@ spec:
     sectionName: https
   validation:
     hostname: idm.k8s.kevinastone.com
-    wellKnownCACertificates: System
+    caCertificateRefs:
+    - group: ""
+      kind: ConfigMap
+      name: kanidm-ca
