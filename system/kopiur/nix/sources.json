@@ -1,0 +1,21 @@
+{
+  "version": "0.11.2",
+  "platforms": {
+    "x86_64-linux": {
+      "asset": "linux_amd64",
+      "hash": "sha256-eFqoCbUZE8hLJStdgr2M3sWL1688R8WUb2KyRCHx1bA="
+    },
+    "aarch64-linux": {
+      "asset": "linux_arm64",
+      "hash": "sha256-d7HE3mHWmAb7Md7hzQ8wItokKUFGIAlH57R8PjHUWjk="
+    },
+    "x86_64-darwin": {
+      "asset": "darwin_amd64",
+      "hash": "sha256-MA799tgJpMaEwgvZVRHVPKu5rYOgoeYA8+gdeHy7wGI="
+    },
+    "aarch64-darwin": {
+      "asset": "darwin_arm64",
+      "hash": "sha256-ISsxEvzez1F/+aYAOcTS/fajRUM4JB4CqBBSA8sp2dg="
+    }
+  }
+}

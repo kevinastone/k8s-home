@@ -39,6 +39,7 @@
         ./media/transcoder
         ./monitoring/grafana
         ./monitoring/vector
+        ./system/kopiur
       ];
 
       perSystem =
