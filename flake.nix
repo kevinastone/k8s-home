@@ -29,6 +29,7 @@
         inputs.treefmt-nix.flakeModule
         ./nix/treefmt.nix
         ./nix/devshell.nix
+        ./nix/k9s
         ./nix/tofu.nix
         ./.github
         ./apps/home-monitoring
