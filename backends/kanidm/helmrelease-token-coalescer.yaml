@@ -20,7 +20,7 @@ spec:
           main:
             image:
               repository: ghcr.io/kevinastone/oauth2-refresh-coalescer
-              tag: main@sha256:ddf8eca01757d03d645697cc4d4a07ddb67d1b8bfe4c9221724dcce11ea8610b
+              tag: main@sha256:545b2fdbbf364a0465495d2184f91bb5eedf204849d858ad098b2b053c59ef77
             env:
               LISTEN_ADDR: 0.0.0.0:8080
               UPSTREAM_URL: https://kanidm.kanidm.svc.cluster.local:8443
