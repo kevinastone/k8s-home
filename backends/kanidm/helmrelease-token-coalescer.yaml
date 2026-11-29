@@ -20,13 +20,13 @@ spec:
           main:
             image:
               repository: ghcr.io/kevinastone/oauth2-refresh-coalescer
-              tag: main@sha256:622912cc6e437ff48f70aea922aa4ebefaf60ee40771cf25c0c39af9f4ff4de8
+              tag: main@sha256:ddf8eca01757d03d645697cc4d4a07ddb67d1b8bfe4c9221724dcce11ea8610b
             env:
               LISTEN_ADDR: 0.0.0.0:8080
               UPSTREAM_URL: https://kanidm.kanidm.svc.cluster.local:8443
               UPSTREAM_HOST: idm.k8s.kevinastone.com
               CA_CERT_PATH: /etc/kanidm-ca/ca.crt
-              CACHE_TTL_SECS: "10"
+              CACHE_TTL: "10s"
               RUST_LOG: info
             ports:
             - containerPort: &httpPort 8080
