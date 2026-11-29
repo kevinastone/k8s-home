@@ -19,8 +19,15 @@ spec:
         containers:
           main:
             image:
-              repository: docker.io/nginx/nginx-unprivileged
-              tag: 1.31.10-alpine-slim@sha256:f4afc48254dc77ea692ec6979d220e5b1176331c636a4d51c502ffdded6789bd
+              repository: ghcr.io/kevinastone/oauth2-refresh-coalescer
+              tag: main@sha256:dbcb95e3ca3d5655bbd3e8247e5e7dfce56eea1bce919aca1f3a443e9b6fd1e8
+            env:
+              LISTEN_ADDR: 0.0.0.0:8080
+              UPSTREAM_URL: https://kanidm.kanidm.svc.cluster.local:8443
+              UPSTREAM_HOST: idm.k8s.kevinastone.com
+              CA_CERT_PATH: /etc/kanidm-ca/ca.crt
+              CACHE_TTL_SECS: "10"
+              RUST_LOG: info
             ports:
             - containerPort: &httpPort 8080
               name: http
@@ -40,7 +47,7 @@ spec:
                 - ALL
             resources:
               requests:
-                cpu: 10m
+                cpu: 5m
                 memory: 16Mi
               limits:
                 memory: 64Mi
@@ -48,8 +55,8 @@ spec:
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
-        runAsUser: 101
-        runAsGroup: 101
+        runAsUser: 65532
+        runAsGroup: 65532
         seccompProfile:
           type: RuntimeDefault
     service:
@@ -60,27 +67,9 @@ spec:
             port: *httpPort
             targetPort: http
     persistence:
-      config:
-        type: configMap
-        name: kanidm-token-coalescer-config # overriden by kustomizeconfig
-        globalMounts:
-        - path: /etc/nginx/conf.d
-          readOnly: true
       ca:
         type: configMap
         name: kanidm-ca
         globalMounts:
-        - path: /etc/nginx/kanidm-ca
+        - path: /etc/kanidm-ca
           readOnly: true
-      cache:
-        type: emptyDir
-        medium: Memory
-        sizeLimit: 16Mi
-        globalMounts:
-        - path: /var/cache/nginx
-      tmp:
-        type: emptyDir
-        medium: Memory
-        sizeLimit: 16Mi
-        globalMounts:
-        - path: /tmp

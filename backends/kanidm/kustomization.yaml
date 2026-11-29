@@ -10,12 +10,7 @@ resources:
 - backup.yaml
 - groups.yaml
 - persons.yaml
-configMapGenerator:
-- name: kanidm-token-coalescer-config
-  files:
-  - resources/default.conf
 components:
-- ../../components/kustomizeconfig
 - ../../components/rustfs-bucket
 patches:
 - target:
