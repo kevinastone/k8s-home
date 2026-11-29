@@ -6,6 +6,7 @@ metadata:
   annotations:
     gethomepage.dev/enabled: "true"
     gethomepage.dev/group: Servers
+    gethomepage.dev/href: https://idm.k8s.kevinastone.com
     gethomepage.dev/icon: /assets/icons/svg/kanidm.svg
     gethomepage.dev/name: Kanidm
 spec:
