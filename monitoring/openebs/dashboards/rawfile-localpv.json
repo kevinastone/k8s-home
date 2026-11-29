@@ -22,24 +22,23 @@
             "title": "Overview"
         },
         {
-            "type": "stat",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "unit": "bytes",
                     "mappings": [],
                     "thresholds": {
                         "mode": "absolute",
                         "steps": [
                             {
-                                "color": "blue",
-                                "value": null
+                                "value": null,
+                                "color": "blue"
                             }
                         ]
-                    }
+                    },
+                    "unit": "bytes"
                 },
                 "overrides": []
             },
@@ -74,27 +73,27 @@
                     "instant": false
                 }
             ],
-            "title": "Total Pool Capacity"
+            "title": "Total Pool Capacity",
+            "type": "stat"
         },
         {
-            "type": "stat",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "unit": "bytes",
                     "mappings": [],
                     "thresholds": {
                         "mode": "absolute",
                         "steps": [
                             {
-                                "color": "green",
-                                "value": null
+                                "value": null,
+                                "color": "green"
                             }
                         ]
-                    }
+                    },
+                    "unit": "bytes"
                 },
                 "overrides": []
             },
@@ -129,27 +128,27 @@
                     "instant": false
                 }
             ],
-            "title": "Pool Free Space"
+            "title": "Pool Free Space",
+            "type": "stat"
         },
         {
-            "type": "stat",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "unit": "bytes",
                     "mappings": [],
                     "thresholds": {
                         "mode": "absolute",
                         "steps": [
                             {
-                                "color": "purple",
-                                "value": null
+                                "value": null,
+                                "color": "purple"
                             }
                         ]
-                    }
+                    },
+                    "unit": "bytes"
                 },
                 "overrides": []
             },
@@ -184,27 +183,27 @@
                     "instant": false
                 }
             ],
-            "title": "Logical Allocated"
+            "title": "Logical Allocated",
+            "type": "stat"
         },
         {
-            "type": "stat",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "unit": "bytes",
                     "mappings": [],
                     "thresholds": {
                         "mode": "absolute",
                         "steps": [
                             {
-                                "color": "orange",
-                                "value": null
+                                "value": null,
+                                "color": "orange"
                             }
                         ]
-                    }
+                    },
+                    "unit": "bytes"
                 },
                 "overrides": []
             },
@@ -239,7 +238,8 @@
                     "instant": false
                 }
             ],
-            "title": "Physical Used (Host Disk)"
+            "title": "Physical Used (Host Disk)",
+            "type": "stat"
         },
         {
             "type": "row",
@@ -255,34 +255,33 @@
             "title": "Pool Utilization"
         },
         {
-            "type": "gauge",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "unit": "percent",
-                    "min": 0,
-                    "max": 100,
                     "mappings": [],
+                    "max": 100,
+                    "min": 0,
                     "thresholds": {
                         "mode": "absolute",
                         "steps": [
                             {
-                                "color": "green",
-                                "value": null
+                                "value": null,
+                                "color": "green"
                             },
                             {
-                                "color": "yellow",
-                                "value": 70
+                                "value": 70,
+                                "color": "yellow"
                             },
                             {
-                                "color": "red",
-                                "value": 85
+                                "value": 85,
+                                "color": "red"
                             }
                         ]
-                    }
+                    },
+                    "unit": "percent"
                 },
                 "overrides": []
             },
@@ -321,36 +320,36 @@
                     "instant": false
                 }
             ],
-            "title": "Pool Space Used %"
+            "title": "Pool Space Used %",
+            "type": "gauge"
         },
         {
-            "type": "gauge",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "unit": "percent",
-                    "min": 0,
                     "mappings": [],
+                    "min": 0,
                     "thresholds": {
                         "mode": "absolute",
                         "steps": [
                             {
-                                "color": "green",
-                                "value": null
+                                "value": null,
+                                "color": "green"
                             },
                             {
-                                "color": "yellow",
-                                "value": 80
+                                "value": 80,
+                                "color": "yellow"
                             },
                             {
-                                "color": "red",
-                                "value": 100
+                                "value": 100,
+                                "color": "red"
                             }
                         ]
-                    }
+                    },
+                    "unit": "percent"
                 },
                 "overrides": []
             },
@@ -389,27 +388,27 @@
                     "instant": false
                 }
             ],
-            "title": "Physical vs Logical Used %"
+            "title": "Physical vs Logical Used %",
+            "type": "gauge"
         },
         {
-            "type": "stat",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "unit": "none",
                     "mappings": [],
                     "thresholds": {
                         "mode": "absolute",
                         "steps": [
                             {
-                                "color": "green",
-                                "value": null
+                                "value": null,
+                                "color": "green"
                             }
                         ]
-                    }
+                    },
+                    "unit": "none"
                 },
                 "overrides": []
             },
@@ -444,24 +443,24 @@
                     "instant": false
                 }
             ],
-            "title": "Total Volumes"
+            "title": "Total Volumes",
+            "type": "stat"
         },
         {
-            "type": "timeseries",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "unit": "bytes",
-                    "mappings": [],
                     "custom": {
                         "drawStyle": "line",
                         "lineInterpolation": "smooth",
                         "spanNulls": true,
                         "fillOpacity": 10
-                    }
+                    },
+                    "mappings": [],
+                    "unit": "bytes"
                 },
                 "overrides": []
             },
@@ -503,7 +502,8 @@
                     "instant": false
                 }
             ],
-            "title": "Storage Pool Trends"
+            "title": "Storage Pool Trends",
+            "type": "timeseries"
         },
         {
             "type": "row",
@@ -519,21 +519,20 @@
             "title": "Volumes"
         },
         {
-            "type": "timeseries",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "unit": "bytes",
-                    "mappings": [],
                     "custom": {
                         "drawStyle": "line",
                         "lineInterpolation": "smooth",
                         "spanNulls": true,
                         "fillOpacity": 10
-                    }
+                    },
+                    "mappings": [],
+                    "unit": "bytes"
                 },
                 "overrides": []
             },
@@ -563,43 +562,43 @@
                     "instant": false
                 }
             ],
-            "title": "Physical Host Space Used per Volume"
+            "title": "Physical Host Space Used per Volume",
+            "type": "timeseries"
         },
         {
-            "type": "timeseries",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "unit": "percent",
-                    "min": 0,
-                    "max": 100,
-                    "mappings": [],
-                    "thresholds": {
-                        "mode": "absolute",
-                        "steps": [
-                            {
-                                "color": "green",
-                                "value": null
-                            },
-                            {
-                                "color": "yellow",
-                                "value": 70
-                            },
-                            {
-                                "color": "red",
-                                "value": 85
-                            }
-                        ]
-                    },
                     "custom": {
                         "drawStyle": "line",
                         "lineInterpolation": "smooth",
                         "spanNulls": true,
                         "fillOpacity": 10
-                    }
+                    },
+                    "mappings": [],
+                    "max": 100,
+                    "min": 0,
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "value": null,
+                                "color": "green"
+                            },
+                            {
+                                "value": 70,
+                                "color": "yellow"
+                            },
+                            {
+                                "value": 85,
+                                "color": "red"
+                            }
+                        ]
+                    },
+                    "unit": "percent"
                 },
                 "overrides": []
             },
@@ -629,7 +628,8 @@
                     "instant": false
                 }
             ],
-            "title": "Volume Filesystem Used %"
+            "title": "Volume Filesystem Used %",
+            "type": "timeseries"
         }
     ],
     "templating": {

@@ -22,17 +22,16 @@
             "title": "Device Info"
         },
         {
-            "type": "stat",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "mappings": [],
                     "color": {
                         "mode": "fixed"
-                    }
+                    },
+                    "mappings": []
                 },
                 "overrides": []
             },
@@ -68,20 +67,20 @@
                 }
             ],
             "title": "Manufacturer",
-            "transparent": true
+            "transparent": true,
+            "type": "stat"
         },
         {
-            "type": "stat",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "mappings": [],
                     "color": {
                         "mode": "fixed"
-                    }
+                    },
+                    "mappings": []
                 },
                 "overrides": []
             },
@@ -117,7 +116,8 @@
                 }
             ],
             "title": "Model",
-            "transparent": true
+            "transparent": true,
+            "type": "stat"
         },
         {
             "type": "row",
@@ -133,7 +133,6 @@
             "title": "Status"
         },
         {
-            "type": "stat",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
@@ -141,6 +140,9 @@
             "description": " * OL - On line (mains is present)\n * OB - On battery (mains is not present)\n * LB - Low battery\n * HB - High battery\n * RB - The battery needs to be replaced\n * CHRG - The battery is charging\n * DISCHRG - The battery is discharging (inverter is providing load power)\n * BYPASS - UPS bypass circuit is active -- no battery protection is available\n * CAL - UPS is currently performing runtime calibration (on battery)\n * OFF - UPS is offline and is not supplying power to the load\n * OVER - UPS is overloaded\n * TRIM - UPS is trimming incoming voltage (called \"buck\" in some hardware)\n * BOOST - UPS is boosting incoming voltage\n * FSD and SD - Forced Shutdown",
             "fieldConfig": {
                 "defaults": {
+                    "color": {
+                        "mode": "fixed"
+                    },
                     "mappings": [
                         {
                             "type": "value",
@@ -160,13 +162,10 @@
                         "mode": "absolute",
                         "steps": [
                             {
-                                "color": "green",
-                                "value": null
+                                "value": null,
+                                "color": "green"
                             }
                         ]
-                    },
-                    "color": {
-                        "mode": "fixed"
                     }
                 },
                 "overrides": []
@@ -219,10 +218,10 @@
                     }
                 }
             ],
-            "transparent": true
+            "transparent": true,
+            "type": "stat"
         },
         {
-            "type": "stat",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
@@ -253,8 +252,8 @@
                         "mode": "absolute",
                         "steps": [
                             {
-                                "color": "green",
-                                "value": null
+                                "value": null,
+                                "color": "green"
                             }
                         ]
                     }
@@ -310,38 +309,38 @@
                     }
                 }
             ],
-            "transparent": true
+            "transparent": true,
+            "type": "stat"
         },
         {
-            "type": "stat",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "unit": "s",
+                    "color": {
+                        "mode": "fixed"
+                    },
                     "mappings": [],
                     "thresholds": {
                         "mode": "absolute",
                         "steps": [
                             {
-                                "color": "dark-red",
-                                "value": null
+                                "value": null,
+                                "color": "dark-red"
                             },
                             {
-                                "color": "dark-orange",
-                                "value": 300
+                                "value": 300,
+                                "color": "dark-orange"
                             },
                             {
-                                "color": "dark-green",
-                                "value": 900
+                                "value": 900,
+                                "color": "dark-green"
                             }
                         ]
                     },
-                    "color": {
-                        "mode": "fixed"
-                    }
+                    "unit": "s"
                 },
                 "overrides": []
             },
@@ -377,42 +376,42 @@
                 }
             ],
             "title": "Battery Runtime",
-            "transparent": true
+            "transparent": true,
+            "type": "stat"
         },
         {
-            "type": "stat",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "unit": "percent",
+                    "color": {
+                        "mode": "fixed"
+                    },
                     "mappings": [],
                     "thresholds": {
                         "mode": "percentage",
                         "steps": [
                             {
-                                "color": "dark-red",
-                                "value": null
+                                "value": null,
+                                "color": "dark-red"
                             },
                             {
-                                "color": "dark-orange",
-                                "value": 30
+                                "value": 30,
+                                "color": "dark-orange"
                             },
                             {
-                                "color": "dark-yellow",
-                                "value": 60
+                                "value": 60,
+                                "color": "dark-yellow"
                             },
                             {
-                                "color": "dark-green",
-                                "value": 80
+                                "value": 80,
+                                "color": "dark-green"
                             }
                         ]
                     },
-                    "color": {
-                        "mode": "fixed"
-                    }
+                    "unit": "percent"
                 },
                 "overrides": []
             },
@@ -448,21 +447,21 @@
                 }
             ],
             "title": "Battery Charge",
-            "transparent": true
+            "transparent": true,
+            "type": "stat"
         },
         {
-            "type": "stat",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "unit": "watt",
-                    "mappings": [],
                     "color": {
                         "mode": "fixed"
-                    }
+                    },
+                    "mappings": [],
+                    "unit": "watt"
                 },
                 "overrides": []
             },
@@ -498,10 +497,10 @@
                 }
             ],
             "title": "Power Draw",
-            "transparent": true
+            "transparent": true,
+            "type": "stat"
         },
         {
-            "type": "state-timeline",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
@@ -510,6 +509,17 @@
                 "defaults": {
                     "color": {
                         "mode": "thresholds"
+                    },
+                    "custom": {
+                        "fillOpacity": 70,
+                        "lineWidth": 0,
+                        "spanNulls": 60000,
+                        "insertNulls": false,
+                        "hideFrom": {
+                            "legend": false,
+                            "tooltip": false,
+                            "viz": false
+                        }
                     },
                     "displayName": "­",
                     "mappings": [
@@ -531,21 +541,10 @@
                         "mode": "absolute",
                         "steps": [
                             {
-                                "color": "green",
-                                "value": null
+                                "value": null,
+                                "color": "green"
                             }
                         ]
-                    },
-                    "custom": {
-                        "fillOpacity": 70,
-                        "lineWidth": 0,
-                        "spanNulls": 60000,
-                        "insertNulls": false,
-                        "hideFrom": {
-                            "legend": false,
-                            "tooltip": false,
-                            "viz": false
-                        }
                     }
                 },
                 "overrides": []
@@ -598,7 +597,8 @@
                     }
                 }
             ],
-            "transparent": true
+            "transparent": true,
+            "type": "state-timeline"
         },
         {
             "type": "row",
@@ -695,41 +695,40 @@
             "title": "Runtime"
         },
         {
-            "type": "gauge",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "unit": "percent",
-                    "min": 0,
-                    "max": 100,
+                    "color": {
+                        "mode": "thresholds"
+                    },
                     "mappings": [],
+                    "max": 100,
+                    "min": 0,
                     "thresholds": {
                         "mode": "percentage",
                         "steps": [
                             {
-                                "color": "dark-red",
-                                "value": null
+                                "value": null,
+                                "color": "dark-red"
                             },
                             {
-                                "color": "dark-orange",
-                                "value": 30
+                                "value": 30,
+                                "color": "dark-orange"
                             },
                             {
-                                "color": "dark-yellow",
-                                "value": 60
+                                "value": 60,
+                                "color": "dark-yellow"
                             },
                             {
-                                "color": "dark-green",
-                                "value": 80
+                                "value": 80,
+                                "color": "dark-green"
                             }
                         ]
                     },
-                    "color": {
-                        "mode": "thresholds"
-                    }
+                    "unit": "percent"
                 },
                 "overrides": []
             },
@@ -769,42 +768,18 @@
                 }
             ],
             "title": "Battery Charge",
-            "transparent": true
+            "transparent": true,
+            "type": "gauge"
         },
         {
-            "type": "timeseries",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "unit": "percent",
-                    "min": 0,
-                    "mappings": [],
                     "color": {
                         "mode": "thresholds"
-                    },
-                    "thresholds": {
-                        "mode": "percentage",
-                        "steps": [
-                            {
-                                "color": "dark-red",
-                                "value": null
-                            },
-                            {
-                                "color": "dark-orange",
-                                "value": 30
-                            },
-                            {
-                                "color": "dark-yellow",
-                                "value": 60
-                            },
-                            {
-                                "color": "dark-green",
-                                "value": 80
-                            }
-                        ]
                     },
                     "custom": {
                         "axisBorderShow": false,
@@ -835,7 +810,31 @@
                             "tooltip": false,
                             "viz": false
                         }
-                    }
+                    },
+                    "mappings": [],
+                    "min": 0,
+                    "thresholds": {
+                        "mode": "percentage",
+                        "steps": [
+                            {
+                                "value": null,
+                                "color": "dark-red"
+                            },
+                            {
+                                "value": 30,
+                                "color": "dark-orange"
+                            },
+                            {
+                                "value": 60,
+                                "color": "dark-yellow"
+                            },
+                            {
+                                "value": 80,
+                                "color": "dark-green"
+                            }
+                        ]
+                    },
+                    "unit": "percent"
                 },
                 "overrides": []
             },
@@ -866,38 +865,18 @@
                 }
             ],
             "title": "Battery Charge",
-            "transparent": true
+            "transparent": true,
+            "type": "timeseries"
         },
         {
-            "type": "timeseries",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "unit": "s",
-                    "min": 0,
-                    "mappings": [],
                     "color": {
                         "mode": "thresholds"
-                    },
-                    "thresholds": {
-                        "mode": "absolute",
-                        "steps": [
-                            {
-                                "color": "dark-red",
-                                "value": null
-                            },
-                            {
-                                "color": "dark-orange",
-                                "value": 300
-                            },
-                            {
-                                "color": "dark-green",
-                                "value": 900
-                            }
-                        ]
                     },
                     "custom": {
                         "axisBorderShow": false,
@@ -926,7 +905,27 @@
                             "tooltip": false,
                             "viz": false
                         }
-                    }
+                    },
+                    "mappings": [],
+                    "min": 0,
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "value": null,
+                                "color": "dark-red"
+                            },
+                            {
+                                "value": 300,
+                                "color": "dark-orange"
+                            },
+                            {
+                                "value": 900,
+                                "color": "dark-green"
+                            }
+                        ]
+                    },
+                    "unit": "s"
                 },
                 "overrides": []
             },
@@ -957,7 +956,8 @@
                 }
             ],
             "title": "Battery Run Time Left",
-            "transparent": true
+            "transparent": true,
+            "type": "timeseries"
         },
         {
             "type": "row",
@@ -973,31 +973,30 @@
             "title": "Load"
         },
         {
-            "type": "gauge",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "unit": "percent",
+                    "color": {
+                        "mode": "thresholds"
+                    },
                     "mappings": [],
                     "thresholds": {
                         "mode": "absolute",
                         "steps": [
                             {
-                                "color": "green",
-                                "value": null
+                                "value": null,
+                                "color": "green"
                             },
                             {
-                                "color": "red",
-                                "value": 80
+                                "value": 80,
+                                "color": "red"
                             }
                         ]
                     },
-                    "color": {
-                        "mode": "thresholds"
-                    }
+                    "unit": "percent"
                 },
                 "overrides": []
             },
@@ -1037,20 +1036,16 @@
                 }
             ],
             "title": "Load",
-            "transparent": true
+            "transparent": true,
+            "type": "gauge"
         },
         {
-            "type": "timeseries",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "unit": "percent",
-                    "min": 0,
-                    "max": 100,
-                    "mappings": [],
                     "color": {
                         "mode": "palette-classic"
                     },
@@ -1081,7 +1076,11 @@
                             "tooltip": false,
                             "viz": false
                         }
-                    }
+                    },
+                    "mappings": [],
+                    "max": 100,
+                    "min": 0,
+                    "unit": "percent"
                 },
                 "overrides": []
             },
@@ -1112,18 +1111,16 @@
                 }
             ],
             "title": "Load",
-            "transparent": true
+            "transparent": true,
+            "type": "timeseries"
         },
         {
-            "type": "timeseries",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "unit": "watt",
-                    "mappings": [],
                     "color": {
                         "mode": "palette-classic"
                     },
@@ -1154,7 +1151,9 @@
                             "tooltip": false,
                             "viz": false
                         }
-                    }
+                    },
+                    "mappings": [],
+                    "unit": "watt"
                 },
                 "overrides": []
             },
@@ -1185,7 +1184,8 @@
                 }
             ],
             "title": "Power Usage",
-            "transparent": true
+            "transparent": true,
+            "type": "timeseries"
         },
         {
             "type": "row",
@@ -1201,42 +1201,41 @@
             "title": "Power Health"
         },
         {
-            "type": "gauge",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "unit": "volt",
-                    "min": 0,
-                    "max": 16,
-                    "mappings": [],
                     "color": {
                         "mode": "thresholds"
                     },
+                    "mappings": [],
+                    "max": 16,
+                    "min": 0,
                     "noValue": "N/A",
                     "thresholds": {
                         "mode": "absolute",
                         "steps": [
                             {
-                                "color": "dark-red",
-                                "value": null
+                                "value": null,
+                                "color": "dark-red"
                             },
                             {
-                                "color": "dark-yellow",
-                                "value": 10
+                                "value": 10,
+                                "color": "dark-yellow"
                             },
                             {
-                                "color": "dark-green",
-                                "value": 12
+                                "value": 12,
+                                "color": "dark-green"
                             },
                             {
-                                "color": "dark-red",
-                                "value": 14.4
+                                "value": 14.4,
+                                "color": "dark-red"
                             }
                         ]
-                    }
+                    },
+                    "unit": "volt"
                 },
                 "overrides": []
             },
@@ -1278,19 +1277,16 @@
                 }
             ],
             "title": "Battery Volts",
-            "transparent": true
+            "transparent": true,
+            "type": "gauge"
         },
         {
-            "type": "timeseries",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "unit": "volt",
-                    "min": 0,
-                    "mappings": [],
                     "color": {
                         "mode": "palette-classic"
                     },
@@ -1321,7 +1317,10 @@
                             "tooltip": false,
                             "viz": false
                         }
-                    }
+                    },
+                    "mappings": [],
+                    "min": 0,
+                    "unit": "volt"
                 },
                 "overrides": []
             },
@@ -1351,44 +1350,44 @@
                     "instant": false
                 }
             ],
-            "transparent": true
+            "transparent": true,
+            "type": "timeseries"
         },
         {
-            "type": "gauge",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "unit": "volt",
-                    "min": 90,
-                    "max": 140,
+                    "color": {
+                        "mode": "thresholds"
+                    },
                     "mappings": [],
+                    "max": 140,
+                    "min": 90,
                     "thresholds": {
                         "mode": "absolute",
                         "steps": [
                             {
-                                "color": "dark-red",
-                                "value": null
+                                "value": null,
+                                "color": "dark-red"
                             },
                             {
-                                "color": "dark-green",
-                                "value": 95
+                                "value": 95,
+                                "color": "dark-green"
                             },
                             {
-                                "color": "dark-yellow",
-                                "value": 125
+                                "value": 125,
+                                "color": "dark-yellow"
                             },
                             {
-                                "color": "dark-red",
-                                "value": 135
+                                "value": 135,
+                                "color": "dark-red"
                             }
                         ]
                     },
-                    "color": {
-                        "mode": "thresholds"
-                    }
+                    "unit": "volt"
                 },
                 "overrides": []
             },
@@ -1430,44 +1429,44 @@
                 }
             ],
             "title": "Line Volts In",
-            "transparent": true
+            "transparent": true,
+            "type": "gauge"
         },
         {
-            "type": "gauge",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "unit": "volt",
-                    "min": 90,
-                    "max": 140,
+                    "color": {
+                        "mode": "thresholds"
+                    },
                     "mappings": [],
+                    "max": 140,
+                    "min": 90,
                     "thresholds": {
                         "mode": "absolute",
                         "steps": [
                             {
-                                "color": "dark-red",
-                                "value": null
+                                "value": null,
+                                "color": "dark-red"
                             },
                             {
-                                "color": "dark-green",
-                                "value": 95
+                                "value": 95,
+                                "color": "dark-green"
                             },
                             {
-                                "color": "dark-yellow",
-                                "value": 125
+                                "value": 125,
+                                "color": "dark-yellow"
                             },
                             {
-                                "color": "dark-red",
-                                "value": 135
+                                "value": 135,
+                                "color": "dark-red"
                             }
                         ]
                     },
-                    "color": {
-                        "mode": "thresholds"
-                    }
+                    "unit": "volt"
                 },
                 "overrides": []
             },
@@ -1509,7 +1508,8 @@
                 }
             ],
             "title": "Line Volts Out",
-            "transparent": true
+            "transparent": true,
+            "type": "gauge"
         }
     ],
     "templating": {

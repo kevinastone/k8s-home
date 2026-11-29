@@ -21,22 +21,21 @@
             "title": "CPU Usage"
         },
         {
-            "type": "timeseries",
             "datasource": {
                 "type": "grafana-clickhouse-datasource",
                 "uid": "clickhouse"
             },
             "fieldConfig": {
                 "defaults": {
-                    "displayName": "${__field.labels.host}",
-                    "unit": "celsius",
-                    "mappings": [],
                     "custom": {
                         "drawStyle": "line",
                         "lineInterpolation": "smooth",
                         "spanNulls": 3600000,
                         "fillOpacity": 0
-                    }
+                    },
+                    "displayName": "${__field.labels.host}",
+                    "mappings": [],
+                    "unit": "celsius"
                 },
                 "overrides": []
             },
@@ -70,25 +69,25 @@
                     }
                 }
             ],
-            "title": "CPU Temperature"
+            "title": "CPU Temperature",
+            "type": "timeseries"
         },
         {
-            "type": "timeseries",
             "datasource": {
                 "type": "grafana-clickhouse-datasource",
                 "uid": "clickhouse"
             },
             "fieldConfig": {
                 "defaults": {
-                    "displayName": "${__field.labels.host}",
-                    "unit": "percent",
-                    "mappings": [],
                     "custom": {
                         "drawStyle": "line",
                         "lineInterpolation": "smooth",
                         "spanNulls": 3600000,
                         "fillOpacity": 0
-                    }
+                    },
+                    "displayName": "${__field.labels.host}",
+                    "mappings": [],
+                    "unit": "percent"
                 },
                 "overrides": []
             },
@@ -122,24 +121,24 @@
                     }
                 }
             ],
-            "title": "CPU Usage"
+            "title": "CPU Usage",
+            "type": "timeseries"
         },
         {
-            "type": "timeseries",
             "datasource": {
                 "type": "grafana-clickhouse-datasource",
                 "uid": "clickhouse"
             },
             "fieldConfig": {
                 "defaults": {
-                    "displayName": "${__field.labels.host}",
-                    "mappings": [],
                     "custom": {
                         "drawStyle": "line",
                         "lineInterpolation": "smooth",
                         "spanNulls": 3600000,
                         "fillOpacity": 0
-                    }
+                    },
+                    "displayName": "${__field.labels.host}",
+                    "mappings": []
                 },
                 "overrides": []
             },
@@ -173,24 +172,24 @@
                     }
                 }
             ],
-            "title": "Load 1"
+            "title": "Load 1",
+            "type": "timeseries"
         },
         {
-            "type": "timeseries",
             "datasource": {
                 "type": "grafana-clickhouse-datasource",
                 "uid": "clickhouse"
             },
             "fieldConfig": {
                 "defaults": {
-                    "displayName": "${__field.labels.host}",
-                    "mappings": [],
                     "custom": {
                         "drawStyle": "line",
                         "lineInterpolation": "smooth",
                         "spanNulls": 3600000,
                         "fillOpacity": 0
-                    }
+                    },
+                    "displayName": "${__field.labels.host}",
+                    "mappings": []
                 },
                 "overrides": []
             },
@@ -224,10 +223,10 @@
                     }
                 }
             ],
-            "title": "Load 5"
+            "title": "Load 5",
+            "type": "timeseries"
         },
         {
-            "type": "gauge",
             "datasource": {
                 "type": "grafana-clickhouse-datasource",
                 "uid": "clickhouse"
@@ -235,23 +234,23 @@
             "fieldConfig": {
                 "defaults": {
                     "displayName": "${__field.labels.host}",
-                    "unit": "percent",
-                    "min": 0,
-                    "max": 100,
                     "mappings": [],
+                    "max": 100,
+                    "min": 0,
                     "thresholds": {
                         "mode": "absolute",
                         "steps": [
                             {
-                                "color": "green",
-                                "value": null
+                                "value": null,
+                                "color": "green"
                             },
                             {
-                                "color": "red",
-                                "value": 80
+                                "value": 80,
+                                "color": "red"
                             }
                         ]
-                    }
+                    },
+                    "unit": "percent"
                 },
                 "overrides": []
             },
@@ -294,7 +293,8 @@
                     }
                 }
             ],
-            "title": "Disk Used"
+            "title": "Disk Used",
+            "type": "gauge"
         }
     ],
     "templating": {
