@@ -245,7 +245,7 @@ out: grafana.#Dashboard & {
 	title:   "OpenEBS Rawfile LocalPV"
 	uid:     "openebs-rawfile"
 	refresh: "30s"
-	time: (grafana.#Last & {in: "6h"}).out
+	time:    (grafana.#Last & {in: "6h"}).out
 	templating: list: [
 		grafana.#QueryVariable & {
 			name:  "node"

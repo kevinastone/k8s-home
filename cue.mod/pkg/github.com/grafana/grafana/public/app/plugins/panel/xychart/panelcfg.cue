@@ -62,12 +62,12 @@ composableKinds: PanelCfg: {
 				} @cuetsy(kind="interface",TSVeneer="type")
 
 				XYSeriesConfig: {
-					name?: {fixed?: string}
+					name?:  {fixed?: string}
 					frame?: {matcher: #MatcherConfig}
-					x?: {matcher: #MatcherConfig}
-					y?: {matcher: #MatcherConfig}
+					x?:     {matcher: #MatcherConfig}
+					y?:     {matcher: #MatcherConfig}
 					color?: {matcher: #MatcherConfig}
-					size?: {matcher: #MatcherConfig}
+					size?:  {matcher: #MatcherConfig}
 				} @cuetsy(kind="interface")
 
 				Options: {

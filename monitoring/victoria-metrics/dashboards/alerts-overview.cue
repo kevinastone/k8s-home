@@ -12,7 +12,7 @@ import (
 	expr:   string
 
 	out: grafana.#StatPanel & {
-		title: T.title
+		title:   T.title
 		gridPos: {h: 4, w: 6}
 		options: {
 			orientation: "auto"
@@ -58,7 +58,7 @@ let warningTile = #AlertCountTile & {
 }
 
 let totalFiringTile = grafana.#StatPanel & {
-	title: "Total Firing Alerts"
+	title:   "Total Firing Alerts"
 	gridPos: {h: 4, w: 6}
 	options: {
 		orientation: "auto"
@@ -94,12 +94,12 @@ let pendingTile = #AlertCountTile & {
 }
 
 let alertListPanel = grafana.#AlertListPanel & {
-	title: "Active & Firing Alerts"
+	title:   "Active & Firing Alerts"
 	gridPos: {h: 12, w: 24}
 }
 
 let alertTimelinePanel = grafana.#StateTimelinePanel & {
-	title: "Alert Timeline (Last 24 Hours)"
+	title:   "Alert Timeline (Last 24 Hours)"
 	gridPos: {h: 8, w: 24}
 	fieldConfig: defaults: {
 		color: mode: "palette-classic"
@@ -134,11 +134,11 @@ let layout = grafana.#LayoutRows & {
 }
 
 out: grafana.#Dashboard & {
-	title: "Alerts Single-Pane Overview"
-	uid:   "alerts-single-pane"
-	tags: ["alerts", "alertmanager", "victoria-metrics"]
+	title:   "Alerts Single-Pane Overview"
+	uid:     "alerts-single-pane"
+	tags:    ["alerts", "alertmanager", "victoria-metrics"]
 	refresh: "10s"
-	time: (grafana.#Last & {in: "6h"}).out
+	time:    (grafana.#Last & {in: "6h"}).out
 	timepicker: refresh_intervals: [
 		"5s",
 		"10s",

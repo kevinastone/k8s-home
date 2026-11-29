@@ -16,28 +16,28 @@ import (
 
 #CalcId:
 	"last" |
-	"lastNotNull" |
-	"first" |
-	"firstNotNull" |
-	"mean" |
-	"sum" |
-	"min" |
-	"max" |
-	"count" |
-	"range" |
-	"delta" |
-	"step" |
-	"diff" |
-	"diffperc" |
-	"changeCount" |
-	"distinctCount" |
-	"logmin" |
-	"allIsNull" |
-	"allIsZero"
+		"lastNotNull" |
+		"first" |
+		"firstNotNull" |
+		"mean" |
+		"sum" |
+		"min" |
+		"max" |
+		"count" |
+		"range" |
+		"delta" |
+		"step" |
+		"diff" |
+		"diffperc" |
+		"changeCount" |
+		"distinctCount" |
+		"logmin" |
+		"allIsNull" |
+		"allIsZero"
 
 #ReduceOptions: common.ReduceDataOptions & {
 	values: *false | _
-	calcs: *["lastNotNull"] | _
+	calcs:  *["lastNotNull"] | _
 	fields: *"" | _
 }
 

@@ -67,14 +67,14 @@ composableKinds: PanelCfg: {
 				} @cuetsy(kind="interface")
 				ConnectionPath: "straight" @cuetsy(kind="enum", memberNames="Straight")
 				CanvasConnection: {
-					source:      ConnectionCoordinates
-					target:      ConnectionCoordinates
-					targetName?: string
-					path:        ConnectionPath
-					color?:      ui.ColorDimensionConfig
-					size?:       ui.ScaleDimensionConfig
-					direction?:  ui.DirectionDimensionConfig
-					vertices?: [...ConnectionCoordinates]
+					source:          ConnectionCoordinates
+					target:          ConnectionCoordinates
+					targetName?:     string
+					path:            ConnectionPath
+					color?:          ui.ColorDimensionConfig
+					size?:           ui.ScaleDimensionConfig
+					direction?:      ui.DirectionDimensionConfig
+					vertices?:       [...ConnectionCoordinates]
 					sourceOriginal?: ConnectionCoordinates
 					targetOriginal?: ConnectionCoordinates
 				} @cuetsy(kind="interface")
@@ -82,11 +82,11 @@ composableKinds: PanelCfg: {
 					name: string
 					type: string
 					// TODO: figure out how to define this (element config(s))
-					config?:     _
-					constraint?: Constraint
-					placement?:  Placement
-					background?: BackgroundConfig
-					border?:     LineConfig
+					config?:      _
+					constraint?:  Constraint
+					placement?:   Placement
+					background?:  BackgroundConfig
+					border?:      LineConfig
 					connections?: [...CanvasConnection]
 				} @cuetsy(kind="interface")
 				CanvasTooltip: {

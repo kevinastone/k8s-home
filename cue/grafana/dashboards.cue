@@ -23,7 +23,7 @@ import (
 	url:     string
 	icon:    *"" | _
 	tooltip: *"" | _
-	tags: *[] | _
+	tags:    *[] | _
 }
 
 #DashboardTagLink: dash.lineage.schemas[0].schema.#DashboardLink & {
@@ -35,9 +35,9 @@ import (
 
 #QueryVariable: V={
 	#VariableModel
-	name:  string
-	type:  "query"
-	label: *V.name | _
+	name:       string
+	type:       "query"
+	label:      *V.name | _
 	datasource: {type: *"prometheus" | _, uid: *"prometheus" | _}
 	query: {
 		query: string
@@ -50,9 +50,9 @@ import (
 
 #ClickHouseQueryVariable: V={
 	#VariableModel
-	name:  string
-	type:  "query"
-	label: *V.name | _
+	name:       string
+	type:       "query"
+	label:      *V.name | _
 	datasource: {type: *"grafana-clickhouse-datasource" | _, uid: *"clickhouse" | _}
 	query:      string
 	definition: *V.query | _
@@ -61,7 +61,7 @@ import (
 }
 
 #Dashboard: #DashboardSpec & {
-	title: string
-	uid:   string
+	title:  string
+	uid:    string
 	links?: [...#DashboardLink]
 }

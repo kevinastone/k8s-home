@@ -35,7 +35,7 @@ import "list"
 // The x and y offsets are computed automatically based on row heights and panel widths.
 #LayoutRows: {
 	rows: [...[...{
-		_w?: int
+		_w?:      int
 		gridPos?: {h?: int, w?: int, x?: int, y?: int, ...}
 		...
 	}]]

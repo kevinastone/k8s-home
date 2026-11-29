@@ -20,16 +20,16 @@ import "strings"
 	direct_unpack_tested:        bool | *false
 	deobfuscate_final_filenames: bool | *true
 	par_option:                  string | *""
-	host_whitelist: [...string] | *[]
-	host_whitelist_inspection: bool | *true
-	api_key:                   string | *""
-	nzb_key:                   string | *""
-	no_dupes:                  #DupeAction.#Value | *"off"
-	no_smart_dupes:            #DupeAction.#Value | *"off"
-	notified_new_skin:         int | *0
-	helpful_warnings:          bool | *true
-	cache_limit:               #DataSize | *""
-	ignore_samples:            bool | *false
+	host_whitelist:              [...string] | *[]
+	host_whitelist_inspection:   bool | *true
+	api_key:                     string | *""
+	nzb_key:                     string | *""
+	no_dupes:                    #DupeAction.#Value | *"off"
+	no_smart_dupes:              #DupeAction.#Value | *"off"
+	notified_new_skin:           int | *0
+	helpful_warnings:            bool | *true
+	cache_limit:                 #DataSize | *""
+	ignore_samples:              bool | *false
 
 	out: """
 		[misc]

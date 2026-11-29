@@ -157,7 +157,7 @@ let statusStat = #NutStatPanel & {
 	fieldConfig: defaults: {
 		mappings: statusMappings
 		thresholds: {
-			mode: "absolute"
+			mode:  "absolute"
 			steps: [{color: "green", value: null}]
 		}
 	}
@@ -180,7 +180,7 @@ let flagsStat = #NutStatPanel & {
 		noValue:  "-­"
 		mappings: statusMappings
 		thresholds: {
-			mode: "absolute"
+			mode:  "absolute"
 			steps: [{color: "green", value: null}]
 		}
 	}
@@ -232,7 +232,7 @@ let batteryChargeStat = #NutStatPanel & {
 let powerDrawStat = #NutStatPanel & {
 	title: "Power Draw"
 	gridPos: w: 6
-	fieldConfig: defaults: unit: "watt"
+	fieldConfig: defaults: unit:   "watt"
 	options: reduceOptions: calcs: ["last"]
 	targets: [
 		grafana.#PromTarget & {
@@ -250,7 +250,7 @@ let statusTimeline = grafana.#StateTimelinePanel & {
 		displayName: "­"
 		mappings:    statusMappings
 		thresholds: {
-			mode: "absolute"
+			mode:  "absolute"
 			steps: [{color: "green", value: null}]
 		}
 		custom: {
@@ -258,7 +258,7 @@ let statusTimeline = grafana.#StateTimelinePanel & {
 			lineWidth:   0
 			spanNulls:   60000
 			insertNulls: false
-			hideFrom: {legend: false, tooltip: false, viz: false}
+			hideFrom:    {legend: false, tooltip: false, viz: false}
 		}
 	}
 	options: {
@@ -299,7 +299,7 @@ let statusBreakdownTimeline = grafana.#StateTimelinePanel & {
 	fieldConfig: defaults: {
 		color: mode: "palette-classic"
 		thresholds: {
-			mode: "absolute"
+			mode:  "absolute"
 			steps: [{color: "green", value: null}]
 		}
 		custom: {
@@ -307,7 +307,7 @@ let statusBreakdownTimeline = grafana.#StateTimelinePanel & {
 			lineWidth:   0
 			spanNulls:   60000
 			insertNulls: false
-			hideFrom: {legend: false, tooltip: false, viz: false}
+			hideFrom:    {legend: false, tooltip: false, viz: false}
 		}
 	}
 	options: {
@@ -571,7 +571,7 @@ out: grafana.#Dashboard & {
 	title:   "UPS Monitoring"
 	uid:     "network-ups-tools"
 	refresh: "5s"
-	time: (grafana.#Last & {in: "30m"}).out
+	time:    (grafana.#Last & {in: "30m"}).out
 	templating: list: [
 		grafana.#QueryVariable & {
 			name:  "ups"

@@ -34,11 +34,11 @@ import "strings"
 	let _hasSingle = strings.Contains(in, "'")
 	let _hasDouble = strings.Contains(in, "\"")
 	let _needsQuotes = in == "" ||
-	strings.Contains(in, ",") ||
-	strings.Contains(in, "#") ||
-	strings.HasPrefix(in, " ") ||
-	strings.HasSuffix(in, " ") ||
-	_hasDouble
+		strings.Contains(in, ",") ||
+		strings.Contains(in, "#") ||
+		strings.HasPrefix(in, " ") ||
+		strings.HasSuffix(in, " ") ||
+		_hasDouble
 
 	let _quote = [
 		if _hasSingle && _hasDouble {"'''"},

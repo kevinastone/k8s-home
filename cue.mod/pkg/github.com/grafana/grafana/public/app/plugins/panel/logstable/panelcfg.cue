@@ -33,10 +33,10 @@ composableKinds: PanelCfg: {
 					fieldSelectorWidth?:  number | *220
 					isLabelFilterActive?: _
 					logDetailsWidth?:     number | *400
-					displayedFields?: [...string]
-					buildLinkToLogLine?: _
-					wrapText?:           bool
-					allowDownload?:      bool
+					displayedFields?:     [...string]
+					buildLinkToLogLine?:  _
+					wrapText?:            bool
+					allowDownload?:       bool
 				} @cuetsy(kind="interface")
 			}
 		}]

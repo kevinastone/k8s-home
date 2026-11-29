@@ -29,8 +29,8 @@ composableKinds: PanelCfg: {
 					view:     MapViewConfig
 					controls: ControlsOptions
 					basemap:  ui.MapLayerOptions
-					layers: [...ui.MapLayerOptions]
-					tooltip: TooltipOptions
+					layers:   [...ui.MapLayerOptions]
+					tooltip:  TooltipOptions
 				} @cuetsy(kind="interface")
 
 				MapViewConfig: {

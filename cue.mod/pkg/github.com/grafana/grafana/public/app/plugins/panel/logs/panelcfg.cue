@@ -60,10 +60,10 @@ composableKinds: PanelCfg: {
 					logRowMenuIconsAfter?:   _
 					logLineMenuCustomItems?: _
 					onNewLogsReceived?:      _
-					displayedFields?: [...string]
-					setDisplayedFields?: _
-					grammar?:            _
-					allowDownload?:      bool
+					displayedFields?:        [...string]
+					setDisplayedFields?:     _
+					grammar?:                _
+					allowDownload?:          bool
 				} @cuetsy(kind="interface")
 			}
 		}]

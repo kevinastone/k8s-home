@@ -47,7 +47,7 @@ composableKinds: PanelCfg: {
 					endpointMarker?:      "point" | "glow" | "none" | *"point"
 					textMode?:            "auto" | "value_and_name" | "value" | "name" | "none" | *"auto"
 					neutral?:             number
-					effects: GaugePanelEffects | *{}
+					effects:              GaugePanelEffects | *{}
 				} @cuetsy(kind="interface")
 			}
 		}]

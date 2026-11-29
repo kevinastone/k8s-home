@@ -37,7 +37,7 @@ let _clickhouseDS = {type: "grafana-clickhouse-datasource", uid: "clickhouse"}
 	statPanel: grafana.#StatPanel & {
 		title:      R.room
 		datasource: _clickhouseDS
-		gridPos: {h: 5, w: 6}
+		gridPos:    {h: 5, w: 6}
 		options: {
 			orientation: "horizontal"
 			textMode:    "value_and_name"
@@ -50,15 +50,15 @@ let _clickhouseDS = {type: "grafana-clickhouse-datasource", uid: "clickhouse"}
 			}
 			overrides: [
 				{
-					matcher: {id: "byName", options: "Temperature"}
+					matcher:    {id: "byName", options: "Temperature"}
 					properties: [{id: "unit", value: "fahrenheit"}]
 				},
 				{
-					matcher: {id: "byName", options: "Humidity"}
+					matcher:    {id: "byName", options: "Humidity"}
 					properties: [{id: "unit", value: "percent"}]
 				},
 				{
-					matcher: {id: "byName", options: "Pressure"}
+					matcher:    {id: "byName", options: "Pressure"}
 					properties: [{id: "unit", value: "inHg"}]
 				},
 			]
@@ -72,7 +72,7 @@ let _clickhouseDS = {type: "grafana-clickhouse-datasource", uid: "clickhouse"}
 	graphPanel: grafana.#TimeSeriesPanel & {
 		title:      "\(R.room) Temperature History"
 		datasource: _clickhouseDS
-		gridPos: {h: 4, w: 6}
+		gridPos:    {h: 4, w: 6}
 		fieldConfig: defaults: {
 			unit: "fahrenheit"
 			custom: {
@@ -105,7 +105,7 @@ let _clickhouseDS = {type: "grafana-clickhouse-datasource", uid: "clickhouse"}
 
 	out: grafana.#StatPanel & {
 		datasource: _clickhouseDS
-		gridPos: {h: 3, w: 6}
+		gridPos:    {h: 3, w: 6}
 		options: {
 			orientation:            "auto"
 			textMode:               "value_and_name"
@@ -151,7 +151,7 @@ let _clickhouseDS = {type: "grafana-clickhouse-datasource", uid: "clickhouse"}
 	out: grafana.#StatPanel & {
 		title:      T.name
 		datasource: _clickhouseDS
-		gridPos: {h: 3, w: 6}
+		gridPos:    {h: 3, w: 6}
 		options: graphMode: "none"
 		fieldConfig: defaults: mappings: [
 			{
@@ -208,9 +208,9 @@ let layout = grafana.#LayoutColumns & {
 
 // Final Dashboard Output
 out: grafana.#Dashboard & {
-	title: "Home"
-	uid:   "home-overview"
-	time: (grafana.#Last & {in: "24h"}).out
-	tags: ["home", "iot"]
+	title:  "Home"
+	uid:    "home-overview"
+	time:   (grafana.#Last & {in: "24h"}).out
+	tags:   ["home", "iot"]
 	panels: layout.out
 }

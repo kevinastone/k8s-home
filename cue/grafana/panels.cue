@@ -23,7 +23,7 @@ import (
 	legendFormat: string | *"__auto"
 	format:       "time_series"
 	instant:      bool | *false
-	datasource?: {type: string, uid: string}
+	datasource?:  {type: string, uid: string}
 }
 
 #ClickHouseTarget: {
@@ -35,7 +35,7 @@ import (
 }
 
 #BasePanel: #Panel & {
-	title?: string | *""
+	title?:     string | *""
 	datasource: {type: string | *"prometheus", uid: string | *"prometheus"}
 	fieldConfig?: defaults: #FieldDefaults
 	targets?: [...(#PromTarget | #ClickHouseTarget)]
@@ -49,7 +49,7 @@ import (
 			showLegend:  *false | _
 			displayMode: *"list" | _
 			placement:   *"bottom" | _
-			calcs: *[] | _
+			calcs:       *[] | _
 		}
 		tooltip: {
 			mode: *"single" | _
@@ -105,7 +105,7 @@ import (
 			showLegend:  *true | _
 			displayMode: *"list" | _
 			placement:   *"bottom" | _
-			calcs: *[] | _
+			calcs:       *[] | _
 		}
 	}
 }
@@ -122,7 +122,7 @@ import (
 #RowPanel: dash.lineage.schemas[0].schema.#RowPanel & {
 	id:        *0 | uint32
 	collapsed: *false | _
-	panels: *[] | _
+	panels:    *[] | _
 	gridPos: {
 		h: *1 | _
 		w: *24 | _

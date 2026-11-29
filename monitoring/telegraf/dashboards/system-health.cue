@@ -146,7 +146,7 @@ let cpuSection = grafana.#RowSection & {
 out: grafana.#Dashboard & {
 	title: "System Health"
 	uid:   "system-health"
-	time: (grafana.#Last & {in: "6h"}).out
+	time:  (grafana.#Last & {in: "6h"}).out
 	templating: list: [
 		grafana.#ClickHouseQueryVariable & {
 			name:  "host"

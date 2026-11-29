@@ -330,7 +330,7 @@ lineage: schemas: [{
 			// We are defining this way because we can't generate a go struct that
 			// that would have exactly two strings in each sub-array
 			queryParams?: [...[...string]]
-			headers?: [...[...string]]
+			headers?:     [...[...string]]
 		} @cuetsy(kind="interface")
 
 		// Infinity options
@@ -341,8 +341,8 @@ lineage: schemas: [{
 			// These are 2D arrays of strings, each representing a key-value pair
 			// We are defining them this way because we can't generate a go struct that
 			// that would have exactly two strings in each sub-array
-			queryParams?: [...[...string]]
-			headers?: [...[...string]]
+			queryParams?:  [...[...string]]
+			headers?:      [...[...string]]
 			datasourceUid: string
 		} @cuetsy(kind="interface")
 
@@ -365,7 +365,7 @@ lineage: schemas: [{
 			infinity?:     #InfinityOptions
 			confirmation?: string
 			oneClick?:     bool
-			variables?: [...#ActionVariable]
+			variables?:    [...#ActionVariable]
 			style?: {
 				backgroundColor?: string
 			}
@@ -727,7 +727,7 @@ lineage: schemas: [{
 			defaults: #FieldConfig
 			// Overrides are the options applied to specific fields overriding the defaults.
 			overrides: [...{
-				matcher: #MatcherConfig
+				matcher:    #MatcherConfig
 				properties: [...#DynamicConfigValue]
 			}] @grafanamaturity(NeedsExpertReview)
 		} @cuetsy(kind="interface") @grafana(TSVeneer="type") @grafanamaturity(NeedsExpertReview)
@@ -870,5 +870,4 @@ lineage: schemas: [{
 
 		#ControlSourceRef: #DatasourceControlSourceRef
 	}
-},
-]
+}]

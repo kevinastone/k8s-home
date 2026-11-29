@@ -271,7 +271,7 @@ VizLegendOptions: {
 	sortDesc?:  bool
 	width?:     number | string
 	limit?:     number
-	calcs: [...string]
+	calcs:      [...string]
 } @cuetsy(kind="interface")
 
 // Enum expressing the possible display modes

@@ -59,7 +59,7 @@ _testLayoutRows: {
 	testDefaultHeightAppliedWithExplicitWidth: {
 		input: #LayoutRows & {
 			defaultHeight: 6
-			rows: [[#TimeSeriesPanel & {gridPos: w: 10}]]
+			rows:          [[#TimeSeriesPanel & {gridPos: w: 10}]]
 		}
 		expected: [{
 			gridPos: {h: 6, w: 10, x: 0, y: 0}
