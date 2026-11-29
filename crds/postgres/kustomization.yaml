@@ -5,6 +5,7 @@ namespace: postgres
 resources:
 - helmrelease.yaml
 - helmrelease-barman.yaml
+- image-catalog.yaml
 components:
 - ../../components/namespace
 - ../../components/goldilocks
