@@ -11,7 +11,7 @@ ______________________________________________________________________
 - **TLS (`backends/kanidm/certificate.yaml` & `http-route.yaml`):**
   - Public browser/client HTTPS terminates on `public-gateway` (`envoy` namespace) using the `*.k8s.kevinastone.com` Let's Encrypt wildcard cert, with cookie-based `sessionPersistence` (`kanidm_session`) so multi-step WebAuthn ceremonies stay pinned to one replica.
   - Upstream Envoy → Kanidm (`8443`) TLS uses an in-namespace `cert-manager` CA (`Certificate/kanidm-ca` → `Certificate/kanidm-tls`), projected into `ConfigMap/kanidm-ca` for `BackendTLSPolicy/kanidm`.
-- **OAuth2 Token Refresh Coalescer (`helmrelease-token-coalescer.yaml` & `resources/nginx.conf`):**
+- **OAuth2 Token Refresh Coalescer (`helmrelease-token-coalescer.yaml` & `resources/default.conf`):**
   - `HTTPRoute/kanidm` routes `Exact /oauth2/token` through a single-replica stateless NGINX proxy (`kanidm-token-coalescer`) backed by an in-memory `emptyDir` cache (`proxy_cache_lock on`, `proxy_cache_valid 200 10s`) upstream of `Service/kanidm` (`8443`).
   - Prevents parallel browser XHRs across Envoy Gateway threads/pods from racing the same `refresh_token` and triggering Kanidm's single-use refresh token replay revocation, while never caching `authorization_code` exchanges or `400`/`401` errors (preserving ≤15m logout revocation).
 - **Declarative Identities (`groups.yaml` & `persons.yaml`):**

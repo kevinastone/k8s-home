@@ -13,7 +13,7 @@ resources:
 configMapGenerator:
 - name: kanidm-token-coalescer-config
   files:
-  - resources/nginx.conf
+  - resources/default.conf
 components:
 - ../../components/kustomizeconfig
 - ../../components/rustfs-bucket

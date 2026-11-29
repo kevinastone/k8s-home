@@ -21,12 +21,6 @@ spec:
             image:
               repository: docker.io/nginx/nginx-unprivileged
               tag: 1.31.10-alpine-slim@sha256:f4afc48254dc77ea692ec6979d220e5b1176331c636a4d51c502ffdded6789bd
-            command:
-            - nginx
-            - -e
-            - stderr
-            - -g
-            - daemon off;
             ports:
             - containerPort: &httpPort 8080
               name: http
@@ -70,8 +64,7 @@ spec:
         type: configMap
         name: kanidm-token-coalescer-config # overriden by kustomizeconfig
         globalMounts:
-        - path: /etc/nginx/nginx.conf
-          subPath: nginx.conf
+        - path: /etc/nginx/conf.d
           readOnly: true
       ca:
         type: configMap
