@@ -1,0 +1,22 @@
+{
+  perSystem = {
+    sofkaPlugins = [
+      {
+        name = "debug";
+        key = "D";
+        scopes = [ "pods" ];
+        command = "bash";
+        confirm = true;
+        mutating = true;
+        args = [
+          "-c"
+          ''kubectl debug -it --context "$1" -n "$2" "$3" --image=nicolaka/netshoot:v0.14 --profile=sysadmin --share-processes -- bash''
+          "sofka"
+          "$CONTEXT"
+          "$NAMESPACE"
+          "$NAME"
+        ];
+      }
+    ];
+  };
+}

@@ -30,6 +30,7 @@
         ./nix/treefmt.nix
         ./nix/devshell.nix
         ./nix/k9s
+        ./nix/sofka
         ./nix/tofu.nix
         ./.github
         ./apps/home-monitoring
@@ -43,13 +44,9 @@
       perSystem =
         {
           config,
-          inputs',
           pkgs,
           ...
         }:
-        let
-          sofka = inputs'.sofka.packages.default;
-        in
         {
           devShells.default = pkgs.mkShell {
             nativeBuildInputs = [ config.treefmt.build.wrapper ];
@@ -64,7 +61,6 @@
                 kubectl-cnpg
                 kubernetes-helm
                 kustomize
-                sofka
                 sops
                 # keep-sorted end
               ]
