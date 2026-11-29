@@ -24,7 +24,7 @@ spec:
           app:
             image:
               repository: ghcr.io/kevinastone/nix-containers/nut
-              tag: 2.8.5@sha256:384283a6c7898d9f00dca632ee004f62c3a011d1861e778c4026a92c5279d684
+              tag: 2.8.5@sha256:8422814ae87e7845495676558ea5abe9ec2e0c6f0bbef74119e200072c3404f6
             resources:
               limits:
                 device/ups: 1
