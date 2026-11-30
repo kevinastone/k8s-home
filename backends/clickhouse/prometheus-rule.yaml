@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: clickhouse-rules
+  namespace: clickhouse
+spec:
+  groups:
+  - name: clickhouse
+    rules:
+    - alert: ClickHouseDown
+      annotations:
+        summary: "ClickHouse is down"
+        description: "ClickHouse metrics target is unavailable or not being scraped."
+      expr: absent(up{job="clickhouse"} == 1)
+      for: 5m
+      labels:
+        severity: critical
+    - alert: ClickHouseS3Errors
+      annotations:
+        summary: "ClickHouse S3 storage errors"
+        description: "ClickHouse pod {{ $labels.pod }} is experiencing S3 errors ({{ $value | humanize }}/s)."
+      expr: sum by (namespace, pod) (rate(ClickHouseErrorMetric_S3_ERROR[5m])) > 0
+      for: 5m
+      labels:
+        severity: critical
+    - alert: ClickHouseAuthFailures
+      annotations:
+        summary: "ClickHouse authentication failures"
+        description: "ClickHouse pod {{ $labels.pod }} is rejecting clients due to authentication failures ({{ $value | humanize }}/s)."
+      expr: sum by (namespace, pod) (rate(ClickHouseErrorMetric_AUTHENTICATION_FAILED[5m])) > 0
+      for: 5m
+      labels:
+        severity: warning
+    - alert: ClickHouseFailedInserts
+      annotations:
+        summary: "ClickHouse insert queries failing"
+        description: "ClickHouse pod {{ $labels.pod }} is experiencing failed insert queries ({{ $value | humanize }}/s)."
+      expr: sum by (namespace, pod) (rate(ClickHouseProfileEvents_FailedInsertQuery[5m])) > 0
+      for: 5m
+      labels:
+        severity: warning

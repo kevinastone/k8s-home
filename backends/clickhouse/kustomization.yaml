@@ -8,6 +8,7 @@ resources:
 - helmrelease.yaml
 - http-route.yaml
 - kubernetes-store.yaml
+- prometheus-rule.yaml
 - users.yaml
 - vector-creds.yaml
 components:
