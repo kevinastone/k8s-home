@@ -8,6 +8,7 @@ resources:
 - helmrelease-agent.yaml
 - helmrelease-aggregator.yaml
 - http-route.yaml
+- prometheus-rule.yaml
 # keep-sorted end
 components:
 - ../../components/namespace

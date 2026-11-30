@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: vector-rules
+  namespace: vector
+spec:
+  groups:
+  - name: vector
+    rules:
+    - alert: VectorDown
+      annotations:
+        summary: "Vector metrics target is down"
+        description: "No Vector pods are currently being scraped by VictoriaMetrics."
+      expr: absent(up{job="vector"} == 1)
+      for: 5m
+      labels:
+        severity: critical
+    - alert: VectorComponentErrors
+      annotations:
+        summary: "Vector component is reporting errors"
+        description: "Vector pod {{ $labels.namespace }}/{{ $labels.pod }} component {{ $labels.component_id }} is reporting {{ $labels.error_type }} errors ({{ $value | humanize }}/s)."
+      expr: sum by (namespace, pod, component_id, error_type) (rate(vector_component_errors_total[5m])) > 0
+      for: 5m
+      labels:
+        severity: warning
+    - alert: VectorDiscardedEvents
+      annotations:
+        summary: "Vector is discarding events"
+        description: "Vector pod {{ $labels.namespace }}/{{ $labels.pod }} component {{ $labels.component_id }} is discarding events ({{ $value | humanize }}/s)."
+      expr: sum by (namespace, pod, component_id) (rate(vector_component_discarded_events_total[5m])) > 0
+      for: 5m
+      labels:
+        severity: warning
+    - alert: VectorBufferNearFull
+      annotations:
+        summary: "Vector sink buffer is near capacity"
+        description: "Vector pod {{ $labels.namespace }}/{{ $labels.pod }} component {{ $labels.component_id }} buffer is {{ $value | humanizePercentage }} full."
+      expr: (vector_buffer_size_events / vector_buffer_max_size_events) > 0.8
+      for: 10m
+      labels:
+        severity: warning
