@@ -54,6 +54,7 @@ spec:
           limits:
             memory: 3Gi
         storage:
+          storageClassName: longhorn-retain
           resources:
             requests:
               storage: 50Gi
@@ -69,6 +70,7 @@ spec:
           storage:
             volumeClaimTemplate:
               spec:
+                storageClassName: longhorn-retain
                 accessModes:
                 - ReadWriteOnce
                 resources:
