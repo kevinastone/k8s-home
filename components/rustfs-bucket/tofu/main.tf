@@ -1,3 +1,18 @@
+import {
+  to = rustfs_bucket.bucket
+  id = var.AWS_ACCESS_KEY_ID
+}
+
+import {
+  to = rustfs_policy.policy
+  id = var.AWS_ACCESS_KEY_ID
+}
+
+import {
+  to = rustfs_user.user
+  id = var.AWS_ACCESS_KEY_ID
+}
+
 resource "rustfs_bucket" "bucket" {
   name          = var.AWS_ACCESS_KEY_ID
   force_destroy = var.force_destroy
