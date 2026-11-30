@@ -5,7 +5,7 @@ const GITHUB_KNOWN_HOSTS = "github.com ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItb
 const BOOTSTRAP_RELEASES = [
     {namespace: "prometheus", path: "crds/prometheus/helmrelease.yaml"}
     {namespace: "kube-system", path: "system/cilium/helmrelease.yaml"}
-    {namespace: "flux-system", path: "crds/flux-operator/helmrelease.yaml"}
+    {namespace: "flux-system", path: "operators/flux-operator/helmrelease.yaml"}
     {namespace: "flux-system", path: "system/fluxcd/helmrelease.yaml"}
 ]
 

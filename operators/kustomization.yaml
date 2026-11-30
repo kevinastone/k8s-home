@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+components:
+- ../components/helmrelease
+resources:
+# keep-sorted start
+- argo
+- dragonfly-operator
+- external-secrets
+- flux-operator
+- kaniop
+- kopiur
+- node-feature-discovery
+- postgres
+- snapshot-controller
+- tofu-controller
+- victoria-metrics-operator
+# keep-sorted end

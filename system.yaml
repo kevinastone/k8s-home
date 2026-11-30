@@ -6,7 +6,7 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
-  - name: crds
+  - name: operators
   - name: repos
   interval: 10m
   sourceRef:

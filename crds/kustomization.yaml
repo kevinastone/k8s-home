@@ -5,18 +5,7 @@ components:
 - ../components/helmrelease
 resources:
 # keep-sorted start
-- argo
 - cert-manager
-- dragonfly-operator
 - envoy-gateway
-- external-secrets
-- flux-operator
-- kaniop
-- kopiur
-- node-feature-discovery
-- postgres
 - prometheus
-- snapshot-controller
-- tofu-controller
-- victoria-metrics-operator
 # keep-sorted end

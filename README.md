@@ -117,7 +117,8 @@ The deployment flow is defined by the top-level Flux `Kustomization` manifests:
 
 ```
 ├── repos/          # Helm repository & OCI source definitions
-├── crds/           # Custom Resource Definitions & CRD controllers
+├── crds/           # Pure Custom Resource Definitions (cert-manager, envoy-gateway, prometheus)
+├── operators/      # Cluster operators & CRD controllers (CNPG, ESO, Flux Operator, VM Operator, etc.)
 ├── system/         # Core infrastructure (Cilium, Envoy Gateway, Storage, Cert-Manager)
 ├── monitoring/     # Observability stack (VictoriaMetrics, VictoriaLogs, Grafana, Alerting Rules, Vector)
 ├── backends/       # Foundational shared services (DNS, Kanidm, ClickHouse, MQTT, RustFS)

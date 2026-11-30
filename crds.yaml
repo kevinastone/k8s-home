@@ -10,7 +10,9 @@ spec:
     kind: GitRepository
     name: fluxcd-sync
   path: "./crds"
-  prune: true
+  # Temporarily disabled while operators/ adopts moved resources; re-enable after reconciliation
+  prune: false
+  wait: true
   timeout: 10m
   retryInterval: 1m
   decryption:

@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
 - repos.yaml
 - crds.yaml
+- operators.yaml
 - system.yaml
 - monitoring.yaml
 - backends.yaml
