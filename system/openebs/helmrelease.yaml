@@ -30,6 +30,17 @@ spec:
         csi.storage.k8s.io/fstype: ext4
         thinProvision: "true"
         storagePool: default
+    - name: openebs-rawfile-retain
+      enabled: true
+      isDefault: false
+      isDefaultClass: false
+      reclaimPolicy: Retain
+      volumeBindingMode: WaitForFirstConsumer
+      allowVolumeExpansion: true
+      parameters:
+        csi.storage.k8s.io/fstype: ext4
+        thinProvision: "true"
+        storagePool: default
     crds:
       enabled: false
     capabilities:
