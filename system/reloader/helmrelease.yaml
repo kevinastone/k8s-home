@@ -19,6 +19,7 @@ spec:
     fullnameOverride: reloader
     reloader:
       reloadStrategy: annotations
+      reloadOnCreate: true
       enableHA: true
       deployment:
         replicas: 2
