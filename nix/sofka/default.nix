@@ -16,7 +16,7 @@
       options.sofkaPlugins = lib.mkOption {
         type = lib.types.listOf yamlFormat.type;
         default = [ ];
-        description = "sofka plugin definitions injected via a wrapped sofka binary in the devShell";
+        description = "sofka plugin definitions installed into the devShell via XDG_DATA_DIRS";
       };
     }
   );
@@ -30,40 +30,36 @@
     }:
     let
       yamlFormat = pkgs.formats.yaml { };
-      sofkaPkg = inputs'.sofka.packages.default;
+      sofka = inputs'.sofka.packages.default;
       pluginsFile = yamlFormat.generate "sofka-plugins.yaml" {
         plugins_merge = "name";
         plugins = config.sofkaPlugins;
       };
-      # Workaround until sofka supports XDG_DATA_DIRS / XDG_CONFIG_DIRS layering:
-      # https://github.com/nklmilojevic/sofka/discussions/1134
-      sofkaConfig = pkgs.runCommandLocal "sofka-config" { } ''
-        mkdir -p $out/sofka/conf.d
-        cp ${pluginsFile} $out/sofka/conf.d/10-k8s-home.yaml
+      sofka-plugins = pkgs.runCommandLocal "sofka-plugins" { } ''
+        mkdir -p $out/share/sofka/conf.d
+        cp ${pluginsFile} $out/share/sofka/conf.d/10-k8s-home.yaml
       '';
-      sofka = pkgs.symlinkJoin {
-        name = "sofka";
-        paths = [ sofkaPkg ];
-        nativeBuildInputs = [ pkgs.makeWrapper ];
-        postBuild = ''
-          wrapProgram $out/bin/sofka \
-            --set XDG_CONFIG_HOME ${sofkaConfig}
-        '';
-      };
     in
     {
-      devShellPackages = [ sofka ];
+      devShellPackages = [
+        sofka
+        sofka-plugins
+      ];
 
       checks.sofka-plugins =
         pkgs.runCommandLocal "sofka-plugins-check"
           {
-            nativeBuildInputs = [ sofka ];
+            nativeBuildInputs = [
+              sofka
+              sofka-plugins
+            ];
           }
           ''
             export HOME="$TMPDIR/home"
             export XDG_CONFIG_HOME="$TMPDIR/config"
             export XDG_DATA_HOME="$TMPDIR/data"
             export XDG_STATE_HOME="$TMPDIR/state"
+            export XDG_DATA_DIRS="${sofka-plugins}/share"
             mkdir -p "$HOME" "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_STATE_HOME"
 
             output=$(sofka info --offline)
