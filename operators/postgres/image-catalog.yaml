@@ -9,7 +9,7 @@ spec:
   url: https://github.com/cloudnative-pg/artifacts
   ref:
     branch: main
-    commit: d1061354adcdb92e20bd93139aa74a5bb62ee4ff
+    commit: 39ecdd81dc3c3837108235136fb5d87522db8ff3
   ignore: |
     /*
     !/image-catalogs/
