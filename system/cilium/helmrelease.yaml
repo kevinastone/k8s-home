@@ -41,6 +41,10 @@ spec:
 
     kubeProxyReplacement: true
 
+    encryption:
+      enabled: true
+      type: wireguard
+
     externalIPs:
       enabled: true
 
