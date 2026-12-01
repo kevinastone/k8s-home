@@ -48,8 +48,8 @@ kubectl get secret -n kanidm kanidm-admin-passwords \
   -o jsonpath='{.data.idm_admin}' | base64 -d && echo
 
 # Authenticate via the Kanidm CLI and issue a 24h reset token
-nix run nixpkgs#kanidm_1_9 -- login -H https://idm.k8s.kevinastone.com -D idm_admin
-nix run nixpkgs#kanidm_1_9 -- person credential create-reset-token \
+nix run nixpkgs#kanidm_1_12 -- login -H https://idm.k8s.kevinastone.com -D idm_admin
+nix run nixpkgs#kanidm_1_12 -- person credential create-reset-token \
   -H https://idm.k8s.kevinastone.com -D idm_admin --ttl 86400 kstone
 ```
 

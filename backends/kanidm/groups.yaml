@@ -1,6 +1,22 @@
 apiVersion: kaniop.rs/v1beta1
 kind: KanidmGroup
 metadata:
+  name: all-accounts
+spec:
+  kanidmRef:
+    name: kanidm
+  kanidmName: idm_all_accounts
+  accountPolicy:
+    # 1 year (in seconds); Kanidm picks the smallest authSessionExpiry across
+    # all groups an account belongs to, so idm_all_accounts must be raised from
+    # its 86400s default for idm_all_persons' policy to take effect.
+    authSessionExpiry: 31536000
+    # Preserve Kanidm's default 10-minute read/write privilege window
+    privilegeExpiry: 600
+---
+apiVersion: kaniop.rs/v1beta1
+kind: KanidmGroup
+metadata:
   name: all-persons
 spec:
   kanidmRef:
