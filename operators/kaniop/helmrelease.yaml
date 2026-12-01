@@ -11,7 +11,7 @@ spec:
       interval: 12h
       url: oci://ghcr.io/pando85/helm-charts/kaniop
       ref:
-        tag: 0.25.2
+        tag: 0.26.0
   dependsOn:
   - name: prometheus-crds
     namespace: prometheus
