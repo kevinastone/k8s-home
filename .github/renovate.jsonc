@@ -8,6 +8,7 @@
     ":automergeDigest",
     ":disableRateLimiting"
   ],
+  "platformAutomerge": true,
   "rebaseWhen": "conflicted",
   "ignorePaths": ["**/resources/**"],
   "pinDigest": {
