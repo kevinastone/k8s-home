@@ -3,8 +3,7 @@ package policy
 import rego.v1
 
 import data.policy.audio
-import data.policy.file.path as filepath
-import data.policy.file.size as file_size
+import data.policy.file
 import data.policy.video
 
 error contains "No valid video stream found" if {
@@ -12,7 +11,7 @@ error contains "No valid video stream found" if {
 }
 
 error contains msg if {
-	some msg in filepath.error
+	some msg in file.error
 }
 
 error contains msg if {
@@ -23,7 +22,7 @@ skip contains "already efficiently encoded" if {
 	is_efficient_codec
 }
 
-skip contains $"{file_size.format_bytes(video.size)} is smaller than {file_size.format_bytes(minimum_size)}" if {
+skip contains $"{file.format_bytes(video.size)} is smaller than {file.format_bytes(minimum_size)}" if {
 	video.size < minimum_size
 }
 
@@ -66,14 +65,14 @@ reasons := (error | skip) | deny
 
 default final_output_filepath := ""
 
-final_output_filepath := filepath.final_output_filepath
+final_output_filepath := file.final_output_filepath
 
 # -------------------------------------------------------------
 # Helper Rules & Definitions
 # -------------------------------------------------------------
 
 efficient_codecs := {"hevc", "h265", "av1", "vp9"}
-minimum_size := 500 * file_size.MB
+minimum_size := 500 * file.MB
 
 is_efficient_codec if {
 	video.codec in efficient_codecs

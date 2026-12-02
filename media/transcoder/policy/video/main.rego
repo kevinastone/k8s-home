@@ -1,4 +1,3 @@
-# regal ignore:directory-package-mismatch
 package policy.video
 
 import rego.v1

@@ -1,5 +1,4 @@
-# regal ignore:directory-package-mismatch
-package policy.file.path
+package policy.file
 
 import rego.v1
 

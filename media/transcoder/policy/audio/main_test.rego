@@ -1,5 +1,4 @@
 # regal ignore:opa-fmt
-# regal ignore:directory-package-mismatch
 package policy.audio_test
 
 import rego.v1

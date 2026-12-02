@@ -1,4 +1,3 @@
-# regal ignore:directory-package-mismatch
 package policy.audio
 
 import rego.v1
