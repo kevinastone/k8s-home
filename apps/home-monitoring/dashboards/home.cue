@@ -1,6 +1,7 @@
 package monitoring
 
 import (
+	"list"
 	"k8s-home.internal/cue/grafana"
 )
 
@@ -37,7 +38,7 @@ let _clickhouseDS = {type: "grafana-clickhouse-datasource", uid: "clickhouse"}
 	statPanel: grafana.#StatPanel & {
 		title:      R.room
 		datasource: _clickhouseDS
-		gridPos:    {h: 5, w: 6}
+		gridPos: w: 8
 		options: {
 			orientation: "horizontal"
 			textMode:    "value_and_name"
@@ -72,7 +73,7 @@ let _clickhouseDS = {type: "grafana-clickhouse-datasource", uid: "clickhouse"}
 	graphPanel: grafana.#TimeSeriesPanel & {
 		title:      "\(R.room) Temperature History"
 		datasource: _clickhouseDS
-		gridPos:    {h: 4, w: 6}
+		gridPos: w: 16
 		fieldConfig: defaults: {
 			unit: "fahrenheit"
 			custom: {
@@ -105,7 +106,6 @@ let _clickhouseDS = {type: "grafana-clickhouse-datasource", uid: "clickhouse"}
 
 	out: grafana.#StatPanel & {
 		datasource: _clickhouseDS
-		gridPos:    {h: 3, w: 6}
 		options: {
 			orientation:            "auto"
 			textMode:               "value_and_name"
@@ -151,7 +151,6 @@ let _clickhouseDS = {type: "grafana-clickhouse-datasource", uid: "clickhouse"}
 	out: grafana.#StatPanel & {
 		title:      T.name
 		datasource: _clickhouseDS
-		gridPos:    {h: 3, w: 6}
 		options: graphMode: "none"
 		fieldConfig: defaults: mappings: [
 			{
@@ -187,23 +186,25 @@ let washerTile = #BinaryApplianceTile & {
 	threshold: 10
 }
 
-// Dashboard columns layout
-let roomColumns = [for r in #Rooms {
-	(#RoomPanels & {room: r.name, entity_id: r.entity_id}).out
-}]
-
-let powerColumn = [
-	for p in #PowerDevices {
-		(#PowerTile & {name: p.name, entity_id: p.entity_id}).out
-	},
-	washerTile.out,
-]
-
-let layout = grafana.#LayoutColumns & {
-	columns: [
-		for col in roomColumns {col},
-		powerColumn,
+// Dashboard rows layout (one row per room + Power row)
+let roomRows = grafana.#LayoutRows & {
+	defaultHeight: 5
+	rows: [
+		for r in #Rooms {
+			(#RoomPanels & {room: r.name, entity_id: r.entity_id}).out
+		},
 	]
+}
+
+let powerRow = grafana.#LayoutRows & {
+	defaultHeight: 3
+	startY:        roomRows.totalHeight
+	rows: [[
+		for p in #PowerDevices {
+			(#PowerTile & {name: p.name, entity_id: p.entity_id}).out
+		},
+		washerTile.out,
+	]]
 }
 
 // Final Dashboard Output
@@ -212,5 +213,5 @@ out: grafana.#Dashboard & {
 	uid:    "home-overview"
 	time:   (grafana.#Last & {in: "24h"}).out
 	tags:   ["home", "iot"]
-	panels: layout.out
+	panels: list.Concat([roomRows.out, powerRow.out])
 }

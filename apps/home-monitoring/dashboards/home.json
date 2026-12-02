@@ -63,7 +63,7 @@
             },
             "gridPos": {
                 "h": 5,
-                "w": 6,
+                "w": 8,
                 "x": 0,
                 "y": 0
             },
@@ -118,10 +118,10 @@
                 "overrides": []
             },
             "gridPos": {
-                "h": 4,
-                "w": 6,
-                "x": 0,
-                "y": 5
+                "h": 5,
+                "w": 16,
+                "x": 8,
+                "y": 0
             },
             "options": {
                 "legend": {
@@ -201,9 +201,9 @@
             },
             "gridPos": {
                 "h": 5,
-                "w": 6,
-                "x": 6,
-                "y": 0
+                "w": 8,
+                "x": 0,
+                "y": 5
             },
             "options": {
                 "orientation": "horizontal",
@@ -256,9 +256,9 @@
                 "overrides": []
             },
             "gridPos": {
-                "h": 4,
-                "w": 6,
-                "x": 6,
+                "h": 5,
+                "w": 16,
+                "x": 8,
                 "y": 5
             },
             "options": {
@@ -339,9 +339,9 @@
             },
             "gridPos": {
                 "h": 5,
-                "w": 6,
-                "x": 12,
-                "y": 0
+                "w": 8,
+                "x": 0,
+                "y": 10
             },
             "options": {
                 "orientation": "horizontal",
@@ -394,10 +394,10 @@
                 "overrides": []
             },
             "gridPos": {
-                "h": 4,
-                "w": 6,
-                "x": 12,
-                "y": 5
+                "h": 5,
+                "w": 16,
+                "x": 8,
+                "y": 10
             },
             "options": {
                 "legend": {
@@ -453,8 +453,8 @@
             "gridPos": {
                 "h": 3,
                 "w": 6,
-                "x": 18,
-                "y": 0
+                "x": 0,
+                "y": 15
             },
             "options": {
                 "orientation": "auto",
@@ -514,8 +514,8 @@
             "gridPos": {
                 "h": 3,
                 "w": 6,
-                "x": 18,
-                "y": 3
+                "x": 6,
+                "y": 15
             },
             "options": {
                 "orientation": "auto",
@@ -575,8 +575,8 @@
             "gridPos": {
                 "h": 3,
                 "w": 6,
-                "x": 18,
-                "y": 6
+                "x": 12,
+                "y": 15
             },
             "options": {
                 "orientation": "auto",
@@ -638,7 +638,7 @@
                 "h": 3,
                 "w": 6,
                 "x": 18,
-                "y": 9
+                "y": 15
             },
             "options": {
                 "graphMode": "none",
