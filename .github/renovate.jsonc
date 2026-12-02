@@ -39,6 +39,18 @@
     },
     {
       "customType": "regex",
+      "description": "Track OCI image volume references in workflow templates",
+      "managerFilePatterns": [
+        "/(^|/)workflow-template\\.yaml$/"
+      ],
+      "matchStrings": [
+        "reference:\\s*[\"']?(?<depName>[^\\s\"':@]+):(?<currentValue>[^\\s\"':@]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?[\"']?"
+      ],
+      "autoReplaceStringTemplate": "reference: {{{depName}}}:{{{newValue}}}{{#if newDigest}}@{{{newDigest}}}{{/if}}",
+      "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
       "description": "Track GitHub release asset URLs in Kustomize manifests",
       "managerFilePatterns": [
         "/(^|/)kustomization\\.ya?ml$/"
@@ -66,6 +78,11 @@
       "description": ["Group container digest updates into a single PR"],
       "matchUpdateTypes": ["digest"],
       "groupName": "docker-digests"
+    },
+    {
+      "description": ["Keep transcoder-policy digest updates independent from docker-digests"],
+      "matchPackageNames": ["ghcr.io/kevinastone/k8s-home/transcoder-policy"],
+      "groupName": null
     },
     {
       "matchPackageNames": ["csi-driver-smb"],

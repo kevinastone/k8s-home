@@ -1,0 +1,42 @@
+name: Publish Transcoder Policy
+on:
+  push:
+    branches:
+    - main
+    paths:
+    - media/transcoder/policy/**
+    - media/transcoder/default.nix
+    - .github/workflows/transcoder-policy.yaml
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7
+    - uses: cachix/install-nix-action@v32
+      with:
+        github_access_token: ${{ secrets.GITHUB_TOKEN }}
+    - name: Magic Nix Cache (Faster Builds)
+      uses: DeterminateSystems/magic-nix-cache-action@v15
+    - name: Test and Lint Policy
+      run: nix build -L .#checks.x86_64-linux.transcoder-opa-test .#checks.x86_64-linux.transcoder-regal-lint
+    - name: Log in to GHCR
+      uses: docker/login-action@v4
+      with:
+        registry: ghcr.io
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    - name: Build and Push Policy OCI Image to GHCR
+      env:
+        GITHUB_SHA: ${{ github.sha }}
+      run: nix run -L .#push-transcoder-policy-image

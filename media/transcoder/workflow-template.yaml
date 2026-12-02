@@ -61,8 +61,9 @@ spec:
       name: transcoder-scripts
       defaultMode: 0755
   - name: policy
-    configMap:
-      name: transcoder-policy
+    image:
+      reference: ghcr.io/kevinastone/k8s-home/transcoder-policy:main
+      pullPolicy: IfNotPresent
 
   templates:
   # DAG orchestrator: probe first, then evaluate, then transcode if eligible, then optionally delete the original
@@ -262,11 +263,11 @@ spec:
         ))}}
         EOF
 
-        # Evaluate Rego policy using the Kubernetes-native ..data symlink directory to recursively load modular packages while avoiding symlink duplicate traversal
-        /opa eval --format=raw --data=/policy/..data --input=/tmp/input.json "data.policy.should_transcode" > /tmp/should_transcode.txt
-        /opa eval --format=raw --data=/policy/..data --input=/tmp/input.json "data.policy.reasons" > /tmp/reasons.json
-        /opa eval --format=raw --data=/policy/..data --input=/tmp/input.json "data.policy.transcode_params" > /tmp/transcode_params.json
-        /opa eval --format=raw --data=/policy/..data --input=/tmp/input.json "data.policy.final_output_filepath" > /tmp/output_filepath.txt
+        # Evaluate pre-compiled OPA bundle mounted from the OCI image volume
+        /opa eval --format=raw --bundle=/policy/bundle.tar.gz --input=/tmp/input.json "data.policy.should_transcode" > /tmp/should_transcode.txt
+        /opa eval --format=raw --bundle=/policy/bundle.tar.gz --input=/tmp/input.json "data.policy.reasons" > /tmp/reasons.json
+        /opa eval --format=raw --bundle=/policy/bundle.tar.gz --input=/tmp/input.json "data.policy.transcode_params" > /tmp/transcode_params.json
+        /opa eval --format=raw --bundle=/policy/bundle.tar.gz --input=/tmp/input.json "data.policy.final_output_filepath" > /tmp/output_filepath.txt
 
         echo "OPA evaluation complete:"
         echo "  should_transcode: $(cat /tmp/should_transcode.txt)"
