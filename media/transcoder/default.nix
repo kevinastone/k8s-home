@@ -36,6 +36,7 @@ in
           name = policyImageName;
           tag = policyImageTag;
           architecture = "amd64";
+          compressor = "none";
           copyToRoot = config.packages.transcoder-policy-bundle;
           config = {
             Labels = {
@@ -58,7 +59,6 @@ in
           '';
         };
       };
-
       checks = {
         transcoder-opa-test =
           pkgs.runCommandLocal "transcoder-opa-test"
