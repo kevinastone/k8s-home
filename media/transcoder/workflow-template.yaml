@@ -62,7 +62,7 @@ spec:
       defaultMode: 0755
   - name: policy
     image:
-      reference: ghcr.io/kevinastone/k8s-home/transcoder-policy:main
+      reference: ghcr.io/kevinastone/k8s-home/transcoder-policy:main@sha256:1ca750954375be1a19b363cddc46a7defba81796738aeb1977abd82497d33808
       pullPolicy: IfNotPresent
 
   templates:
