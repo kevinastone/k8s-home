@@ -1,10 +1,13 @@
 servers:
 - name: news.newshosting.com
   displayname: Newshosting
+  port: 443
+  connections: 100
   username_env: NEWSHOSTING_USERNAME
   password_env: NEWSHOSTING_PASSWORD
 - name: newshosting.tweaknews.eu
   displayname: TweakNews
+  port: 443
   username_env: TWEAKNEWS_USERNAME
   password_env: TWEAKNEWS_PASSWORD
   priority: 1
