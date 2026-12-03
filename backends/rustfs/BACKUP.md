@@ -280,7 +280,7 @@ ______________________________________________________________________
 
 Deploy the backup job as its own `HelmRelease` (`backup/helmrelease.yaml`):
 
-- **Direct `rclone` invocation (`rclone sync rustfs: /backup`):** Upstream `docker.io/rclone/rclone` sets `ENTRYPOINT ["rclone"]`, so passing `args: ["sync", "rustfs:", "/backup", ...]` syncs every bucket in `rustfs` to `/NAS/rustfs-backup/<bucket>/` in a single command—no shell wrapper, no `initContainer`, and no `emptyDir` scratch volumes.
+- **Direct `rclone` invocation (`rclone sync rustfs: /backup`):** Upstream `ghcr.io/rclone/rclone` sets `ENTRYPOINT ["rclone"]`, so passing `args: ["sync", "rustfs:", "/backup", ...]` syncs every bucket in `rustfs` to `/NAS/rustfs-backup/<bucket>/` in a single command—no shell wrapper, no `initContainer`, and no `emptyDir` scratch volumes.
 - **Zero node disk usage:** `rclone` streams HTTP `GetObject` chunks in RAM (`16 MiB` buffer per transfer) straight into the SMB mount (`/backup`), writing any in-flight `.partial` files directly on the NAS share. Setting `RCLONE_CONFIG: "/dev/null"` and `limits.ephemeral-storage: 64Mi` enforces zero node disk staging at the kubelet level.
 - **Schedule alignment (`0 6 * * *` `America/Los_Angeles`):** Runs after `kopiur` (`~02:00`), `kanidm` (`04:00` UTC), and `postgres` base backups (`05:00`) complete.
 - **SMB & S3 flags:** `--modify-window=2s` avoids false re-uploads from SMB timestamp granularity without reading multi-GB files over LAN for checksums, `--fast-list` collapses thousands of ClickHouse `s3_cold` blobs and Barman WAL segments into paginated `ListObjectsV2` requests, and `--transfers=8 --checkers=16` parallelizes SMB metadata/file operations across ClickHouse's 3-character random object prefixes.
@@ -313,8 +313,8 @@ spec:
         containers:
           main:
             image:
-              repository: docker.io/rclone/rclone
-              tag: 1.73.3 # Pin @sha256 digest via `crane digest` before commit
+              repository: ghcr.io/rclone/rclone
+              tag: 1.76.0@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466
             args:
             - sync
             - "rustfs:"
@@ -366,7 +366,7 @@ spec:
         - path: /backup
 ```
 
-*(Before committing `backup/helmrelease.yaml`, resolve the current `docker.io/rclone/rclone` tag digest via `nix develop --command crane digest docker.io/rclone/rclone:1.73.3` so it matches the repository's `tag@sha256:...` convention. Job failures are already covered cluster-wide by `victoria-metrics-k8s-stack`'s built-in `KubeJobFailed` / `KubeCronJobRunning` rules.)*
+*(Before committing `backup/helmrelease.yaml`, resolve the current `ghcr.io/rclone/rclone` tag digest via `nix develop --command crane digest ghcr.io/rclone/rclone:1.76.0` so it matches the repository's `tag@sha256:...` convention. Job failures are already covered cluster-wide by `victoria-metrics-k8s-stack`'s built-in `KubeJobFailed` / `KubeCronJobRunning` rules.)*
 
 ______________________________________________________________________
 
