@@ -13,7 +13,7 @@ spec:
       path: /repo
       volume:
         pvc:
-          name: kopiur-repo
+          name: kopiur
   encryption:
     passwordSecretRef:
       name: kopiur-repository-secret

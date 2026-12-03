@@ -2,11 +2,11 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: kopiur-repo
+  name: kopiur
 spec:
   accessModes:
   - ReadWriteMany
-  storageClassName: storage-kopiur
+  storageClassName: storage-nas
   resources:
     requests:
       storage: 1Ti
