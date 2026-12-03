@@ -307,7 +307,7 @@ spec:
           schedule: "0 6 * * *"
           timeZone: America/Los_Angeles
           concurrencyPolicy: Forbid
-          successfulJobsHistory: 3
+          successfulJobsHistory: 1
           failedJobsHistory: 3
           ttlSecondsAfterFinished: 86400
         containers:
@@ -317,7 +317,7 @@ spec:
               tag: 1.73.3 # Pin @sha256 digest via `crane digest` before commit
             args:
             - sync
-            - rustfs:
+            - "rustfs:"
             - /backup
             - --fast-list
             - --modify-window=2s

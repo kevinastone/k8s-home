@@ -10,6 +10,7 @@ resources:
 - rustfs-root-secret.yaml
 - rustfs-kubernetes-store.yaml
 - prometheus-rule.yaml
+- backup
 configMapGenerator:
 - name: rustfs-dashboard
   options:

@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/refs/heads/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: rustfs-backup
+spec:
+  interval: 5m
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+    namespace: flux-system
+  values:
+    controllers:
+      main:
+        type: cronjob
+        cronjob:
+          schedule: "0 6 * * *"
+          timeZone: America/Los_Angeles
+          concurrencyPolicy: Forbid
+          successfulJobsHistory: 1
+          failedJobsHistory: 3
+          ttlSecondsAfterFinished: 86400
+        containers:
+          main:
+            image:
+              repository: docker.io/rclone/rclone
+              tag: 1.73.3@sha256:66af24d7c8809af336dc16068149257cf447c80f8c60aa9f5679153f42017b85
+            args:
+            - sync
+            - "rustfs:"
+            - /backup
+            - --fast-list
+            - --modify-window=2s
+            - --transfers=8
+            - --checkers=16
+            - --stats=30s
+            - --stats-one-line
+            - --log-level=INFO
+            env:
+              RCLONE_CONFIG: "/dev/null"
+              RCLONE_CONFIG_RUSTFS_TYPE: "s3"
+              RCLONE_CONFIG_RUSTFS_PROVIDER: "Other"
+              RCLONE_CONFIG_RUSTFS_ENV_AUTH: "true"
+              RCLONE_CONFIG_RUSTFS_ENDPOINT: "https://s3.k8s.kevinastone.com"
+              RCLONE_CONFIG_RUSTFS_REGION: "us-east-1"
+              RCLONE_CONFIG_RUSTFS_FORCE_PATH_STYLE: "true"
+            envFrom:
+            - secretRef:
+                name: rustfs-backup-creds
+            resources:
+              requests:
+                cpu: 100m
+                memory: 128Mi
+                ephemeral-storage: 10Mi
+              limits:
+                cpu: 1000m
+                memory: 512Mi
+                ephemeral-storage: 64Mi
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop: ["ALL"]
+    defaultPodOptions:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+    persistence:
+      backup:
+        existingClaim: rustfs-backup
+        globalMounts:
+        - path: /backup

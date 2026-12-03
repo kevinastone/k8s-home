@@ -8,8 +8,8 @@ ______________________________________________________________________
 
 While CloudNativePG (`postgres`) and `dragonfly` back up to the in-cluster `rustfs` S3 service and `kopiur` backs up key Longhorn PVCs to the NAS over SMB, several storage paths can be hardened further.
 
-- [ ] **Off-Cluster / 3-2-1 Backup Strategy for `rustfs`**:
-  - [ ] `postgres` (Barman) and `dragonfly` back up to `s3.k8s.kevinastone.com` (`rustfs`), which runs as a 3-node distributed erasure-coded cluster on `openebs-rawfile`. Add an off-cluster replication job (e.g., `rclone` CronJob to the NAS SMB share or Backblaze B2) for `rustfs` buckets to satisfy the 3-2-1 backup rule.
+- [x] **Off-Cluster / 3-2-1 Backup Strategy for `rustfs`**:
+  - [x] `postgres` (Barman) and `dragonfly` back up to `s3.k8s.kevinastone.com` (`rustfs`), which runs as a 3-node distributed erasure-coded cluster on `openebs-rawfile`. Add an off-cluster replication job (e.g., `rclone` CronJob to the NAS SMB share or Backblaze B2) for `rustfs` buckets to satisfy the 3-2-1 backup rule.
 - [ ] **Extend `components/kopiur` Backups to Remaining Stateful Media PVCs**:
   - [ ] Include [`components/kopiur`](./components/kopiur/kustomization.yaml) in [`media/kustomization.yaml`](./media/kustomization.yaml) and add the `kopiur.home-operations.com/backup: "true"` label to the `config` PVCs in [`media/qbittorrent/helmrelease.yaml`](./media/qbittorrent/helmrelease.yaml) (which holds `/config/qBittorrent/BT_backup` `.torrent` and `.fastresume` state) and [`media/sabnzbd/helmrelease.yaml`](./media/sabnzbd/helmrelease.yaml) (queue/history state).
 - [ ] **Optimize VictoriaLogs Storage & High Availability**:
