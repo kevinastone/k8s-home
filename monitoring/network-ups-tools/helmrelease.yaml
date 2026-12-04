@@ -36,7 +36,7 @@ spec:
           exporter:
             image:
               repository: ghcr.io/kevinastone/nix-containers/prometheus-nut-exporter
-              tag: 3.3.0@sha256:cfd6b96155803b2aa9d2c23bad08ea5d504f6b03f4909d5ea5c91fde096bb33c
+              tag: 3.3.0@sha256:a0a929aca821c67869668d407c4c4658de57bbd52895a60e9e103e8fd49a7dbe
             args:
             - --nut.vars_enable=
             securityContext:
