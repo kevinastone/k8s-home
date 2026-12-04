@@ -181,7 +181,7 @@ spec:
       - name: input_filepath
       - name: output_filepath
     container:
-      image: alpine:3@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+      image: ghcr.io/kevinastone/nix-containers/busybox:1.37.0@sha256:c7cd82ff11beb8d83163f04225ed0853c0ef64920f84616e8a2fb34d1b3e5eb8
       command: [/scripts/delete-original.sh]
       args:
       - "{{inputs.parameters.input_filepath}}"
@@ -286,7 +286,7 @@ spec:
       - name: output_filepath
       - name: replace_original
     container:
-      image: alpine:3@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+      image: ghcr.io/kevinastone/nix-containers/busybox:1.37.0@sha256:c7cd82ff11beb8d83163f04225ed0853c0ef64920f84616e8a2fb34d1b3e5eb8
       command: [/scripts/move-file.sh]
       args:
       - "{{inputs.parameters.input_filepath}}"
