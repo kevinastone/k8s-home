@@ -5,6 +5,7 @@ components:
 - ../components/helmrelease
 resources:
 # keep-sorted start
+- changedetection
 - dao-2048
 - home-monitoring
 - homepage
