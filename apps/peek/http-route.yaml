@@ -6,6 +6,7 @@ metadata:
   annotations:
     gethomepage.dev/enabled: "true"
     gethomepage.dev/group: Servers
+    gethomepage.dev/href: https://peek.k8s.kevinastone.com
     gethomepage.dev/icon: https://peek.k8s.kevinastone.com/icons/icon.svg
     gethomepage.dev/name: Peek
     gethomepage.dev/description: Self-hosted parcel tracker
