@@ -88,7 +88,10 @@ const updateBody = {
   enabled: true,
 };
 
-const putUrl = `${gotrueUrl}/admin/custom-providers/${encodeURIComponent(identifier)}`;
+// GoTrue validates the raw path parameter without percent-decoding `%3A`,
+// so preserve literal colons in the URL path segment.
+const pathIdentifier = identifier.split(":").map(encodeURIComponent).join(":");
+const putUrl = `${gotrueUrl}/admin/custom-providers/${pathIdentifier}`;
 const postUrl = `${gotrueUrl}/admin/custom-providers`;
 
 let res = await fetch(putUrl, {
