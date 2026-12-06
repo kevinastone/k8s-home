@@ -11,6 +11,7 @@ resources:
 - homepage
 - httpbox
 - isponsorblocktv
+- peek
 - super-sudoku
 - unifi
 - ws4kp

@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+components:
+- ../../../components/postgres
+resources:
+- database.yaml
+- roles.yaml
+patches:
+- patch: |-
+    apiVersion: postgresql.cnpg.io/v1
+    kind: Cluster
+    metadata:
+      name: postgres
+    spec:
+      enableSuperuserAccess: true
+      bootstrap:
+        initdb:
+          database: peek
+          owner: peek
+          postInitApplicationSQL:
+          # CNPG DatabaseRole has no per-role SET parameter field; GoTrue connects as `peek`.
+          - ALTER ROLE peek SET search_path = 'auth';
+          # CNPG Publication requires non-empty objects or allTables: true, which prevents
+          # upstream's `ALTER PUBLICATION supabase_realtime ADD TABLE ...` migrations.
+          - |-
+            DO $$
+            BEGIN
+              CREATE PUBLICATION supabase_realtime;
+            EXCEPTION WHEN duplicate_object THEN NULL;
+            END $$;
+- patch: |-
+    apiVersion: postgresql.cnpg.io/v1
+    kind: ScheduledBackup
+    metadata:
+      name: postgres
+    spec:
+      schedule: "0 15 5 * * *"
+- patch: |-
+    apiVersion: barmancloud.cnpg.io/v1
+    kind: ObjectStore
+    metadata:
+      name: postgres
+    spec:
+      configuration:
+        destinationPath: s3://postgres/peek

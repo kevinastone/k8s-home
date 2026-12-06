@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: peek
+resources:
+- external-secret.yaml
+- oauth2-client.yaml
+- postgres
+- helmrelease-gotrue.yaml
+- helmrelease-postgrest.yaml
+- helmrelease-peek.yaml
+- http-route.yaml
+configMapGenerator:
+- name: peek-init
+  files:
+  - scripts/sync-oidc.mjs
+components:
+- ../../components/namespace
+- ../../components/goldilocks
+- ../../components/kustomizeconfig

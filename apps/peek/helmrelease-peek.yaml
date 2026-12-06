@@ -1,0 +1,162 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/refs/heads/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: peek
+spec:
+  interval: 5m
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+    namespace: flux-system
+  values:
+    controllers:
+      main:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        initContainers:
+          grant-privileges:
+            image: &image
+              repository: ghcr.io/kevinastone/nix-containers/peek
+              tag: main
+            command:
+            - psql
+            - -X
+            - -v
+            - ON_ERROR_STOP=1
+            - -c
+            - >-
+              GRANT CONNECT ON DATABASE peek TO authenticator; GRANT USAGE ON SCHEMA auth, extensions TO anon, authenticated, service_role, authenticator; GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA auth TO anon, authenticated, service_role; ALTER DEFAULT PRIVILEGES FOR ROLE peek IN SCHEMA auth GRANT EXECUTE ON FUNCTIONS TO anon, authenticated, service_role; ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO anon, authenticated, service_role; ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO anon, authenticated, service_role; ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON FUNCTIONS TO anon, authenticated, service_role;
+            env: &superuserEnv
+              PGHOST:
+                valueFrom:
+                  secretKeyRef:
+                    name: postgres-superuser
+                    key: host
+              PGPORT:
+                valueFrom:
+                  secretKeyRef:
+                    name: postgres-superuser
+                    key: port
+              PGUSER:
+                valueFrom:
+                  secretKeyRef:
+                    name: postgres-superuser
+                    key: username
+              PGPASSWORD:
+                valueFrom:
+                  secretKeyRef:
+                    name: postgres-superuser
+                    key: password
+              PGDATABASE: peek
+            securityContext: &securityContext
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop:
+                - ALL
+          migrate:
+            image: *image
+            command:
+            - peek-migrate
+            env:
+              !!merge <<: *superuserEnv
+              DATABASE_URL: dbname=peek
+            securityContext: *securityContext
+          sync-oidc:
+            image:
+              repository: node
+              tag: 24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+            command:
+            - node
+            - /scripts/sync-oidc.mjs
+            env:
+              GOTRUE_URL: http://gotrue.peek.svc.cluster.local:9999
+              JWT_SECRET: &jwtSecret
+                valueFrom:
+                  secretKeyRef:
+                    name: peek-jwt
+                    key: JWT_SECRET
+              OIDC_IDENTIFIER: &oidcProvider custom:kanidm
+              OIDC_NAME: &oidcName Kanidm
+              OIDC_ISSUER: https://idm.k8s.kevinastone.com/oauth2/openid/peek
+              OIDC_CLIENT_ID:
+                valueFrom:
+                  secretKeyRef:
+                    name: peek-kanidm-oauth2-credentials
+                    key: CLIENT_ID
+              OIDC_CLIENT_SECRET:
+                valueFrom:
+                  secretKeyRef:
+                    name: peek-kanidm-oauth2-credentials
+                    key: CLIENT_SECRET
+            securityContext: *securityContext
+        containers:
+          main:
+            image: *image
+            env:
+              NODE_ENV: production
+              HOSTNAME: "0.0.0.0"
+              PORT: &port 3000
+              CANONICAL_ORIGIN: https://peek.k8s.kevinastone.com
+              TRUST_PROXY_HEADERS: "true"
+              SUPABASE_URL: https://peek-supabase.k8s.kevinastone.com
+              SUPABASE_PUBLIC_URL: https://peek-supabase.k8s.kevinastone.com
+              JWT_SECRET: *jwtSecret
+              AUTH_GOOGLE_ENABLED: "false"
+              AUTH_APPLE_ENABLED: "false"
+              AUTH_EMAIL_OTP_ENABLED: "false"
+              AUTH_OIDC_PROVIDER: *oidcProvider
+              AUTH_OIDC_NAME: *oidcName
+            ports:
+            - containerPort: *port
+              name: http
+            probes:
+              readiness: &probes
+                enabled: true
+                type: HTTP
+                path: /health
+                port: http
+                spec:
+                  periodSeconds: 15
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+              liveness:
+                !!merge <<: *probes
+                path: /health/live
+              startup:
+                !!merge <<: *probes
+                spec:
+                  periodSeconds: 5
+                  failureThreshold: 30
+            securityContext: *securityContext
+            resources:
+              requests:
+                cpu: 50m
+                memory: 256Mi
+              limits:
+                memory: 1Gi
+    defaultPodOptions:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+    persistence:
+      tmp:
+        type: emptyDir
+        globalMounts:
+        - path: /tmp
+      init:
+        type: configMap
+        name: peek-init # overridden by kustomizeconfig
+        advancedMounts:
+          main:
+            sync-oidc:
+            - path: /scripts
+              readOnly: true
+    service:
+      main:
+        controller: main
+        ports:
+          http:
+            port: *port
