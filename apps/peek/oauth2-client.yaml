@@ -11,6 +11,7 @@ spec:
   redirectUrl:
   - https://peek-supabase.k8s.kevinastone.com/auth/v1/callback
   disableConsentPrompt: true
+  allowInsecureClientDisablePkce: true
   preferShortUsername: true
   # 1 year (in seconds)
   refreshTokenExpiry: 31536000

@@ -10,11 +10,6 @@ resources:
 - helmrelease-postgrest.yaml
 - helmrelease-peek.yaml
 - http-route.yaml
-configMapGenerator:
-- name: peek-init
-  files:
-  - scripts/sync-oidc.sql
 components:
 - ../../components/namespace
 - ../../components/goldilocks
-- ../../components/kustomizeconfig
