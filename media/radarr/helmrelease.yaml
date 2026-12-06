@@ -19,7 +19,7 @@ spec:
           init-dirs:
             image:
               repository: ghcr.io/kevinastone/nix-containers/busybox
-              tag: 1.37.0@sha256:63455e297a50cde0b410ad8bf9fbd753e1abd1ee8a825d8d98ac70a4b41c3a99
+              tag: 1.37.0@sha256:a38e296f868a9839b24be8c7f4061a5064c7fe4221bf79a87de48347a5c68f10
             command:
             - /bin/sh
             - -c
@@ -34,7 +34,7 @@ spec:
           app:
             image:
               repository: ghcr.io/kevinastone/nix-containers/radarr
-              tag: 7.0.3.10918@sha256:9d1e5a7d96ac7db81086e917009a02517554a761298e01465b90e07389a32f28
+              tag: 7.0.3.10918@sha256:c2666c8b2a452e44e1af79cee4928d8c9c217280b103843bc85c180ee27002ae
             env:
               RADARR__APP__INSTANCENAME: Radarr
               RADARR__APP__THEME: dark
