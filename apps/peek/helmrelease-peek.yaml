@@ -132,14 +132,14 @@ spec:
                   periodSeconds: 15
                   timeoutSeconds: 5
                   failureThreshold: 3
-              liveness:
+              liveness: &liveProbe
                 !!merge <<: *probes
                 path: /health/live
               startup:
-                !!merge <<: *probes
+                !!merge <<: *liveProbe
                 spec:
                   periodSeconds: 5
-                  failureThreshold: 30
+                  failureThreshold: 6
             securityContext: *securityContext
             resources:
               requests:
