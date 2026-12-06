@@ -18,6 +18,20 @@ spec:
   hostnames:
   - peek.k8s.kevinastone.com
   rules:
+  # Allow Homepage (different subdomain) to embed Peek's icon despite Peek's default CORP: same-origin header.
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /icons/
+    filters:
+    - type: ResponseHeaderModifier
+      responseHeaderModifier:
+        set:
+        - name: Cross-Origin-Resource-Policy
+          value: same-site
+    backendRefs:
+    - name: peek
+      port: 3000
   - backendRefs:
     - name: peek
       port: 3000
