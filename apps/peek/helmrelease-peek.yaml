@@ -26,7 +26,7 @@ spec:
             - ON_ERROR_STOP=1
             - -c
             - >-
-              GRANT CONNECT ON DATABASE peek TO authenticator; GRANT USAGE ON SCHEMA auth, extensions TO anon, authenticated, service_role, authenticator; GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA auth TO anon, authenticated, service_role; ALTER DEFAULT PRIVILEGES FOR ROLE peek IN SCHEMA auth GRANT EXECUTE ON FUNCTIONS TO anon, authenticated, service_role; ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO anon, authenticated, service_role; ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO anon, authenticated, service_role; ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON FUNCTIONS TO anon, authenticated, service_role;
+              DO 'BEGIN CREATE PUBLICATION supabase_realtime; EXCEPTION WHEN duplicate_object THEN NULL; END;'; GRANT CONNECT ON DATABASE peek TO authenticator; GRANT USAGE ON SCHEMA auth, extensions TO anon, authenticated, service_role, authenticator; GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA auth TO anon, authenticated, service_role; ALTER DEFAULT PRIVILEGES FOR ROLE peek IN SCHEMA auth GRANT EXECUTE ON FUNCTIONS TO anon, authenticated, service_role; ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO anon, authenticated, service_role; ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO anon, authenticated, service_role; ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON FUNCTIONS TO anon, authenticated, service_role;
             env: &superuserEnv
               PGHOST:
                 valueFrom:

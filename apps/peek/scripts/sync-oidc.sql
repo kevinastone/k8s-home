@@ -36,3 +36,5 @@ ON CONFLICT (identifier) DO UPDATE SET
   cached_discovery = NULL,
   discovery_cached_at = NULL,
   updated_at = now();
+
+NOTIFY pgrst, 'reload schema';
