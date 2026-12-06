@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/refs/heads/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: gotrue
+spec:
+  interval: 5m
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+    namespace: flux-system
+  values:
+    controllers:
+      main:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        containers:
+          main:
+            image:
+              repository: supabase/gotrue
+              tag: v2.199.0@sha256:85c8323c05854ba911a8b2968c513e7e1b4cf7ebf75a30124ae923e7127cf01f
+            env:
+              GOTRUE_API_HOST: "0.0.0.0"
+              PORT: &port 9999
+              GOTRUE_API_PORT: *port
+              API_EXTERNAL_URL: https://peek-supabase.k8s.kevinastone.com
+              GOTRUE_SITE_URL: https://peek.k8s.kevinastone.com
+              GOTRUE_URI_ALLOW_LIST: "https://peek.k8s.kevinastone.com/**,peekdeliverytracker://auth-callback"
+              GOTRUE_CORS_ALLOWED_HEADERS: apikey
+              GOTRUE_DB_DRIVER: postgres
+              GOTRUE_DB_MAX_POOL_SIZE: "10"
+              GOTRUE_DB_MAX_IDLE_POOL_SIZE: "10"
+              DB_NAMESPACE: auth
+              GOTRUE_DB_NAMESPACE: auth
+              DATABASE_URL: &dbUri
+                valueFrom:
+                  secretKeyRef:
+                    name: postgres-app
+                    key: uri
+              GOTRUE_DB_DATABASE_URL: *dbUri
+              GOTRUE_JWT_ADMIN_ROLES: "supabase_admin,service_role"
+              GOTRUE_JWT_AUD: authenticated
+              GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+              GOTRUE_JWT_EXP: "3600"
+              GOTRUE_JWT_SECRET:
+                valueFrom:
+                  secretKeyRef:
+                    name: peek-jwt
+                    key: JWT_SECRET
+              GOTRUE_CUSTOM_OAUTH_ENABLED: "true"
+              GOTRUE_CUSTOM_OAUTH_EXTERNAL_URL: https://peek-supabase.k8s.kevinastone.com/auth/v1
+              GOTRUE_EXTERNAL_EMAIL_ENABLED: "false"
+              GOTRUE_EXTERNAL_PHONE_ENABLED: "false"
+              GOTRUE_SMS_AUTOCONFIRM: "false"
+              GOTRUE_EXTERNAL_ANONYMOUS_USERS_ENABLED: "false"
+              GOTRUE_SECURITY_MANUAL_LINKING_ENABLED: "false"
+              GOTRUE_MAILER_AUTOCONFIRM: "false"
+              GOTRUE_MAILER_URLPATHS_CONFIRMATION: /auth/v1/verify
+              GOTRUE_MAILER_URLPATHS_INVITE: /auth/v1/verify
+              GOTRUE_MAILER_URLPATHS_RECOVERY: /auth/v1/verify
+              GOTRUE_MAILER_URLPATHS_EMAIL_CHANGE: /auth/v1/verify
+              GOTRUE_MAILER_TEMPLATES_MAGIC_LINK: http://peek.peek.svc.cluster.local:3000/auth-emails/magic-link.html
+              GOTRUE_MAILER_TEMPLATES_CONFIRMATION: http://peek.peek.svc.cluster.local:3000/auth-emails/magic-link.html
+              GOTRUE_SMTP_SENDER_NAME: Peek
+            ports:
+            - containerPort: *port
+              name: http
+            probes:
+              liveness: &probes
+                enabled: true
+                type: HTTP
+                path: /health
+                port: http
+                spec:
+                  periodSeconds: 15
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+              readiness: *probes
+              startup:
+                !!merge <<: *probes
+                spec:
+                  periodSeconds: 5
+                  failureThreshold: 30
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop:
+                - ALL
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
+              limits:
+                memory: 128Mi
+    defaultPodOptions:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+    service:
+      main:
+        controller: main
+        ports:
+          http:
+            port: *port

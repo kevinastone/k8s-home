@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=https://datreeio.github.io/CRDs-catalog/postgresql.cnpg.io/databaserole_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: anon
+spec:
+  cluster:
+    name: postgres
+  name: anon
+  ensure: present
+  login: false
+  inherit: true
+---
+# yaml-language-server: $schema=https://datreeio.github.io/CRDs-catalog/postgresql.cnpg.io/databaserole_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: authenticated
+spec:
+  cluster:
+    name: postgres
+  name: authenticated
+  ensure: present
+  login: false
+  inherit: true
+---
+# yaml-language-server: $schema=https://datreeio.github.io/CRDs-catalog/postgresql.cnpg.io/databaserole_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: service-role
+spec:
+  cluster:
+    name: postgres
+  name: service_role
+  ensure: present
+  login: false
+  inherit: true
+  bypassrls: true
+---
+# yaml-language-server: $schema=https://datreeio.github.io/CRDs-catalog/postgresql.cnpg.io/databaserole_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: authenticator
+spec:
+  cluster:
+    name: postgres
+  name: authenticator
+  ensure: present
+  login: true
+  inherit: false
+  inRoles:
+  - anon
+  - authenticated
+  - service_role
+  passwordSecret:
+    name: peek-db-authenticator

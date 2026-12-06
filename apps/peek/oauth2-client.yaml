@@ -1,0 +1,22 @@
+apiVersion: kaniop.rs/v1beta1
+kind: KanidmOAuth2Client
+metadata:
+  name: peek
+spec:
+  kanidmRef:
+    name: kanidm
+    namespace: kanidm
+  displayname: Peek
+  origin: https://peek.k8s.kevinastone.com
+  redirectUrl:
+  - https://peek-supabase.k8s.kevinastone.com/auth/v1/callback
+  disableConsentPrompt: true
+  preferShortUsername: true
+  # 1 year (in seconds)
+  refreshTokenExpiry: 31536000
+  scopeMap:
+  - group: idm_all_persons
+    scopes:
+    - openid
+    - profile
+    - email
