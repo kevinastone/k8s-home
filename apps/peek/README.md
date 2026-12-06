@@ -14,7 +14,7 @@ ______________________________________________________________________
   - `/rest/v1/*` (prefix rewritten to `/`) → `Service/postgrest:3000`
   - `https://peek.k8s.kevinastone.com` → `Service/peek:3000`
 - **Kanidm OIDC (`oauth2-client.yaml`):** Declarative `KanidmOAuth2Client/peek` (`kaniop.rs/v1beta1`) granting `openid`, `profile`, and `email` scopes to `idm_all_persons` and syncing client credentials into `Secret/peek-kanidm-oauth2-credentials`.
-- **Peek (`helmrelease-peek.yaml`):** Runs the multi-arch distroless Nix image [`ghcr.io/kevinastone/nix-containers/peek`](https://github.com/kevinastone/nix-containers/tree/main/nix/containers/peek), which bundles headless Chromium, `catatonit`, the runtime auth config patch (`SUPABASE_PUBLIC_URL`/`SUPABASE_PUBLISHABLE_KEY`/`AUTH_*` read at runtime), deterministic HS256 JWT derivation from `JWT_SECRET` (`derive-supabase-keys.mjs`), upstream SQL migrations, and `peek-migrate`. Its three ordered `initContainers` apply Supabase schema/default privileges (`grant-privileges`), run `peek-migrate` (`migrate`), and idempotently upsert `custom:kanidm` in GoTrue's Admin API (`sync-oidc`, running `scripts/sync-oidc.mjs` from a `ConfigMap` on `node:24-alpine`) before startup.
+- **Peek (`helmrelease-peek.yaml`):** Runs the multi-arch distroless Nix image [`ghcr.io/kevinastone/nix-containers/peek`](https://github.com/kevinastone/nix-containers/tree/main/nix/containers/peek), which bundles headless Chromium, `catatonit`, the runtime auth config patch (`SUPABASE_PUBLIC_URL`/`SUPABASE_PUBLISHABLE_KEY`/`AUTH_*` read at runtime), deterministic HS256 JWT derivation from `JWT_SECRET` (`derive-supabase-keys.mjs`), upstream SQL migrations, and `peek-migrate`. Its three ordered `initContainers` apply Supabase schema/default privileges (`grant-privileges`), run `peek-migrate` (`migrate`), and idempotently upsert `custom:kanidm` directly into `auth.custom_oauth_providers` (`sync-oidc`, running `scripts/sync-oidc.sql` via `psql` from a `ConfigMap`) before startup.
 
 ______________________________________________________________________
 
@@ -22,7 +22,7 @@ ______________________________________________________________________
 
 Sign-in uses **Kanidm OIDC** (`Continue with Kanidm` → `https://idm.k8s.kevinastone.com/oauth2/openid/peek` → callback `https://peek-supabase.k8s.kevinastone.com/auth/v1/callback`); email OTP is disabled so no SMTP server is required.
 
-*(Note: Supabase GoTrue's `ValidateOAuthURL` requires the OIDC issuer hostname `idm.k8s.kevinastone.com` to resolve to a public IP address from inside the cluster.)*
+*(Note: `sync-oidc` upserts `custom:kanidm` directly into `auth.custom_oauth_providers` rather than calling GoTrue's `/admin/custom-providers` API because GoTrue's `ValidateOAuthURL` SSRF check unconditionally rejects OIDC issuers that resolve to private/RFC1918 IPs.)*
 
 No manual secret creation or 1Password item is required to deploy Peek—all required credentials are generated automatically in-cluster:
 

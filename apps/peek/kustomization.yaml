@@ -13,7 +13,7 @@ resources:
 configMapGenerator:
 - name: peek-init
   files:
-  - scripts/sync-oidc.mjs
+  - scripts/sync-oidc.sql
 components:
 - ../../components/namespace
 - ../../components/goldilocks

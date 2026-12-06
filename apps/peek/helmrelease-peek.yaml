@@ -64,19 +64,26 @@ spec:
               DATABASE_URL: dbname=peek
             securityContext: *securityContext
           sync-oidc:
-            image:
-              repository: node
-              tag: 24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+            image: *image
             command:
-            - node
-            - /scripts/sync-oidc.mjs
+            - psql
+            - -X
+            - -v
+            - ON_ERROR_STOP=1
+            - -v
+            - identifier=$(OIDC_IDENTIFIER)
+            - -v
+            - name=$(OIDC_NAME)
+            - -v
+            - issuer=$(OIDC_ISSUER)
+            - -v
+            - client_id=$(OIDC_CLIENT_ID)
+            - -v
+            - client_secret=$(OIDC_CLIENT_SECRET)
+            - -f
+            - /scripts/sync-oidc.sql
             env:
-              GOTRUE_URL: http://gotrue.peek.svc.cluster.local:9999
-              JWT_SECRET: &jwtSecret
-                valueFrom:
-                  secretKeyRef:
-                    name: peek-jwt
-                    key: JWT_SECRET
+              !!merge <<: *superuserEnv
               OIDC_IDENTIFIER: &oidcProvider custom:kanidm
               OIDC_NAME: &oidcName Kanidm
               OIDC_ISSUER: https://idm.k8s.kevinastone.com/oauth2/openid/peek
@@ -102,7 +109,11 @@ spec:
               TRUST_PROXY_HEADERS: "true"
               SUPABASE_URL: https://peek-supabase.k8s.kevinastone.com
               SUPABASE_PUBLIC_URL: https://peek-supabase.k8s.kevinastone.com
-              JWT_SECRET: *jwtSecret
+              JWT_SECRET:
+                valueFrom:
+                  secretKeyRef:
+                    name: peek-jwt
+                    key: JWT_SECRET
               AUTH_GOOGLE_ENABLED: "false"
               AUTH_APPLE_ENABLED: "false"
               AUTH_EMAIL_OTP_ENABLED: "false"
