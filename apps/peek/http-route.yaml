@@ -54,7 +54,8 @@ spec:
   - peek-supabase.k8s.kevinastone.com
   rules:
   # Strip /auth/v1 prefix before forwarding to GoTrue (which serves endpoints at /).
-  - matches:
+  - name: auth
+    matches:
     - path:
         type: PathPrefix
         value: /auth/v1
@@ -91,6 +92,7 @@ spec:
   - group: gateway.networking.k8s.io
     kind: HTTPRoute
     name: peek-supabase
+    sectionName: auth
   lua:
   - type: Inline
     inline: |-
