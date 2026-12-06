@@ -1,0 +1,131 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/refs/heads/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: changedetection
+spec:
+  interval: 5m
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+    namespace: flux-system
+  values:
+    controllers:
+      main:
+        strategy: Recreate
+        initContainers:
+          trawl:
+            restartPolicy: Always
+            image:
+              repository: ghcr.io/germondai/trawl
+              tag: 2.0.0
+            env:
+              SESSION_CACHE_DRIVER: memory
+              BROWSER_POOL_SIZE: "1"
+              MITM_ENABLED: "true"
+              MITM_HOST: 127.0.0.1
+              MITM_PORT: "8192"
+              MITM_CA_DIR: /data/proxy-ca
+              MITM_ALWAYS_SCRAPE: "false"
+            probes:
+              liveness: &trawl-probes
+                enabled: true
+                type: HTTP
+                path: /health
+                port: 8191
+              readiness: *trawl-probes
+              startup:
+                !!merge <<: *trawl-probes
+                spec:
+                  periodSeconds: 2
+                  failureThreshold: 30
+            resources:
+              requests:
+                cpu: 100m
+                memory: 512Mi
+              limits:
+                memory: 2Gi
+          trust-trawl-ca:
+            dependsOn:
+            - trawl
+            image:
+              repository: ghcr.io/dgtlmoon/changedetection.io
+              tag: 0.71.1
+            command:
+            - python3
+            - -c
+            args:
+            - |
+              import certifi, pathlib, urllib.request
+              ca_bundle = pathlib.Path(certifi.where()).read_bytes()
+              trawl_ca = urllib.request.urlopen("http://127.0.0.1:8191/proxy-ca.crt", timeout=30).read()
+              pathlib.Path("/certs/ca-bundle.pem").write_bytes(ca_bundle + b"\n" + trawl_ca)
+        containers:
+          app:
+            image:
+              repository: ghcr.io/dgtlmoon/changedetection.io
+              tag: 0.71.1
+            env:
+              PORT: &port 5000
+              BASE_URL: https://changedetection.k8s.kevinastone.com
+              DISABLE_VERSION_CHECK: "true"
+              USE_X_SETTINGS: "1"
+              HTTP_PROXY: http://127.0.0.1:8192
+              HTTPS_PROXY: http://127.0.0.1:8192
+              NO_PROXY: localhost,127.0.0.1,.svc,.cluster.local
+              REQUESTS_CA_BUNDLE: /certs/ca-bundle.pem
+              SSL_CERT_FILE: /certs/ca-bundle.pem
+              CURL_CA_BUNDLE: /certs/ca-bundle.pem
+            probes:
+              liveness: &probes
+                enabled: true
+                type: HTTP
+              readiness: *probes
+            resources:
+              requests:
+                cpu: 25m
+                memory: 145M
+              limits:
+                memory: 512M
+
+    service:
+      app:
+        controller: main
+        ports:
+          http:
+            port: 80
+            targetPort: *port
+
+    persistence:
+      data:
+        enabled: true
+        retain: true
+        size: 1Gi
+        accessMode: ReadWriteOnce
+        advancedMounts:
+          main:
+            app:
+            - path: /datastore
+      trawl-ca:
+        type: emptyDir
+        advancedMounts:
+          main:
+            trawl:
+            - path: /data/proxy-ca
+      dshm:
+        type: emptyDir
+        medium: Memory
+        sizeLimit: 1Gi
+        advancedMounts:
+          main:
+            trawl:
+            - path: /dev/shm
+      certs:
+        type: emptyDir
+        advancedMounts:
+          main:
+            trust-trawl-ca:
+            - path: /certs
+            app:
+            - path: /certs
+              readOnly: true
