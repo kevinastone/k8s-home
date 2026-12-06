@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: ghcr.io/kevinastone/nix-containers/prowlarr
-              tag: 3.0.2.5780@sha256:4df9e3db522845e63a789a7894d0ca576bed3678458936975d39b73d9ac71ee1
+              tag: 3.0.2.5780@sha256:db5b6435304957ef92e913c01eae3fbd8e0cad8ba2c4b2f8ad788011f7091c8c
             env:
               PROWLARR__APP__INSTANCENAME: Prowlarr
               PROWLARR__APP__THEME: dark
