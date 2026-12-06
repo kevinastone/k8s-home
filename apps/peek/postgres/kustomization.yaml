@@ -23,15 +23,6 @@ patches:
           - ALTER ROLE peek SET search_path = 'auth';
           # CNPG Publication requires non-empty objects or allTables: true, which prevents
           # upstream's `ALTER PUBLICATION supabase_realtime ADD TABLE ...` migrations.
-          # Use single-quoted DO syntax rather than `$$`: CNPG passes postInitApplicationSQL
-          # as initdb Job container args, where Kubernetes expands `$$` into `$`.
-          - |-
-            DO '
-            BEGIN
-              CREATE PUBLICATION supabase_realtime;
-            EXCEPTION WHEN duplicate_object THEN NULL;
-            END;
-            ';
 - patch: |-
     apiVersion: postgresql.cnpg.io/v1
     kind: ScheduledBackup
