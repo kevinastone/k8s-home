@@ -81,3 +81,27 @@ spec:
     backendRefs:
     - name: postgrest
       port: 3000
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: EnvoyExtensionPolicy
+metadata:
+  name: peek-supabase-oidc-provider-rewrite
+spec:
+  targetRefs:
+  - group: gateway.networking.k8s.io
+    kind: HTTPRoute
+    name: peek-supabase
+  lua:
+  - type: Inline
+    inline: |-
+      function envoy_on_request(request_handle)
+        local path = request_handle:headers():get(":path")
+        if path and (path:match("^/auth/v1/authorize%?") or path:match("^/authorize%?")) then
+          local rewritten = path
+            :gsub("([?&]provider=)custom%%3[aA]kanidm", "%1keycloak")
+            :gsub("([?&]provider=)custom:kanidm", "%1keycloak")
+          if rewritten ~= path then
+            request_handle:headers():replace(":path", rewritten)
+          end
+        end
+      end

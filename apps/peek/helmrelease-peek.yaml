@@ -93,7 +93,7 @@ spec:
               AUTH_GOOGLE_ENABLED: "false"
               AUTH_APPLE_ENABLED: "false"
               AUTH_EMAIL_OTP_ENABLED: "false"
-              AUTH_OIDC_PROVIDER: keycloak
+              AUTH_OIDC_PROVIDER: custom:kanidm
               AUTH_OIDC_NAME: Kanidm
             ports:
             - containerPort: *port
