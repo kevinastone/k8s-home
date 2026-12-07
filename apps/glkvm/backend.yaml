@@ -1,0 +1,17 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: Backend
+metadata:
+  name: glkvm
+  namespace: glkvm
+spec:
+  # GLKVM uses WebSockets over TLS (e.g. for signaling and terminal streams).
+  # gateway.envoyproxy.io/wss tells Envoy Gateway to use WebSocket over TLS
+  # and enforce HTTP/1.1 upstream for WebSocket upgrade handshakes.
+  appProtocols:
+  - gateway.envoyproxy.io/wss
+  endpoints:
+  - fqdn:
+      hostname: glkvm.home.kevinastone.com
+      port: 443
+  tls:
+    insecureSkipVerify: true

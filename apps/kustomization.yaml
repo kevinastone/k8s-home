@@ -7,6 +7,7 @@ resources:
 # keep-sorted start
 - changedetection
 - dao-2048
+- glkvm
 - home-monitoring
 - homepage
 - httpbox
