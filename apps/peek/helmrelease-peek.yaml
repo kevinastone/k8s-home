@@ -74,6 +74,34 @@ spec:
             - NOTIFY pgrst, 'reload schema';
             env: *superuserEnv
             securityContext: *securityContext
+          trawl:
+            restartPolicy: Always
+            image:
+              repository: ghcr.io/germondai/trawl
+              tag: 1.13.0@sha256:00a6f2e8f8c566b437ce78f2df3ee0d29f01ba10a88df7e80474101e33969562
+            env:
+              SESSION_CACHE_DRIVER: memory
+              BROWSER_POOL_SIZE: "1"
+              BROWSER_BLOCK_ADS: "false"
+              LOG_LEVEL: warn
+            probes:
+              liveness: &trawl-probes
+                enabled: true
+                type: HTTP
+                path: /health
+                port: 8191
+              readiness: *trawl-probes
+              startup:
+                !!merge <<: *trawl-probes
+                spec:
+                  periodSeconds: 2
+                  failureThreshold: 30
+            resources:
+              requests:
+                cpu: 100m
+                memory: 512Mi
+              limits:
+                memory: 2Gi
         containers:
           main:
             image: *image
@@ -95,6 +123,7 @@ spec:
               AUTH_EMAIL_OTP_ENABLED: "false"
               AUTH_OIDC_PROVIDER: custom:kanidm
               AUTH_OIDC_NAME: Kanidm
+              FLARESOLVERR_URL: http://127.0.0.1:8191
             ports:
             - containerPort: *port
               name: http
@@ -133,6 +162,14 @@ spec:
         type: emptyDir
         globalMounts:
         - path: /tmp
+      dshm:
+        type: emptyDir
+        medium: Memory
+        sizeLimit: 1Gi
+        advancedMounts:
+          main:
+            trawl:
+            - path: /dev/shm
     service:
       main:
         controller: main
