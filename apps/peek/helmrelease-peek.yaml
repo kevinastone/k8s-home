@@ -128,7 +128,7 @@ spec:
           chromium:
             image:
               repository: ghcr.io/kevinastone/nix-containers/chrome-headless-shell
-              tag: main
+              tag: 156.0.8078.4@sha256:9c46594199c9b179c5cd9ff2e967c2f6311042788258c304b9c994602c006736
             securityContext: *securityContext
             resources:
               requests:
