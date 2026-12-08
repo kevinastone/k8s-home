@@ -17,8 +17,8 @@ spec:
         initContainers:
           grant-privileges:
             image: &image
-              repository: ghcr.io/kevinastone/nix-containers/peek
-              tag: main@sha256:018c68662222307dd53141f72f718eeb500c6961bccc87f349d0d188ddbedb3f
+              repository: ghcr.io/kevinastone/nix-containers/peek-delivery-tracker
+              tag: main@sha256:004ff0e22daf077ddb865dd1cd9eacfbd4d9d9dae58c199c1d48d2524642b21b
             command:
             - psql
             - -X
