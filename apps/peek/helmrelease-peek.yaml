@@ -18,7 +18,7 @@ spec:
           grant-privileges:
             image: &image
               repository: ghcr.io/kevinastone/nix-containers/peek
-              tag: main@sha256:27f8726470bb20ec44c7996fed43ffe724b28799d65cd3052f696e41a088a7e6
+              tag: main@sha256:b80d022e4141e702e29a6cbe950927b6a64c000d9dbeb1af237be9db6f1abe34
             command:
             - psql
             - -X
