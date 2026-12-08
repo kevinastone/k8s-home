@@ -16,9 +16,9 @@ spec:
           reloader.stakater.com/auto: "true"
         initContainers:
           grant-privileges:
-            image: &image
-              repository: ghcr.io/kevinastone/nix-containers/peek-delivery-tracker
-              tag: main@sha256:23797b25743b7539f54fbd61d0d4ba8b2553494c57976a4fac1d710d7370b6ff
+            image: &psqlImage
+              repository: docker.io/library/postgres
+              tag: 19-alpine
             command:
             - psql
             - -X
@@ -56,7 +56,9 @@ spec:
                 drop:
                 - ALL
           migrate:
-            image: *image
+            image: &image
+              repository: ghcr.io/kevinastone/nix-containers/peek-delivery-tracker
+              tag: main@sha256:23797b25743b7539f54fbd61d0d4ba8b2553494c57976a4fac1d710d7370b6ff
             command:
             - peek-migrate
             env:
@@ -64,7 +66,7 @@ spec:
               DATABASE_URL: dbname=peek
             securityContext: *securityContext
           reload-postgrest:
-            image: *image
+            image: *psqlImage
             command:
             - psql
             - -X
