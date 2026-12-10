@@ -4,11 +4,13 @@ kind: Kustomization
 namespace: clickhouse
 resources:
 - datasource.yaml
+- gateway.yaml
 - helmrelease-ui.yaml
 - helmrelease.yaml
 - http-route.yaml
 - kubernetes-store.yaml
 - prometheus-rule.yaml
+- tcp-route.yaml
 - users.yaml
 - vector-creds.yaml
 components:
