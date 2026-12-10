@@ -7,6 +7,7 @@ spec:
   serviceAccountName: tf-runner
   interval: 10m
   approvePlan: auto
+  destroyResourcesOnDeletion: true
   path: ./backends/rustfs/backup/tofu
   sourceRef:
     kind: GitRepository
