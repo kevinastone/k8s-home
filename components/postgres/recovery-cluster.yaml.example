@@ -64,7 +64,13 @@ spec:
           serverName: postgres-v19
 
   postgresql:
+    synchronous:
+      method: any
+      number: 1
+      dataDurability: preferred
     parameters:
+      # Wait for standby OS page-cache write (no standby fsync) for ~1 RTT overhead with single-node RPO=0.
+      synchronous_commit: remote_write
       shared_buffers: 256MB
       max_connections: "20"
       max_slot_wal_keep_size: 256MB

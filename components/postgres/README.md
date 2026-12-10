@@ -8,7 +8,7 @@ ______________________________________________________________________
 
 - **Engine**: PostgreSQL 19 (`minimal-trixie`, CloudNativePG operator).
 - **Locale & Collation**: Built-in provider (`localeProvider: builtin`, `builtinLocale: PG_UNICODE_FAST`) with `C` POSIX ctype/collate—zero `glibc` or `libicu` collation dependencies across OS upgrades.
-- **Topology**: 2 instances per cluster configured with Pod Anti-Affinity across worker nodes.
+- **Topology**: 2 instances per cluster configured with Pod Anti-Affinity across worker nodes and best-effort synchronous replication (`method: any`, `number: 1`, `dataDurability: preferred`, `synchronous_commit: remote_write`).
 - **Local Storage**: `openebs-rawfile` for low-latency NVMe performance (`storage` and `walStorage`).
 - **Object Storage & Backups**:
   - Managed by the `barman-cloud.cloudnative-pg.io` plugin.

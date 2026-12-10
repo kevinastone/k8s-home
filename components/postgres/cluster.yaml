@@ -36,7 +36,13 @@ spec:
     highAvailability:
       enabled: true
   postgresql:
+    synchronous:
+      method: any
+      number: 1
+      dataDurability: preferred
     parameters:
+      # Wait for standby OS page-cache write (no standby fsync) for ~1 RTT overhead with single-node RPO=0.
+      synchronous_commit: remote_write
       max_slot_wal_keep_size: 96MB
       hot_standby_feedback: "on"
       wal_keep_size: 32MB
