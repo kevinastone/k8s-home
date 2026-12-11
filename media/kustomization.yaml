@@ -18,10 +18,14 @@ resources:
 - transcoder
 - http-route.yaml
 - security-policy.yaml
+- network-policy.yaml
 components:
 - ../components/helmrelease
 - ../components/namespace
 - ../components/tf-runner
+- ../components/netpol/isolate-ingress
+- ../components/netpol/allow-envoy
+- ../components/netpol/allow-monitoring
 patches:
 - target:
     group: helm.toolkit.fluxcd.io
