@@ -24,13 +24,12 @@
   config.perSystem =
     {
       config,
-      inputs',
       pkgs,
       ...
     }:
     let
       yamlFormat = pkgs.formats.yaml { };
-      sofka = inputs'.sofka.packages.default;
+      inherit (pkgs) sofka;
       pluginsFile = yamlFormat.generate "sofka-plugins.yaml" {
         plugins_merge = "name";
         plugins = config.sofkaPlugins;
