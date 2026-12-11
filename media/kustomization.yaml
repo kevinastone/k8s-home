@@ -18,13 +18,13 @@ resources:
 - transcoder
 - http-route.yaml
 - security-policy.yaml
-- network-policy.yaml
 components:
 - ../components/helmrelease
 - ../components/namespace
 - ../components/tf-runner
 - ../components/netpol/isolate-ingress
 - ../components/netpol/allow-envoy
+- ../components/netpol/allow-homepage
 - ../components/netpol/allow-monitoring
 patches:
 - target:
