@@ -14,6 +14,8 @@ components:
 - ../../components/goldilocks
 - ../../components/kustomizeconfig
 - ../../components/kopiur
+- ../../components/netpol/isolate-ingress
+- ../../components/netpol/allow-envoy
 secretGenerator:
 - name: zigbee2mqtt-secret
   files:

@@ -8,3 +8,5 @@ resources:
 components:
 - ../../components/auth/any
 - ../../components/namespace
+- ../../components/netpol/isolate-ingress
+- ../../components/netpol/allow-envoy

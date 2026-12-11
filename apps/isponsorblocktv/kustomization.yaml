@@ -7,3 +7,4 @@ resources:
 - external-secret.yaml
 components:
 - ../../components/namespace
+- ../../components/netpol/isolate-ingress

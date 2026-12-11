@@ -8,6 +8,8 @@ resources:
 components:
 - ../../components/namespace
 - ../../components/kustomizeconfig
+- ../../components/netpol/isolate-ingress
+- ../../components/netpol/allow-envoy
 secretGenerator:
 - name: ws4kp-secrets
   files:

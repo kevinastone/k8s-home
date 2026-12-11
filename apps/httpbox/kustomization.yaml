@@ -7,3 +7,5 @@ resources:
 - http-route.yaml
 components:
 - ../../components/namespace
+- ../../components/netpol/isolate-ingress
+- ../../components/netpol/allow-envoy

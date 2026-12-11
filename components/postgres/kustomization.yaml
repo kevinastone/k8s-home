@@ -6,3 +6,4 @@ resources:
 - cluster.yaml
 - backup.yaml
 - objectstore.yaml
+- network-policy.yaml

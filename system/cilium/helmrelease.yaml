@@ -36,7 +36,7 @@ spec:
 
     k8sNetworkPolicy:
       enabled: true
-    policyEnforcementMode: "never"
+    policyEnforcementMode: "default"
     l7Proxy: false
 
     kubeProxyReplacement: true
