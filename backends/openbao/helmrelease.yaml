@@ -42,7 +42,7 @@ spec:
           main:
             image:
               repository: ghcr.io/openbao/openbao
-              tag: 2.5.5
+              tag: 2.5.5@sha256:6150c4a6b62067db6141c8da7a6a6b5763f4f47c315343d0c848b40fecdfd452
             command:
             - bao
             args:
