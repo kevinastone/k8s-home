@@ -16,7 +16,7 @@ spec:
           main:
             image:
               repository: ghcr.io/caioricciuti/ch-ui
-              tag: v2.34.0@sha256:9675d0c2288d73e3bdf9809617a8905119dda5ca5f307b2c74e0f601732dc7cc
+              tag: v2.34.1@sha256:61991c783c242ae3bb93add9eab2c17440ae9d004dae7748e03c673ee6b162db
             args:
             - --pid-file=/app/data/ch-ui-server.pid
             env:
