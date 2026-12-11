@@ -1,0 +1,152 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/refs/heads/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: openbao
+spec:
+  interval: 5m
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+    namespace: flux-system
+  values:
+    controllers:
+      main:
+        type: statefulset
+        replicas: 1
+        strategy: RollingUpdate
+        annotations:
+          reloader.stakater.com/auto: "true"
+        statefulset:
+          podManagementPolicy: Parallel
+          serviceName:
+            identifier: headless
+          volumeClaimTemplates:
+          - name: data
+            accessMode: ReadWriteOnce
+            size: 5Gi
+            storageClass: longhorn-retain
+            labels:
+              kopiur.home-operations.com/backup: "true"
+            globalMounts:
+            - path: /openbao/data
+        pod:
+          affinity:
+            podAntiAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+              - labelSelector:
+                  matchLabels:
+                    app.kubernetes.io/name: openbao
+                topologyKey: kubernetes.io/hostname
+        containers:
+          main:
+            image:
+              repository: ghcr.io/openbao/openbao
+              tag: 2.5.5
+            args:
+            - server
+            - -config=/openbao/config/config.hcl
+            env:
+              K8S_POD_NAME:
+                valueFrom:
+                  fieldRef:
+                    fieldPath: metadata.name
+              BAO_RAFT_NODE_ID: "$(K8S_POD_NAME)"
+              BAO_API_ADDR: "http://$(K8S_POD_NAME).openbao-headless.openbao.svc.cluster.local:8200"
+              BAO_CLUSTER_ADDR: "http://$(K8S_POD_NAME).openbao-headless.openbao.svc.cluster.local:8201"
+            ports:
+            - containerPort: &httpPort 8200
+              name: http
+            - containerPort: &clusterPort 8201
+              name: cluster
+            probes:
+              liveness: &probes
+                enabled: true
+                type: HTTP
+                path: /v1/sys/health?standbyok=true&perfstandbyok=true
+                port: http
+              readiness: *probes
+              startup:
+                !!merge <<: *probes
+                spec:
+                  initialDelaySeconds: 2
+                  periodSeconds: 2
+                  failureThreshold: 30
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: {drop: ["ALL"]}
+            resources:
+              requests:
+                cpu: 25m
+                memory: 128Mi
+              limits:
+                memory: 512Mi
+    serviceAccount:
+      openbao: {}
+    rbac:
+      bindings:
+        openbao-auth-delegator:
+          type: ClusterRoleBinding
+          roleRef:
+            kind: ClusterRole
+            name: system:auth-delegator
+          subjects:
+          - identifier: openbao
+    defaultPodOptions:
+      automountServiceAccountToken: true
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 100
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+    service:
+      main:
+        controller: main
+        type: ClusterIP
+        ports:
+          http:
+            port: *httpPort
+            targetPort: http
+      headless:
+        controller: main
+        type: ClusterIP
+        clusterIP: None
+        publishNotReadyAddresses: true
+        ports:
+          http:
+            port: *httpPort
+            targetPort: http
+          cluster:
+            port: *clusterPort
+            targetPort: cluster
+    serviceMonitor:
+      main:
+        enabled: true
+        service:
+          identifier: main
+        endpoints:
+        - port: http
+          path: /v1/sys/metrics
+          params:
+            format:
+            - prometheus
+          interval: 30s
+    persistence:
+      config:
+        type: configMap
+        name: openbao-config # overridden by kustomizeconfig
+        globalMounts:
+        - path: /openbao/config
+          readOnly: true
+      secrets:
+        type: secret
+        name: openbao-unseal-key # overridden by kustomizeconfig
+        globalMounts:
+        - path: /openbao/unseal
+          readOnly: true
+      tmp:
+        type: emptyDir
+        globalMounts:
+        - path: /tmp

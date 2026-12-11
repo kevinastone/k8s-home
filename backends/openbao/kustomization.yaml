@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: openbao
+resources:
+- helmrelease.yaml
+- cluster-secret-store.yaml
+- network-policy.yaml
+components:
+- ../../components/namespace
+- ../../components/goldilocks
+- ../../components/kopiur/rolling
+- ../../components/kustomizeconfig
+- ../../components/netpol/isolate-ingress
+- ../../components/netpol/allow-monitoring
+configMapGenerator:
+- name: openbao-config
+  files:
+  - config/config.hcl
+- name: openbao-dashboard
+  options:
+    labels:
+      grafana_dashboard: "true"
+  files:
+  - dashboards/openbao.json
+secretGenerator:
+- name: openbao-unseal-key
+  files:
+  - current.key=secrets/unseal-key.encrypted

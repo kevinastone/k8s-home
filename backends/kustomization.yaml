@@ -12,6 +12,7 @@ resources:
 - kanidm
 - mqtt
 - one-password
+- openbao
 - postgres
 - rustfs
 - tailscale

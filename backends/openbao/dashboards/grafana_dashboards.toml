@@ -1,0 +1,5 @@
+#:schema ../../../monitoring/grafana/scripts/dashboard-schema.json
+
+[openbao]
+id = 23725
+datasource = { DS_PROMXY = "prometheus" }
