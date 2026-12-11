@@ -43,17 +43,22 @@ spec:
             image:
               repository: ghcr.io/openbao/openbao
               tag: 2.5.5
+            command:
+            - bao
             args:
             - server
             - -config=/openbao/config/config.hcl
             env:
-              K8S_POD_NAME:
-                valueFrom:
-                  fieldRef:
-                    fieldPath: metadata.name
-              BAO_RAFT_NODE_ID: "$(K8S_POD_NAME)"
-              BAO_API_ADDR: "http://$(K8S_POD_NAME).openbao-headless.openbao.svc.cluster.local:8200"
-              BAO_CLUSTER_ADDR: "http://$(K8S_POD_NAME).openbao-headless.openbao.svc.cluster.local:8201"
+            - name: K8S_POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: BAO_RAFT_NODE_ID
+              value: "$(K8S_POD_NAME)"
+            - name: BAO_API_ADDR
+              value: "http://$(K8S_POD_NAME).openbao-headless.openbao.svc.cluster.local:8200"
+            - name: BAO_CLUSTER_ADDR
+              value: "https://$(K8S_POD_NAME).openbao-headless.openbao.svc.cluster.local:8201"
             ports:
             - containerPort: &httpPort 8200
               name: http
