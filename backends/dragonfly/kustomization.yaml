@@ -5,50 +5,21 @@ namespace: dragonfly-operator-system
 components:
 - ../../components/rustfs-bucket
 patches:
-- patch: |-
-    $patch: delete
-    apiVersion: external-secrets.io/v1
-    kind: ExternalSecret
-    metadata:
-      name: rustfs-root-secret
 - target:
     group: infra.contrib.fluxcd.io
     version: v1alpha2
     kind: Terraform
     name: rustfs-bucket
   patch: |-
-    - op: remove
-      path: /spec/varsFrom
-    - op: add
-      path: /spec/vars
-      value:
-      - name: use_openbao
-        value: true
-      - name: bucket_name
-        value: dragonfly
+    - op: replace
+      path: /spec/vars/0/value
+      value: dragonfly
 - target:
     group: external-secrets.io
     version: v1
     kind: ExternalSecret
     name: s3-creds
   patch: |-
-    - op: remove
-      path: /spec/refreshPolicy
-    - op: add
-      path: /spec/refreshInterval
-      value: 1m
-    - op: add
-      path: /spec/secretStoreRef
-      value:
-        kind: ClusterSecretStore
-        name: openbao
     - op: replace
-      path: /spec/target/template/data
-      value:
-        AWS_ACCESS_KEY_ID: "{{ .AWS_ACCESS_KEY_ID }}"
-        AWS_SECRET_ACCESS_KEY: "{{ .AWS_SECRET_ACCESS_KEY }}"
-    - op: replace
-      path: /spec/dataFrom
-      value:
-      - extract:
-          key: s3/dragonfly
+      path: /spec/dataFrom/0/extract/key
+      value: s3/dragonfly

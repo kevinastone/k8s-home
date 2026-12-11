@@ -3,18 +3,18 @@ kind: ExternalSecret
 metadata:
   name: s3-creds
 spec:
-  refreshInterval: 1h
+  refreshInterval: 1m
   secretStoreRef:
     kind: ClusterSecretStore
-    name: postgres-kubernetes-store
+    name: openbao
   target:
     name: s3-creds
     creationPolicy: Owner
     template:
       engineVersion: v2
       data:
-        ACCESS_KEY: postgres
+        ACCESS_KEY: "{{ .AWS_ACCESS_KEY_ID }}"
         SECRET_KEY: "{{ .AWS_SECRET_ACCESS_KEY }}"
   dataFrom:
   - extract:
-      key: s3-creds
+      key: s3/postgres

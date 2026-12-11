@@ -4,6 +4,5 @@ kind: Component
 components:
 - ../tf-runner
 resources:
-- rustfs-root-secret.yaml
 - s3-creds.yaml
 - terraform.yaml

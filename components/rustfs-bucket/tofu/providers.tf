@@ -34,13 +34,12 @@ provider "vault" {
 }
 
 data "vault_kv_secret_v2" "rustfs_root" {
-  count = var.use_openbao ? 1 : 0
   mount = "internal"
   name  = "rustfs/root"
 }
 
 provider "rustfs" {
   endpoint   = var.rustfs_server
-  access_key = var.use_openbao ? data.vault_kv_secret_v2.rustfs_root[0].data["RUSTFS_ACCESS_KEY"] : var.RUSTFS_ACCESS_KEY
-  secret_key = var.use_openbao ? data.vault_kv_secret_v2.rustfs_root[0].data["RUSTFS_SECRET_KEY"] : var.RUSTFS_SECRET_KEY
+  access_key = data.vault_kv_secret_v2.rustfs_root.data["RUSTFS_ACCESS_KEY"]
+  secret_key = data.vault_kv_secret_v2.rustfs_root.data["RUSTFS_SECRET_KEY"]
 }

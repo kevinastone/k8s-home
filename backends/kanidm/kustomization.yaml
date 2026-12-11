@@ -14,11 +14,20 @@ components:
 - ../../components/rustfs-bucket
 patches:
 - target:
+    group: infra.contrib.fluxcd.io
+    version: v1alpha2
+    kind: Terraform
+    name: rustfs-bucket
+  patch: |-
+    - op: replace
+      path: /spec/vars/0/value
+      value: kanidm
+- target:
     group: external-secrets.io
     version: v1
     kind: ExternalSecret
     name: s3-creds
   patch: |-
     - op: replace
-      path: /spec/target/template/data/AWS_ACCESS_KEY_ID
-      value: kanidm
+      path: /spec/dataFrom/0/extract/key
+      value: s3/kanidm

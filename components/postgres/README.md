@@ -13,7 +13,7 @@ ______________________________________________________________________
 - **Object Storage & Backups**:
   - Managed by the `barman-cloud.cloudnative-pg.io` plugin.
   - Continuous WAL archiving and scheduled physical base backups (`ScheduledBackup`) stream to `rustfs` S3 (`s3.k8s.kevinastone.com`).
-  - S3 credentials are synchronized across namespaces using the `components/postgres` kustomize component via `ClusterSecretStore/rustfs-kubernetes-store`.
+  - S3 credentials are synchronized across namespaces using the `components/postgres` kustomize component via `ClusterSecretStore/openbao`.
 
 ______________________________________________________________________
 

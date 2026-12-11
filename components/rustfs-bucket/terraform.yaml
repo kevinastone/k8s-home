@@ -13,8 +13,6 @@ spec:
     kind: GitRepository
     name: fluxcd-sync
     namespace: flux-system
-  varsFrom:
-  - kind: Secret
-    name: rustfs-root-secret
-  - kind: Secret
-    name: s3-creds
+  vars:
+  - name: bucket_name
+    value: CHANGE_ME
