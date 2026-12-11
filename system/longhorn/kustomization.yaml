@@ -15,3 +15,7 @@ configMapGenerator:
       grafana_dashboard: 'true'
   files:
   - dashboards/longhorn.json
+components:
+- ../../components/netpol/isolate-ingress
+- ../../components/netpol/allow-envoy
+- ../../components/netpol/allow-monitoring
