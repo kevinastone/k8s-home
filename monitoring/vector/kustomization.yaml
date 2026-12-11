@@ -13,6 +13,9 @@ resources:
 components:
 - ../../components/namespace
 - ../../components/kustomizeconfig
+- ../../components/netpol/isolate-ingress
+- ../../components/netpol/allow-envoy
+- ../../components/netpol/allow-monitoring
 patches:
 - target:
     kind: Namespace

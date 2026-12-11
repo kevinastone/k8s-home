@@ -12,3 +12,6 @@ configMapGenerator:
 components:
 - ../../components/namespace
 - ../../components/kustomizeconfig
+- ../../components/netpol/isolate-ingress
+- ../../components/netpol/allow-envoy
+- ../../components/netpol/allow-homepage

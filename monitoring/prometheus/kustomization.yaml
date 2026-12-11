@@ -15,3 +15,5 @@ configMapGenerator:
 components:
 - ../../components/namespace
 - ../../components/goldilocks
+- ../../components/netpol/isolate-ingress
+- ../../components/netpol/allow-monitoring
