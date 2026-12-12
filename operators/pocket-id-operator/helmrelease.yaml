@@ -18,6 +18,14 @@ spec:
     crds: CreateReplace
     serverSideApply: enabled
   values:
+    metrics:
+      enabled: true
+      serviceMonitor:
+        enabled: true
+      dashboard:
+        enabled: true
+        labels:
+          grafana_dashboard: "true"
     pocket-id-instance:
       instance:
         enabled: false
