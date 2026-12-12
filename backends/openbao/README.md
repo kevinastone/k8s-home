@@ -23,6 +23,7 @@ ______________________________________________________________________
 | `internal/rustfs/root` | `PushSecret/rustfs-root-secret` (`rustfs`) | `tf-runner` in `rustfs-bucket` & `rustfs-backup` |
 | `internal/s3/<bucket>` | `Terraform/rustfs-bucket` (30d rotation) | `ExternalSecret/s3-creds` via `ClusterSecretStore/openbao` |
 | `internal/s3/rustfs-backup` | `Terraform/rustfs-backup` (30d rotation) | `ExternalSecret/rustfs-backup-creds` (`rustfs`) |
+| `internal/homepage/<app>` | `PushSecret` (`media/{sonarr,radarr,sabnzbd}`) | `ExternalSecret/homepage-secrets` (`homepage`) |
 
 ______________________________________________________________________
 

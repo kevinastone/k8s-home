@@ -6,44 +6,45 @@ Homepage discovers services dynamically by watching Kubernetes `HTTPRoute` and `
 
 ## Cross-Namespace Secret Aggregation
 
-Homepage service widgets (e.g., Radarr, Sonarr, SABnzbd) require API keys to fetch live status, queue progress, and statistics. Rather than duplicating API credentials or manually copying secrets into the `homepage` namespace, secrets are dynamically aggregated from remote application namespaces using [External Secrets Operator (ESO)](https://external-secrets.io/).
+Homepage service widgets (e.g., Radarr, Sonarr, SABnzbd) require API keys to fetch live status, queue progress, and statistics. Rather than duplicating API credentials or creating per-namespace `kubernetes`-provider `ClusterSecretStore`s, applications publish their `HOMEPAGE_VAR_*` keys into **OpenBao** (`internal/homepage/<app>`) and Homepage aggregates them with a single [External Secrets Operator (ESO)](https://external-secrets.io/) `ExternalSecret`.
 
 ### How It Works
 
 ```
 ┌────────────────────────────────────────────────────────┐
-│ App Namespace (e.g. `media`)                           │
+│ Any App Namespace (e.g. `media`)                       │
 │                                                        │
-│ ExternalSecret (radarr, sonarr, sabnzbd)               │
-│   ├── labels: { homepage.dev/secret: "true" }          │
-│   └── data: { HOMEPAGE_VAR_RADARR_API_KEY: "..." }     │
+│ PushSecret (or OpenTofu vault_kv_secret_v2)            │
+│   └── Writes { HOMEPAGE_VAR_RADARR_API_KEY: "..." }    │
+│       to OpenBao `internal/homepage/<app>`             │
 └───────────────────────────┬────────────────────────────┘
                             │
-                            │ Kubernetes Secret Store Provider
+                            ▼
+┌────────────────────────────────────────────────────────┐
+│ OpenBao (`ClusterSecretStore/openbao`, KV v2)          │
+│   ├── internal/homepage/radarr                         │
+│   ├── internal/homepage/sonarr                         │
+│   └── internal/homepage/sabnzbd                        │
+└───────────────────────────┬────────────────────────────┘
+                            │
                             ▼
 ┌────────────────────────────────────────────────────────┐
 │ `homepage` Namespace                                   │
 │                                                        │
-│ 1. ClusterSecretStore (`kubernetes-store.yaml`)        │
-│    └── Points to remote namespace (e.g., `media`)      │
-│                                                        │
-│ 2. ExternalSecret (`external-secret.yaml`)             │
-│    ├── Finds secrets with: homepage.dev/secret: "true" │
+│ 1. ExternalSecret (`external-secret.yaml`)             │
+│    ├── Finds all keys under path: `homepage`           │
 │    ├── merge.strategy: Extract                         │
-│    └── target.creationPolicy: Merge                    │
+│    └── target.creationPolicy: Owner                    │
 │                                                        │
-│ 3. Baseline Secret (`secret.yaml`)                     │
-│    └── Secret/homepage-secrets (anchors lifecycle)     │
-│                                                        │
-│ 4. Target Secret (`Secret/homepage-secrets`)           │
+│ 2. Target Secret (`Secret/homepage-secrets`)           │
 │    ├── HOMEPAGE_VAR_RADARR_API_KEY                     │
 │    ├── HOMEPAGE_VAR_SONARR_API_KEY                     │
 │    └── HOMEPAGE_VAR_SABNZBD_API_KEY                    │
 │                                                        │
-│ 5. Homepage Pod (`helmrelease.yaml`)                   │
+│ 3. Homepage Pod (`helmrelease.yaml`)                   │
 │    └── envFrom: [{ secretRef: homepage-secrets }]      │
 │                                                        │
-│ 6. HTTPRoute Annotation Interpolation                  │
+│ 4. HTTPRoute Annotation Interpolation                  │
 │    └── gethomepage.dev/widget.key:                     │
 │        "{{HOMEPAGE_VAR_RADARR_API_KEY}}"               │
 └────────────────────────────────────────────────────────┘
@@ -51,27 +52,35 @@ Homepage service widgets (e.g., Radarr, Sonarr, SABnzbd) require API keys to fet
 
 ### Components
 
-1. **Remote Secret Tagging (`homepage.dev/secret: "true"`)**:
-   Any application secret intended for Homepage labels its generated Secret with `homepage.dev/secret: "true"`, and formats the environment variable key using Homepage's variable prefix (e.g., `HOMEPAGE_VAR_<SERVICE>_API_KEY`).
+1. **Publishing to OpenBao (`internal/homepage/<app>`)**:
+   Any application exposing a widget secret pushes its `HOMEPAGE_VAR_<SERVICE>_API_KEY` into OpenBao under `homepage/<app>` via an ESO `PushSecret` (or OpenTofu `vault_kv_secret_v2`).
    *Example from [`media/radarr/external-secret.yaml`](../../media/radarr/external-secret.yaml):*
 
    ```yaml
-   template:
-     metadata:
-       labels:
-         homepage.dev/secret: "true"
+   apiVersion: external-secrets.io/v1alpha1
+   kind: PushSecret
+   metadata:
+     name: radarr-homepage-secret
+   spec:
+     refreshInterval: 1h
+     updatePolicy: Replace
+     deletionPolicy: Delete
+     secretStoreRefs:
+     - name: openbao
+       kind: ClusterSecretStore
+     selector:
+       secret:
+         name: radarr-secret
      data:
-       HOMEPAGE_VAR_RADARR_API_KEY: "{{ .password }}"
+     - match:
+         secretKey: HOMEPAGE_VAR_RADARR_API_KEY
+         remoteRef:
+           remoteKey: homepage/radarr
+           property: HOMEPAGE_VAR_RADARR_API_KEY
    ```
 
-1. **Cross-Namespace Secret Store (`kubernetes-store.yaml`)**:
-   A `ClusterSecretStore` configured with the `kubernetes` provider points to the target remote namespace (e.g., `remoteNamespace: media`) and authenticates via ESO's in-cluster `external-secrets` ServiceAccount.
-
 1. **ExternalSecret Aggregation (`external-secret.yaml`)**:
-   Homepage's `ExternalSecret` queries the store via `dataFrom[].find.tags` for `homepage.dev/secret: "true"`. It uses `rewrite[].merge.strategy: Extract` and `conflictPolicy: Ignore` to unpack all matching keys.
-
-1. **Lifecycle Anchor & Merge Policy (`secret.yaml`)**:
-   [`secret.yaml`](./secret.yaml) defines an empty baseline `Secret/homepage-secrets`. Homepage's `ExternalSecret` targets this secret with `creationPolicy: Merge`. This allows multiple distinct secret stores (e.g. `media-kubernetes-store`, or future stores for other namespaces) to merge their keys into `homepage-secrets` without conflicts or lifecycle ownership battles.
+   Homepage's `ExternalSecret` queries `ClusterSecretStore/openbao` via `dataFrom[].find` (`path: homepage`, `name.regexp: ".*"`) and uses `rewrite[].merge.strategy: Extract` with `conflictPolicy: Ignore` to unpack all matching `HOMEPAGE_VAR_*` keys into `Secret/homepage-secrets` (`creationPolicy: Owner`).
 
 1. **Injection into Homepage (`helmrelease.yaml`)**:
    The Homepage deployment injects all keys from `homepage-secrets` into the container environment via `envFrom`:
@@ -96,35 +105,9 @@ Homepage service widgets (e.g., Radarr, Sonarr, SABnzbd) require API keys to fet
 
 ## Adding Secrets from a New Namespace
 
-To expose secrets from a new namespace (e.g., `monitoring` or `home-assistant`) to Homepage:
+No changes in [`apps/homepage/`](./) are needed to onboard a new namespace:
 
-1. **Tag the Secret in the source namespace**:
-   Ensure the source `ExternalSecret` adds `homepage.dev/secret: "true"` to `template.metadata.labels` and exposes the key as `HOMEPAGE_VAR_<NAME>`.
-
-1. **Add a `ClusterSecretStore` for the namespace** (if one does not already exist):
-   Create a store in [`apps/homepage/`](./) pointing to `remoteNamespace: <namespace>`:
-
-   ```yaml
-   apiVersion: external-secrets.io/v1
-   kind: ClusterSecretStore
-   metadata:
-     name: <namespace>-kubernetes-store
-   spec:
-     provider:
-       kubernetes:
-         remoteNamespace: <namespace>
-         server:
-           url: https://kubernetes.default.svc
-           caProvider:
-             type: ConfigMap
-             name: kube-root-ca.crt
-             key: ca.crt
-             namespace: kube-system
-         auth:
-           serviceAccount:
-             name: external-secrets
-             namespace: external-secrets
-   ```
-
-1. **Add an `ExternalSecret` targeting `homepage-secrets`**:
-   Use `creationPolicy: Merge` targeting `homepage-secrets` so ESO merges keys into the existing secret without overwriting keys from other stores.
+1. **Publish the key to OpenBao under `homepage/<app>`:**
+   Add an ESO `PushSecret` (targeting `ClusterSecretStore/openbao`) or OpenTofu `vault_kv_secret_v2` writing `HOMEPAGE_VAR_<NAME>` to `homepage/<app>`.
+1. **Reference it in your `HTTPRoute` annotation:**
+   Homepage automatically picks up the new key on the next 1m `ExternalSecret` refresh and rolls via Reloader.
