@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+patches:
+- target:
+    group: kustomize.toolkit.fluxcd.io
+    version: v1
+    kind: Kustomization
+  patch: |-
+    apiVersion: kustomize.toolkit.fluxcd.io/v1
+    kind: Kustomization
+    metadata:
+      name: _
+    spec:
+      interval: 10m
+      sourceRef:
+        kind: GitRepository
+        name: fluxcd-sync
+      prune: true
+      timeout: 10m
+      retryInterval: 1m
+      decryption:
+        provider: sops
+        secretRef:
+          name: sops-age

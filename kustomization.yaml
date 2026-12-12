@@ -1,9 +1,11 @@
 # yaml-language-server: $schema=https://json.schemastore.org/kustomization
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
+components:
+- ./components/flux-kustomization
 resources:
 - repos.yaml
-- crds.yaml
+- crds
 - operators.yaml
 - system.yaml
 - monitoring.yaml

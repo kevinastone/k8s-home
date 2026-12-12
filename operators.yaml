@@ -6,7 +6,9 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
-  - name: crds
+  - name: crds-cert-manager
+  - name: crds-envoy-gateway
+  - name: crds-prometheus
   interval: 10m
   sourceRef:
     kind: GitRepository
