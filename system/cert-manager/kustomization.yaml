@@ -5,6 +5,7 @@ namespace: cert-manager
 resources:
 - helmrelease.yaml
 - cluster-issuer.yaml
+- internal-ca.yaml
 - prometheus-rule.yaml
 configMapGenerator:
 - name: cert-manager-dashboard

@@ -5,6 +5,7 @@ components:
 - ../components/helmrelease
 resources:
 # keep-sorted start
+- cert-manager
 - clickhouse
 - dns
 - dragonfly
