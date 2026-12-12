@@ -6,7 +6,6 @@ resources:
 - helmrelease.yaml
 - cluster-secret-store.yaml
 - cluster-secret-store-sdk.yaml
-- kubernetes-store.yaml
 components:
 - ../../components/namespace
 - ../../components/goldilocks
