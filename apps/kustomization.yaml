@@ -1,20 +1,18 @@
 # yaml-language-server: $schema=https://json.schemastore.org/kustomization
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-components:
-- ../components/helmrelease
 resources:
 # keep-sorted start
-- changedetection
-- dao-2048
-- glkvm
-- home-monitoring
-- homepage
-- httpbox
-- isponsorblocktv
-- peek
-- super-sudoku
-- unifi
-- ws4kp
-- zigbee2mqtt
+- changedetection/ks.yaml
+- dao-2048/ks.yaml
+- glkvm/ks.yaml
+- home-monitoring/ks.yaml
+- homepage/ks.yaml
+- httpbox/ks.yaml
+- isponsorblocktv/ks.yaml
+- peek/ks.yaml
+- super-sudoku/ks.yaml
+- unifi/ks.yaml
+- ws4kp/ks.yaml
+- zigbee2mqtt/ks.yaml
 # keep-sorted end

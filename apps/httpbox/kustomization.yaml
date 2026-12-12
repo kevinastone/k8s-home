@@ -6,6 +6,7 @@ resources:
 - helmrelease.yaml
 - http-route.yaml
 components:
+- ../../components/helmrelease
 - ../../components/namespace
 - ../../components/netpol/isolate-ingress
 - ../../components/netpol/allow-envoy

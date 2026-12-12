@@ -20,6 +20,7 @@ configMapGenerator:
   - resources/settings.yaml
   - resources/widgets.yaml
 components:
+- ../../components/helmrelease
 - ../../components/auth/any
 - ../../components/namespace
 - ../../components/goldilocks

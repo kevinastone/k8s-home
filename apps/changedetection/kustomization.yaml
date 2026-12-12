@@ -6,6 +6,7 @@ resources:
 - helmrelease.yaml
 - http-route.yaml
 components:
+- ../../components/helmrelease
 - ../../components/namespace
 - ../../components/goldilocks
 - ../../components/netpol/isolate-ingress
