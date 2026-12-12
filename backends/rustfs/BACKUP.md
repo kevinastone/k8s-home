@@ -7,7 +7,7 @@ ______________________________________________________________________
 ## Architecture Overview
 
 - **Storage (`system/csi-driver-smb/storage-class.yaml` & `backends/rustfs/backup/pvc.yaml`):** `PVC/rustfs-backup` (`ReadWriteMany`, `storageClassName: storage-nas`) dynamically provisions and mounts `//storage.home.kevinastone.com/NAS/rustfs-backup` with `onDelete: "retain"`, preserving NAS data across cluster teardowns and rebuilds.
-- **Read-Only S3 Credentials (`backends/rustfs/backup/backup-creds.yaml`, `terraform.yaml`, `tofu/`):** Provisions a dedicated `rustfs-backup` IAM user with wildcard read-only permissions (`s3:ListAllMyBuckets`, `s3:GetBucketLocation`, `s3:ListBucket`, `s3:GetObject`, `s3:GetObjectVersion` on `arn:aws:s3:::*` and `arn:aws:s3:::*/*`) so the backup job automatically discovers all buckets created by [`components/rustfs-bucket`](../../components/rustfs-bucket/tofu/main.tf) and can never mutate live objects in `rustfs`.
+- **Read-Only S3 Credentials (`backends/rustfs/backup/backup-creds.yaml`, `terraform.yaml`, `tofu/`):** OpenTofu reads `internal/rustfs/root` from OpenBao via `tf-runner` Kubernetes auth, provisions a dedicated `rustfs-backup` IAM user with wildcard read-only permissions (`s3:ListAllMyBuckets`, `s3:GetBucketLocation`, `s3:ListBucket`, `s3:GetObject`, `s3:GetObjectVersion` on `arn:aws:s3:::*` and `arn:aws:s3:::*/*`), rotates the secret key every 30 days (`time_rotating` + `random_password`), and writes the active credentials to OpenBao (`internal/s3/rustfs-backup`). `ExternalSecret/rustfs-backup-creds` syncs them from `ClusterSecretStore/openbao`.
 - **Scheduled Replication (`backends/rustfs/backup/helmrelease.yaml`):** `CronJob/rustfs-backup` runs daily at `06:00` (`America/Los_Angeles`, after `kopiur`, `kanidm`, and `postgres` backups complete) using `ghcr.io/rclone/rclone` with `rclone sync rustfs: /backup`, streaming objects in memory directly from `https://s3.k8s.kevinastone.com` to SMB3 with zero local node disk staging (`RCLONE_CONFIG: /dev/null`, `ephemeral-storage` limit `64Mi`).
 - **Alerting:** Job failures are covered cluster-wide by `victoria-metrics-k8s-stack`'s built-in `KubeJobFailed` and `KubeCronJobRunning` rules.
 
@@ -18,7 +18,8 @@ flowchart LR
     CH["ClickHouse\n(data-clickhouse-0)"] -.->|"kopiur @ 02:00 PT\n(/data + s3_cold pointers)"| KOP["/NAS/kopiur"]
     CH -->|"TTL +3d tiering"| RFS
     TF["Terraform CR\n(rustfs-backup)"] -->|"Wildcard read-only\nIAM user & policy"| RFS
-    ES["ExternalSecret\n(rustfs-backup-creds)"] --> TF
+    TF -->|"30d rotated creds\n(internal/s3/rustfs-backup)"| BAO["OpenBao\n(KV v2)"]
+    BAO --> ES["ExternalSecret\n(rustfs-backup-creds)"]
     ES --> CJ["CronJob: rustfs-backup\n(rclone sync rustfs: /backup @ 06:00 PT)"]
     RFS -->|"S3 ListBuckets + GetObject\n(streamed in RAM)"| CJ
   end

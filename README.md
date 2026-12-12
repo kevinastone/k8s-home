@@ -30,6 +30,7 @@ flowchart TD
 
         subgraph Security ["Identity, Secrets & Policy"]
             Kanidm["Kanidm + kaniop (OIDC / Passkeys)"]
+            OpenBao["OpenBao (In-Cluster KV v2)"]
             ESO["External Secrets Operator"]
             SOPS["SOPS (age encryption)"]
         end
@@ -59,6 +60,8 @@ flowchart TD
 
     Router <-->|BGP Peering / VIP Routes| Cilium
     OnePassword -->|ExternalSecrets| ESO
+    OpenBao -->|ExternalSecrets / PushSecrets| ESO
+    Tofu -->|Kubernetes Auth| OpenBao
     Cloudflare <-->|DNS Sync & Certificates| ExternalDNS
     ExternalDNS --> Cloudflare
 
@@ -90,8 +93,9 @@ ______________________________________________________________________
 ### Identity & Secrets Management
 
 - **Identity & SSO**: [Kanidm](https://kanidm.com/) managed declaratively via the [kaniop](https://github.com/pando85/kaniop) operator (`Kanidm`, `KanidmGroup`, `KanidmPersonAccount`, `KanidmOAuth2Client`) providing OIDC and WebAuthn/Passkey authentication.
-- **Primary (Runtime Secrets)**: [External Secrets Operator](https://external-secrets.io/) fetching secrets directly from **1Password** via the 1Password SDK / Connect `ClusterSecretStore`.
-- **Bootstrap Secrets**: [SOPS](https://github.com/getsops/sops) with `age` encryption for cluster bootstrap tokens (1Password credentials, Flux webhooks).
+- **External Secrets**: [External Secrets Operator](https://external-secrets.io/) syncing external/third-party credentials from **1Password** (`ClusterSecretStore/one-password`).
+- **In-Cluster Ephemeral Secrets**: [OpenBao](https://openbao.org/) (`backends/openbao/`, KV v2 `internal/`, SOPS static auto-unseal, Kubernetes auth) storing auto-generated and rotating in-cluster credentials (e.g., RustFS/S3 bucket & backup keys managed by OpenTofu) and serving them across namespaces via `ClusterSecretStore/openbao`.
+- **Bootstrap Secrets**: [SOPS](https://github.com/getsops/sops) with `age` encryption for cluster bootstrap tokens (1Password credentials, OpenBao static unseal key, Flux webhooks).
 
 ### Storage & Databases
 
