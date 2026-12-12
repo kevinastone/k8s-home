@@ -4,8 +4,19 @@ metadata:
   name: pocket-id
 spec:
   appUrl: https://id.k8s.kevinastone.com
+  uiConfigDisabled: true
+  analyticsDisabled: true
   replicas: 2
   fileBackend: database
+  ui:
+    appName: Homelab
+    homePageUrl: https://home.k8s.kevinastone.com
+    # 1 year (in minutes)
+    sessionDuration: 525600
+  userManagement:
+    allowUserSignups: disabled
+    allowOwnAccountEdit: false
+    emailsVerified: true
   databaseUrl:
     valueFrom:
       secretKeyRef:
