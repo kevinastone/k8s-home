@@ -10,7 +10,7 @@ spec:
     kind: GitRepository
     name: fluxcd-sync
   path: "./crds"
-  prune: true
+  prune: false
   wait: true
   timeout: 10m
   retryInterval: 1m
