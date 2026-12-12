@@ -93,8 +93,8 @@ spec:
               AUTH_GOOGLE_ENABLED: "false"
               AUTH_APPLE_ENABLED: "false"
               AUTH_EMAIL_OTP_ENABLED: "false"
-              AUTH_OIDC_PROVIDER: custom:kanidm
-              AUTH_OIDC_NAME: Kanidm
+              AUTH_OIDC_PROVIDER: custom:pocket-id
+              AUTH_OIDC_NAME: Pocket ID
               FLARESOLVERR_URL: http://127.0.0.1:8191
               TRACKING_CHROMIUM_CDP_URL: http://127.0.0.1:9222
             ports:

@@ -100,8 +100,11 @@ spec:
         local path = request_handle:headers():get(":path")
         if path and (path:match("^/auth/v1/authorize%?") or path:match("^/authorize%?")) then
           local rewritten = path
-            :gsub("([?&]provider=)custom%%3[aA]kanidm", "%1keycloak")
-            :gsub("([?&]provider=)custom:kanidm", "%1keycloak")
+            :gsub("([?&]provider=)custom%%3[aA]pocket%-id", "%1keycloak")
+            :gsub("([?&]provider=)custom:pocket%-id", "%1keycloak")
+          if not rewritten:match("[?&]scopes=") then
+            rewritten = rewritten .. "&scopes=openid"
+          end
           if rewritten ~= path then
             request_handle:headers():replace(":path", rewritten)
           end
