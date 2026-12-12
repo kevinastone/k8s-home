@@ -9,6 +9,12 @@ configMapGenerator:
 - name: recyclarr-config
   files:
   - resources/settings.yml
+- name: recyclarr-configs
+  options:
+    disableNameSuffixHash: true
+  files:
+  - resources/configs/sonarr.yml
+  - resources/configs/radarr.yml
 
 components:
 - ../../components/kustomizeconfig

@@ -119,14 +119,8 @@ spec:
           subPath: settings.yml
           readOnly: true
       configs:
-        type: projected
-        sources:
-        - configMap:
-            name: sonarr-recyclarr-config
-            optional: true
-        - configMap:
-            name: radarr-recyclarr-config
-            optional: true
+        type: configMap
+        name: recyclarr-configs
         globalMounts:
         - path: /config/configs
           readOnly: true
