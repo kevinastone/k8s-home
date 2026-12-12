@@ -19,7 +19,6 @@ spec:
       - source-controller
       - kustomize-controller
       - notification-controller
-      - image-automation-controller
-      - image-reflector-controller
+      - source-watcher
   podMetricsEndpoints:
   - port: http-prom
