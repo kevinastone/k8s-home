@@ -9,3 +9,8 @@ spec:
   - name: operator-external-secrets
   path: "./backends/cluster-secrets"
   wait: true
+  healthCheckExprs:
+  - apiVersion: external-secrets.io/v1
+    kind: ClusterExternalSecret
+    current: status.conditions.exists(e, e.type == 'Ready' && e.status == 'True')
+    failed: status.conditions.exists(e, e.type == 'Ready' && e.status == 'False')
