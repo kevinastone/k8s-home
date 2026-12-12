@@ -20,7 +20,7 @@ Interactive Nushell bootstrapper (`bootstrap-cluster`) for bringing a bare `kube
 1. **Core HelmReleases**: Reads `.metadata.name`, `.spec.chart.spec.url`, `.spec.chart.spec.ref.tag`, and `.spec.values` directly from the Flux `HelmRelease` manifests (zero duplication) and installs them in order:
    - [`../crds/prometheus/helmrelease.yaml`](../crds/prometheus/helmrelease.yaml) (`prometheus-crds` in `prometheus` — installed first so `ServiceMonitor` CRDs exist before Cilium)
    - [`../system/cilium/helmrelease.yaml`](../system/cilium/helmrelease.yaml) (`cilium` in `kube-system`), then waits for all nodes to report `Ready`
-   - [`../crds/flux-operator/helmrelease.yaml`](../crds/flux-operator/helmrelease.yaml) (`flux-operator` in `flux-system`)
+   - [`../operators/flux-operator/helmrelease.yaml`](../operators/flux-operator/helmrelease.yaml) (`flux-operator` in `flux-system`)
    - [`../system/fluxcd/helmrelease.yaml`](../system/fluxcd/helmrelease.yaml) (`flux` in `flux-system`)
 1. **Verification**: Waits for `gitrepository/fluxcd-sync` in `flux-system` and prints `flux get kustomizations`.
 
