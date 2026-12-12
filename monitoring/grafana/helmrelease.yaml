@@ -29,7 +29,7 @@ spec:
         name: Pocket ID
         icon: signin
         client_id: grafana
-        scopes: openid profile email offline_access
+        scopes: openid profile email groups offline_access
         empty_scopes: false
         auth_url: https://id.k8s.kevinastone.com/authorize
         token_url: https://id.k8s.kevinastone.com/api/oidc/token
