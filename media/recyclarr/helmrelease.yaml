@@ -13,12 +13,22 @@ spec:
       ref:
         tag: 9.1.0
   values:
-    controller:
-      kind: CronJob
+    auth:
+      disabled: true
     deploymentAnnotations:
       reloader.stakater.com/auto: "true"
     configs:
       existingConfigMap: recyclarr-configs
+    settings:
+      content: |
+        server:
+          logging:
+            files: false
+          management:
+            metrics: true
+          schedule:
+            enabled: true
+            cron: "*/10 * * * *"
     envFrom:
     - secretRef:
         name: sonarr-secret
@@ -28,10 +38,11 @@ spec:
         optional: true
     persistence:
       state:
-        enabled: true
         storageClass: longhorn
-        accessMode: ReadWriteOnce
-        size: 1Gi
+    serviceMonitor:
+      enabled: true
+    prometheusRule:
+      enabled: true
     resources:
       requests:
         cpu: 10m
