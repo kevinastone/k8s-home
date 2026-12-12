@@ -21,7 +21,6 @@ spec:
           values:
           - clickhouse
           - dragonfly-operator-system
-          - kanidm
           - media
           - postgres
           - rustfs

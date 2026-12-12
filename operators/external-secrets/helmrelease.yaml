@@ -26,21 +26,6 @@ spec:
 
     leaderElect: true
 
-    genericTargets:
-      enabled: true
-      resources:
-      - apiGroup: kaniop.rs
-        resources:
-        - kanidmpersonaccounts
-        verbs:
-        - get
-        - list
-        - watch
-        - create
-        - update
-        - patch
-        - delete
-
     serviceMonitor:
       enabled: true
 

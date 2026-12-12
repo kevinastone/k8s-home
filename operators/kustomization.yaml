@@ -8,7 +8,6 @@ resources:
 - dragonfly-operator/ks.yaml
 - external-secrets/ks.yaml
 - flux-operator/ks.yaml
-- kaniop/ks.yaml
 - kopiur/ks.yaml
 - node-feature-discovery/ks.yaml
 - pocket-id-operator/ks.yaml
