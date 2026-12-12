@@ -17,16 +17,7 @@ ______________________________________________________________________
 
 ______________________________________________________________________
 
-## 2. FluxCD Lifecycle & Cold-Bootstrap Hygiene
-
-- [ ] **Fix Cold-Bootstrap Dependency Inversion Between `system` `ExternalSecret`s and `backends/one-password`**:
-  - **Benefit:** Eliminates noisy `CreateContainerConfigError` / missing-store reconciliation errors during a cold cluster bootstrap and keeps the Flux dependency graph acyclic if `wait: true` is ever enabled.
-  - **Current state:** [`backends.yaml`](./backends.yaml) depends on [`system.yaml`](./system.yaml) (`dependsOn: [system]`), yet 4 directories in `system/` (`cluster-secrets`, `csi-driver-smb`, `kopiur`, `tailscale-operator`) create `ExternalSecret`s targeting `ClusterSecretStore/one-password`, which is deployed later in [`backends/one-password/`](./backends/one-password/kustomization.yaml).
-  - **Approach:** Move `one-password` into `system/` (or into a dedicated `secrets` Flux `Kustomization` ordered between `operators` and `system`).
-
-______________________________________________________________________
-
-## 3. Stretch / Learning Projects
+## 2. Stretch / Learning Projects
 
 - [ ] **Custom `kube-rs` Operator for Per-App ClickHouse Users**:
   - **Benefit:** Replaces centralized `users.d` secret provisioning in [`backends/clickhouse/users.yaml`](./backends/clickhouse/users.yaml) with self-service per-namespace `ClickHouseUser` CRs while keeping admin credentials inside the `clickhouse` namespace. Currently only covers 2 app users (`grafana`, `vector`), so this is tracked as a Rust/Kubernetes operator learning exercise (and potential pattern for `RustFSBucket`).

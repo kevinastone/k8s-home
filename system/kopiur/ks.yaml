@@ -6,6 +6,7 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
+  - name: backend-one-password
   - name: operator-external-secrets
   - name: operator-kopiur
   path: "./system/kopiur"
