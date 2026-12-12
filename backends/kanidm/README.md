@@ -10,7 +10,7 @@ ______________________________________________________________________
 - **HA Kanidm Cluster (`backends/kanidm/kanidm.yaml`):** 2 active-active `write_replica` pods (`kanidm-default-0`, `kanidm-default-1`) backed by `openebs-rawfile` RWO PVCs with host anti-affinity on `idm.k8s.kevinastone.com`.
 - **TLS (`backends/kanidm/certificate.yaml` & `http-route.yaml`):**
   - Public browser/client HTTPS terminates on `public-gateway` (`envoy` namespace) using the `*.k8s.kevinastone.com` Let's Encrypt wildcard cert, with cookie-based `sessionPersistence` (`kanidm_session`) so multi-step WebAuthn ceremonies stay pinned to one replica.
-  - Upstream Envoy → Kanidm (`8443`) TLS uses an in-namespace `cert-manager` CA (`Certificate/kanidm-ca` → `Certificate/kanidm-tls`), projected into `ConfigMap/kanidm-ca` for `BackendTLSPolicy/kanidm`.
+  - Upstream Envoy → Kanidm (`8443`) TLS uses the shared `cert-manager` internal CA (`ClusterIssuer/internal-ca` → `Certificate/kanidm-tls`), distributed as `ConfigMap/internal-ca` via `trust-manager` (`Bundle/internal-ca`) for `BackendTLSPolicy/kanidm` and `kanidm-token-coalescer`.
 - **OAuth2 Token Refresh Coalescer (`helmrelease-token-coalescer.yaml`):**
   - `HTTPRoute/kanidm` routes `Exact /oauth2/token` through [`oauth2-refresh-coalescer`](https://github.com/kevinastone/oauth2-refresh-coalescer) (`kanidm-token-coalescer`), a single-replica stateless Rust singleflight proxy (`CACHE_TTL_SECS=10`) upstream of `Service/kanidm` (`8443`).
   - Prevents parallel browser XHRs across Envoy Gateway threads/pods from racing the same `refresh_token` and triggering Kanidm's single-use refresh token replay revocation, while bypassing `authorization_code` exchanges and never caching `4xx`/`5xx` errors (preserving ≤15m logout revocation).

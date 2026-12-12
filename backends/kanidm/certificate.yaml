@@ -1,37 +1,3 @@
-# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/cert-manager.io/issuer_v1.json
-apiVersion: cert-manager.io/v1
-kind: Issuer
-metadata:
-  name: kanidm-selfsigned
-spec:
-  selfSigned: {}
----
-# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/cert-manager.io/certificate_v1.json
-apiVersion: cert-manager.io/v1
-kind: Certificate
-metadata:
-  name: kanidm-ca
-spec:
-  isCA: true
-  commonName: kanidm-ca
-  secretName: kanidm-ca
-  duration: 87600h
-  privateKey:
-    algorithm: ECDSA
-    size: 256
-  issuerRef:
-    name: kanidm-selfsigned
-    kind: Issuer
----
-# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/cert-manager.io/issuer_v1.json
-apiVersion: cert-manager.io/v1
-kind: Issuer
-metadata:
-  name: kanidm-ca
-spec:
-  ca:
-    secretName: kanidm-ca
----
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/cert-manager.io/certificate_v1.json
 apiVersion: cert-manager.io/v1
 kind: Certificate
@@ -43,56 +9,9 @@ spec:
     algorithm: ECDSA
     size: 256
   issuerRef:
-    name: kanidm-ca
-    kind: Issuer
+    name: internal-ca
+    kind: ClusterIssuer
   dnsNames:
-  - idm.k8s.kevinastone.com
   - kanidm
   - kanidm.kanidm.svc
   - kanidm.kanidm.svc.cluster.local
----
-# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/external-secrets.io/clustersecretstore_v1.json
-apiVersion: external-secrets.io/v1
-kind: ClusterSecretStore
-metadata:
-  name: kanidm-kubernetes-store
-spec:
-  conditions:
-  - namespaces:
-    - kanidm
-  provider:
-    kubernetes:
-      remoteNamespace: kanidm
-      server:
-        url: https://kubernetes.default.svc
-        caProvider:
-          type: ConfigMap
-          name: kube-root-ca.crt
-          key: ca.crt
-          namespace: kube-system
-      auth:
-        serviceAccount:
-          name: external-secrets
-          namespace: external-secrets
----
-# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/external-secrets.io/externalsecret_v1.json
-apiVersion: external-secrets.io/v1
-kind: ExternalSecret
-metadata:
-  name: kanidm-ca
-spec:
-  refreshInterval: 1h
-  secretStoreRef:
-    kind: ClusterSecretStore
-    name: kanidm-kubernetes-store
-  target:
-    name: kanidm-ca
-    creationPolicy: Owner
-    manifest:
-      apiVersion: v1
-      kind: ConfigMap
-  data:
-  - secretKey: ca.crt
-    remoteRef:
-      key: kanidm-ca
-      property: ca.crt

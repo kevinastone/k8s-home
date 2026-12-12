@@ -95,11 +95,11 @@ spec:
     name: kanidm
     sectionName: https
   validation:
-    hostname: idm.k8s.kevinastone.com
+    hostname: kanidm.kanidm.svc.cluster.local
     caCertificateRefs:
     - group: ""
       kind: ConfigMap
-      name: kanidm-ca
+      name: internal-ca
 ---
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: HTTPRouteFilter
