@@ -7,6 +7,7 @@ resources:
 - http-route.yaml
 - vmrules.yaml
 components:
+- ../../components/helmrelease
 - ../../components/namespace
 - ../../components/goldilocks
 configMapGenerator:

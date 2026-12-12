@@ -4,3 +4,5 @@ kind: Kustomization
 namespace: metrics-server
 resources:
 - ./helmrelease.yaml
+components:
+- ../../components/helmrelease

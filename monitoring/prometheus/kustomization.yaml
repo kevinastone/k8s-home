@@ -13,6 +13,7 @@ configMapGenerator:
   files:
   - dashboards/blackbox-exporter.json
 components:
+- ../../components/helmrelease
 - ../../components/namespace
 - ../../components/goldilocks
 - ../../components/netpol/isolate-ingress

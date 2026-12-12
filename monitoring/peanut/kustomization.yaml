@@ -10,6 +10,7 @@ configMapGenerator:
   files:
   - resources/settings.yml
 components:
+- ../../components/helmrelease
 - ../../components/namespace
 - ../../components/kustomizeconfig
 - ../../components/netpol/isolate-ingress

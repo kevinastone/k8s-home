@@ -19,5 +19,6 @@ configMapGenerator:
   files:
   - dashboards/network-ups-tools.json
 components:
+- ../../components/helmrelease
 - ../../components/namespace
 - ../../components/kustomizeconfig

@@ -1,26 +1,24 @@
 # yaml-language-server: $schema=https://json.schemastore.org/kustomization
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-components:
-- ../components/helmrelease
 resources:
 # keep-sorted start
-- argo
-- dragonfly
-- envoy-gateway
-- external-secrets
-- fluxcd
-- goldilocks
-- grafana
-- longhorn
-- metrics-server
-- network-ups-tools
-- openebs
-- peanut
-- postgres
-- prometheus
-- telegraf
-- tofu-controller
-- vector
-- victoria-metrics
+- argo/ks.yaml
+- dragonfly/ks.yaml
+- envoy-gateway/ks.yaml
+- external-secrets/ks.yaml
+- fluxcd/ks.yaml
+- goldilocks/ks.yaml
+- grafana/ks.yaml
+- longhorn/ks.yaml
+- metrics-server/ks.yaml
+- network-ups-tools/ks.yaml
+- openebs/ks.yaml
+- peanut/ks.yaml
+- postgres/ks.yaml
+- prometheus/ks.yaml
+- telegraf/ks.yaml
+- tofu-controller/ks.yaml
+- vector/ks.yaml
+- victoria-metrics/ks.yaml
 # keep-sorted end
