@@ -13,12 +13,13 @@ spec:
       ref:
         tag: 1.10.1
   install:
-    crds: Skip
+    crds: CreateReplace
   upgrade:
-    crds: Skip
+    crds: CreateReplace
+    serverSideApply: enabled
   values:
     crds:
-      enabled: false
+      enabled: true
     config:
       envoyGateway:
         extensionApis:
