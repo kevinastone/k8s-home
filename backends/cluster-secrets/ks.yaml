@@ -2,9 +2,11 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: system-external-dns
+  name: backend-cluster-secrets
   namespace: flux-system
 spec:
   dependsOn:
-  - name: crds-prometheus
-  path: "./system/external-dns"
+  - name: backend-one-password
+  - name: operator-external-secrets
+  path: "./backends/cluster-secrets"
+  wait: true
