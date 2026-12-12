@@ -12,3 +12,5 @@ spec:
     value: Stone
   displayName:
     value: Kevin Stone
+  email:
+    value: kstone@k8s.kevinastone.com

@@ -18,4 +18,3 @@ spec:
   - apiVersion: pocketid.internal/v1alpha1
     kind: PocketIDInstance
     current: status.conditions.exists(e, e.type == 'Ready' && e.status == 'True')
-    failed: status.conditions.exists(e, e.type == 'Ready' && e.status == 'False')
