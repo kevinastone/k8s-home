@@ -35,7 +35,6 @@ spec:
   - name: backend-postgres
   - name: operator-argo
   - name: operator-external-secrets
-  - name: operator-kaniop
   - name: operator-postgres
   - name: operator-tofu-controller
   - name: repos

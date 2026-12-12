@@ -47,21 +47,21 @@ spec:
                   secretKeyRef:
                     name: peek-jwt
                     key: JWT_SECRET
-              # Use GoTrue's built-in keycloak provider (mapped to Kanidm via Envoy URLRewrite rules
-              # in backends/kanidm/http-route.yaml) because GoTrue's custom OIDC provider rejects
+              # Use GoTrue's built-in keycloak provider (mapped to Pocket ID via Envoy URLRewrite rules
+              # in backends/pocket-id/http-route.yaml) because GoTrue's custom OIDC provider rejects
               # issuers that resolve to private/RFC1918 IPs.
               GOTRUE_EXTERNAL_KEYCLOAK_ENABLED: "true"
               GOTRUE_EXTERNAL_KEYCLOAK_CLIENT_ID:
                 valueFrom:
                   secretKeyRef:
-                    name: peek-kanidm-oauth2-credentials
+                    name: peek-oidc-credentials
                     key: CLIENT_ID
               GOTRUE_EXTERNAL_KEYCLOAK_SECRET:
                 valueFrom:
                   secretKeyRef:
-                    name: peek-kanidm-oauth2-credentials
+                    name: peek-oidc-credentials
                     key: CLIENT_SECRET
-              GOTRUE_EXTERNAL_KEYCLOAK_URL: https://idm.k8s.kevinastone.com/oauth2/openid/peek
+              GOTRUE_EXTERNAL_KEYCLOAK_URL: https://id.k8s.kevinastone.com
               GOTRUE_EXTERNAL_KEYCLOAK_REDIRECT_URI: https://peek-supabase.k8s.kevinastone.com/auth/v1/callback
               GOTRUE_EXTERNAL_EMAIL_ENABLED: "false"
               GOTRUE_EXTERNAL_PHONE_ENABLED: "false"

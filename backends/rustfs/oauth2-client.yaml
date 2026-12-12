@@ -1,27 +1,19 @@
-apiVersion: kaniop.rs/v1beta1
-kind: KanidmOAuth2Client
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
 metadata:
   name: rustfs
 spec:
-  kanidmRef:
-    name: kanidm
-    namespace: kanidm
-  displayname: RustFS
-  origin: https://rustfs.k8s.kevinastone.com
-  redirectUrl:
+  name: RustFS
+  clientID: rustfs
+  callbackUrls:
   - https://rustfs.k8s.kevinastone.com/rustfs/admin/v3/oidc/callback/default
-  allowInsecureClientDisablePkce: true
-  disableConsentPrompt: true
-  preferShortUsername: true
-  # 1 year (in seconds)
-  refreshTokenExpiry: 31536000
-  scopeMap:
-  - group: admins
-    scopes:
-    - openid
-    - profile
-    - email
-    - offline_access
-  secretKeyAliases:
-    clientSecret:
-    - RUSTFS_IDENTITY_OPENID_CLIENT_SECRET
+  pkceEnabled: false
+  skipConsent: true
+  allowedUserGroups:
+  - name: admins
+    namespace: pocket-id
+  # 1 year (in minutes)
+  refreshTokenDurationMinutes: 525600
+  secret:
+    keys:
+      clientSecret: RUSTFS_IDENTITY_OPENID_CLIENT_SECRET

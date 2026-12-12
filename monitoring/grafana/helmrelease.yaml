@@ -26,21 +26,21 @@ spec:
         check_for_plugin_updates: false
       auth.generic_oauth:
         enabled: true
-        name: Kanidm
+        name: Pocket ID
         icon: signin
         client_id: grafana
         scopes: openid profile email offline_access
         empty_scopes: false
-        auth_url: https://idm.k8s.kevinastone.com/ui/oauth2
-        token_url: https://idm.k8s.kevinastone.com/oauth2/token
-        api_url: https://idm.k8s.kevinastone.com/oauth2/openid/grafana/userinfo
+        auth_url: https://id.k8s.kevinastone.com/authorize
+        token_url: https://id.k8s.kevinastone.com/api/oidc/token
+        api_url: https://id.k8s.kevinastone.com/api/oidc/userinfo
         login_attribute_path: preferred_username
-        groups_attribute_path: roles
+        groups_attribute_path: groups
         name_attribute_path: name
         use_pkce: true
         use_refresh_token: true
         allow_assign_grafana_admin: true
-        role_attribute_path: contains(roles[*], 'admin') && 'Admin' || 'Viewer'
+        role_attribute_path: contains(groups[*], 'admins') && 'Admin' || 'Viewer'
         skip_org_role_sync: false
         org_id: 1
       auth.anonymous:
@@ -81,4 +81,4 @@ spec:
     podAnnotations:
       reloader.stakater.com/auto: "true"
 
-    envFromSecret: grafana-kanidm-oauth2-credentials
+    envFromSecret: grafana-oidc-credentials

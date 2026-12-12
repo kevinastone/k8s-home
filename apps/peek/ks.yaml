@@ -6,9 +6,10 @@ metadata:
 spec:
   dependsOn:
   - name: backend-openbao
+  - name: backend-pocket-id
   - name: backend-postgres
   - name: operator-external-secrets
-  - name: operator-kaniop
+  - name: operator-pocket-id
   - name: operator-postgres
   - name: repos
   - name: system-envoy-gateway

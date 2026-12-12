@@ -6,9 +6,10 @@ metadata:
 spec:
   dependsOn:
   - name: backend-openbao
+  - name: backend-pocket-id
   - name: crds-prometheus
   - name: operator-external-secrets
-  - name: operator-kaniop
+  - name: operator-pocket-id
   - name: operator-tofu-controller
   - name: repos
   - name: system-envoy-gateway

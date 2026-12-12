@@ -5,8 +5,9 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
+  - name: backend-pocket-id
   - name: crds-prometheus
-  - name: operator-kaniop
+  - name: operator-pocket-id
   - name: system-envoy-gateway
   path: "./monitoring/grafana"
   wait: true

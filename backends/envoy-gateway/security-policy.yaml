@@ -13,15 +13,15 @@ spec:
     allowCredentials: true
   oidc:
     provider:
-      issuer: https://idm.k8s.kevinastone.com/oauth2/openid/envoy-gateway
+      issuer: https://id.k8s.kevinastone.com
     clientID: envoy-gateway
     clientSecret:
-      name: envoy-gateway-kanidm-oauth2-credentials
+      name: envoy-gateway-oidc-credentials
     redirectURL: https://envoy.k8s.kevinastone.com/oauth2/callback
     cookieDomain: k8s.kevinastone.com
     cookieNames:
-      suffix: kd
-      idToken: IdToken-kd
+      suffix: pid
+      idToken: IdToken-pid
     # 1 year (in hours)
     defaultRefreshTokenTTL: 8760h
     codeVerifierTTL: 2m
@@ -45,15 +45,15 @@ spec:
     - offline_access
   jwt:
     providers:
-    - name: kanidm
-      issuer: https://idm.k8s.kevinastone.com/oauth2/openid/envoy-gateway
+    - name: pocket-id
+      issuer: https://id.k8s.kevinastone.com
       audiences:
       - envoy-gateway
       remoteJWKS:
-        uri: https://idm.k8s.kevinastone.com/oauth2/openid/envoy-gateway/public_key.jwk
+        uri: https://id.k8s.kevinastone.com/.well-known/jwks.json
       extractFrom:
         cookies:
-        - IdToken-kd
+        - IdToken-pid
       claimToHeaders:
       - claim: preferred_username
         header: Remote-User
@@ -68,12 +68,12 @@ spec:
       action: Allow
       principal:
         jwt:
-          provider: kanidm
+          provider: pocket-id
           claims:
-          - name: roles
+          - name: groups
             valueType: StringArray
             values:
-            - admin
+            - admins
 ---
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: SecurityPolicy

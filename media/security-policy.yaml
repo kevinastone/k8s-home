@@ -17,10 +17,10 @@ spec:
       action: Allow
       principal:
         jwt:
-          provider: kanidm
+          provider: pocket-id
           claims:
-          - name: roles
+          - name: groups
             valueType: StringArray
             values:
             - media
-            - admin
+            - admins

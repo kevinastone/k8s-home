@@ -5,6 +5,7 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
-  - name: operator-kaniop
+  - name: backend-pocket-id
+  - name: operator-pocket-id
   - name: system-envoy-gateway
   path: "./backends/envoy-gateway"
