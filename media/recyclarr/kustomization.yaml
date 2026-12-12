@@ -2,19 +2,12 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-- external-secret.yaml
 - helmrelease.yaml
 
 configMapGenerator:
-- name: recyclarr-config
-  files:
-  - resources/settings.yml
 - name: recyclarr-configs
   options:
     disableNameSuffixHash: true
   files:
   - resources/configs/sonarr.yml
   - resources/configs/radarr.yml
-
-components:
-- ../../components/kustomizeconfig

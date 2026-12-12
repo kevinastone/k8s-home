@@ -1,141 +1,40 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/refs/heads/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: recyclarr
 spec:
   interval: 5m
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: app-template
-    namespace: flux-system
+    spec:
+      interval: 12h
+      url: oci://ghcr.io/recyclarr/charts/recyclarr
+      ref:
+        tag: 9.1.0
   values:
-    controllers:
-      main:
-        strategy: Recreate
-        annotations:
-          reloader.stakater.com/auto: "true"
-        containers:
-          app:
-            image:
-              repository: ghcr.io/recyclarr/recyclarr
-              tag: 9.1.0@sha256:65ddc1e37d3c85c19ac2fc0aacffe02595c805264014754060c418c1bf431691
-            command:
-            - /sbin/tini
-            - --
-            - /bin/bash
-            - -c
-            args:
-            - |
-              (
-                until wget -q --spider http://127.0.0.1:7983/readyz; do sleep 2; done
-                if [ -n "$(ls -A /config/configs 2>/dev/null)" ]; then
-                  until recyclarr sync; do
-                    echo "Initial sync failed; retrying in 10s..."
-                    sleep 10
-                  done
-                fi
-              ) &
-              exec /entrypoint.sh recyclarr-server
-            env:
-              RECYCLARR_CONFIG_DIR: /config
-              RECYCLARR_DATA_DIR: /data
-              RECYCLARR_STATE_DIR: /state
-              TZ: America/Los_Angeles
-            envFrom:
-            - secretRef:
-                name: recyclarr-secret
-            - secretRef:
-                name: sonarr-secret
-                optional: true
-            - secretRef:
-                name: radarr-secret
-                optional: true
-            ports:
-            - name: http
-              containerPort: &port 7982
-            - name: metrics
-              containerPort: &metricsPort 7983
-            probes:
-              liveness: &probes
-                enabled: true
-                type: HTTP
-                path: /livez
-                port: *metricsPort
-              readiness:
-                !!merge <<: *probes
-                path: /readyz
-              startup:
-                !!merge <<: *probes
-                spec:
-                  periodSeconds: 5
-                  failureThreshold: 60
-            resources:
-              requests:
-                cpu: 10m
-                memory: 64Mi
-              limits:
-                memory: 512Mi
-            securityContext:
-              allowPrivilegeEscalation: false
-              readOnlyRootFilesystem: true
-              capabilities:
-                drop:
-                - ALL
-    defaultPodOptions:
-      automountServiceAccountToken: false
-      securityContext:
-        runAsNonRoot: true
-        runAsUser: 1000
-        runAsGroup: 1000
-        fsGroup: 1000
-        fsGroupChangePolicy: OnRootMismatch
-    service:
-      app:
-        controller: main
-        ports:
-          http:
-            port: *port
-          metrics:
-            port: *metricsPort
-    serviceMonitor:
-      app:
-        enabled: true
-        serviceName: recyclarr
-        endpoints:
-        - port: metrics
-          path: /metrics
-          interval: 60s
+    controller:
+      kind: CronJob
+    deploymentAnnotations:
+      reloader.stakater.com/auto: "true"
+    configs:
+      existingConfigMap: recyclarr-configs
+    envFrom:
+    - secretRef:
+        name: sonarr-secret
+        optional: true
+    - secretRef:
+        name: radarr-secret
+        optional: true
     persistence:
-      config-dir:
-        type: emptyDir
-        globalMounts:
-        - path: /config
-      config:
-        type: configMap
-        name: recyclarr-config # overridden by kustomizeconfig
-        globalMounts:
-        - path: /config/settings.yml
-          subPath: settings.yml
-          readOnly: true
-      configs:
-        type: configMap
-        name: recyclarr-configs
-        globalMounts:
-        - path: /config/configs
-          readOnly: true
       state:
-        type: persistentVolumeClaim
+        enabled: true
         storageClass: longhorn
         accessMode: ReadWriteOnce
         size: 1Gi
-        globalMounts:
-        - path: /state
-      data:
-        type: emptyDir
-        globalMounts:
-        - path: /data
-      tmp:
-        type: emptyDir
-        globalMounts:
-        - path: /tmp
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi
+      limits:
+        memory: 512Mi
