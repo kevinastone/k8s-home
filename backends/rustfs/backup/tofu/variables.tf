@@ -4,25 +4,20 @@ variable "rustfs_server" {
   default     = "rustfs-main.rustfs.svc.cluster.local:9000"
 }
 
-variable "RUSTFS_ACCESS_KEY" {
+variable "openbao_server" {
   type        = string
-  description = "RustFS root access key"
-  sensitive   = true
+  description = "OpenBao server endpoint"
+  default     = "http://openbao-main.openbao.svc.cluster.local:8200"
 }
 
-variable "RUSTFS_SECRET_KEY" {
-  type        = string
-  description = "RustFS root secret key"
-  sensitive   = true
-}
-
-variable "AWS_ACCESS_KEY_ID" {
+variable "access_key" {
   type        = string
   description = "IAM access key for the backup reader"
+  default     = "rustfs-backup"
 }
 
-variable "AWS_SECRET_ACCESS_KEY" {
-  type        = string
-  description = "IAM secret key for the backup reader"
-  sensitive   = true
+variable "rotation_days" {
+  type        = number
+  description = "Number of days between automatic backup secret key rotations"
+  default     = 30
 }

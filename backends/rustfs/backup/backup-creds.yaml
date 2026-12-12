@@ -4,18 +4,18 @@ kind: ExternalSecret
 metadata:
   name: rustfs-backup-creds
 spec:
-  refreshPolicy: CreatedOnce
+  refreshInterval: 1m
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: openbao
   target:
     name: rustfs-backup-creds
     creationPolicy: Owner
     template:
       engineVersion: v2
       data:
-        AWS_ACCESS_KEY_ID: rustfs-backup
-        AWS_SECRET_ACCESS_KEY: "{{ .password }}"
+        AWS_ACCESS_KEY_ID: "{{ .AWS_ACCESS_KEY_ID }}"
+        AWS_SECRET_ACCESS_KEY: "{{ .AWS_SECRET_ACCESS_KEY }}"
   dataFrom:
-  - sourceRef:
-      generatorRef:
-        apiVersion: generators.external-secrets.io/v1alpha1
-        kind: ClusterGenerator
-        name: password-alphanumeric
+  - extract:
+      key: s3/rustfs-backup
