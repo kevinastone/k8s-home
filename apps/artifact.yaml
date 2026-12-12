@@ -1,0 +1,25 @@
+apiVersion: source.extensions.fluxcd.io/v1beta1
+kind: ArtifactGenerator
+metadata:
+  name: apps
+  namespace: flux-system
+spec:
+  sources:
+  - alias: repo
+    kind: GitRepository
+    name: fluxcd-sync
+  artifacts:
+  - name: apps
+    originRevision: "@repo"
+    copy:
+    - from: "@repo/apps/**"
+      to: "@artifact/apps"
+      exclude:
+      - "ks.yaml"
+      - "artifact.yaml"
+      - "*.md"
+    - from: "@repo/components/**"
+      to: "@artifact/components"
+      exclude:
+      - "**/tofu/**"
+      - "*.md"

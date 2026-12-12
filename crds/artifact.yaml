@@ -1,0 +1,26 @@
+apiVersion: source.extensions.fluxcd.io/v1beta1
+kind: ArtifactGenerator
+metadata:
+  name: crds
+  namespace: flux-system
+spec:
+  sources:
+  - alias: repo
+    kind: GitRepository
+    name: fluxcd-sync
+  artifacts:
+  - name: crds
+    originRevision: "@repo"
+    copy:
+    - from: "@repo/crds/**"
+      to: "@artifact/crds"
+      exclude:
+      - "ks.yaml"
+      - "artifact.yaml"
+      - "*.md"
+    - from: "@repo/components/helmrelease/**"
+      to: "@artifact/components/helmrelease"
+    - from: "@repo/components/namespace/**"
+      to: "@artifact/components/namespace"
+    - from: "@repo/components/goldilocks/**"
+      to: "@artifact/components/goldilocks"

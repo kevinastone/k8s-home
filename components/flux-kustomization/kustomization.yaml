@@ -13,9 +13,6 @@ patches:
       name: _
     spec:
       interval: 10m
-      sourceRef:
-        kind: GitRepository
-        name: fluxcd-sync
       prune: true
       timeout: 10m
       retryInterval: 1m

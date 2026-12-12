@@ -2,6 +2,7 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
+- artifact.yaml
 # keep-sorted start
 - cert-manager/ks.yaml
 - cilium/ks.yaml
@@ -24,3 +25,31 @@ resources:
 - tailscale-operator/ks.yaml
 - vertical-pod-autoscaler/ks.yaml
 # keep-sorted end
+patches:
+- target:
+    group: kustomize.toolkit.fluxcd.io
+    version: v1
+    kind: Kustomization
+  patch: |-
+    apiVersion: kustomize.toolkit.fluxcd.io/v1
+    kind: Kustomization
+    metadata:
+      name: _
+    spec:
+      sourceRef:
+        kind: ExternalArtifact
+        name: system
+- target:
+    group: kustomize.toolkit.fluxcd.io
+    version: v1
+    kind: Kustomization
+    name: system-fluxcd
+  patch: |-
+    apiVersion: kustomize.toolkit.fluxcd.io/v1
+    kind: Kustomization
+    metadata:
+      name: system-fluxcd
+    spec:
+      sourceRef:
+        kind: GitRepository
+        name: fluxcd-sync
