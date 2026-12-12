@@ -12,3 +12,18 @@ resources:
 - backends.yaml
 - media.yaml
 - apps.yaml
+# Temporary handoff patch: remove after `system` reconciles once without the
+# 5 split providers so it drops them from its inventory without pruning them.
+patches:
+- target:
+    group: kustomize.toolkit.fluxcd.io
+    version: v1
+    kind: Kustomization
+    name: system
+  patch: |-
+    apiVersion: kustomize.toolkit.fluxcd.io/v1
+    kind: Kustomization
+    metadata:
+      name: system
+    spec:
+      prune: false
