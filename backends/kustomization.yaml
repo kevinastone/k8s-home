@@ -15,6 +15,7 @@ resources:
 - mqtt/ks.yaml
 - one-password/ks.yaml
 - openbao/ks.yaml
+- pocket-id/ks.yaml
 - postgres/ks.yaml
 - rustfs/ks.yaml
 - tailscale/ks.yaml

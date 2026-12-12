@@ -1,0 +1,21 @@
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDUserGroup
+metadata:
+  name: admins
+spec:
+  name: admins
+  friendlyName: Admins
+  users:
+    userRefs:
+    - name: kstone
+---
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDUserGroup
+metadata:
+  name: media
+spec:
+  name: media
+  friendlyName: Media
+  users:
+    userRefs:
+    - name: kstone

@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: pocket-id
+resources:
+- external-secret.yaml
+- groups.yaml
+- http-route.yaml
+- instance.yaml
+- postgres
+- users.yaml
+components:
+- ../../components/netpol/isolate-ingress
+- ../../components/netpol/allow-envoy
+- ../../components/netpol/allow-monitoring

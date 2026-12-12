@@ -1,0 +1,20 @@
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDInstance
+metadata:
+  name: pocket-id
+spec:
+  appUrl: https://id.k8s.kevinastone.com
+  replicas: 2
+  fileBackend: database
+  databaseUrl:
+    valueFrom:
+      secretKeyRef:
+        name: postgres-app
+        key: uri
+  encryptionKey:
+    valueFrom:
+      secretKeyRef:
+        name: pocket-id-encryption-key
+        key: encryptionKey
+  metrics:
+    enabled: true

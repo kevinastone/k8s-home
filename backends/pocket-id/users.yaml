@@ -1,0 +1,14 @@
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDUser
+metadata:
+  name: kstone
+spec:
+  admin: true
+  username:
+    value: kstone
+  firstName:
+    value: Kevin
+  lastName:
+    value: Stone
+  displayName:
+    value: Kevin Stone

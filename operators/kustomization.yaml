@@ -11,6 +11,7 @@ resources:
 - kaniop/ks.yaml
 - kopiur/ks.yaml
 - node-feature-discovery/ks.yaml
+- pocket-id-operator/ks.yaml
 - postgres/ks.yaml
 - snapshot-controller/ks.yaml
 - tofu-controller/ks.yaml

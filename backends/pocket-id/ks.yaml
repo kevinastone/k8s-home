@@ -1,0 +1,21 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: backend-pocket-id
+  namespace: flux-system
+spec:
+  dependsOn:
+  - name: backend-openbao
+  - name: backend-postgres
+  - name: operator-external-secrets
+  - name: operator-pocket-id
+  - name: operator-postgres
+  - name: system-envoy-gateway
+  - name: system-external-secrets
+  path: "./backends/pocket-id"
+  wait: true
+  healthCheckExprs:
+  - apiVersion: pocketid.internal/v1alpha1
+    kind: PocketIDInstance
+    current: status.conditions.exists(e, e.type == 'Ready' && e.status == 'True')
+    failed: status.conditions.exists(e, e.type == 'Ready' && e.status == 'False')
