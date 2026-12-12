@@ -4,6 +4,9 @@ kind: Kustomization
 namespace: envoy
 resources:
 - envoy-proxy.yaml
+- gateway-class.yaml
+- gateway.yaml
 - http-route.yaml
+- https-redirect.yaml
 - oauth2-client.yaml
 - security-policy.yaml

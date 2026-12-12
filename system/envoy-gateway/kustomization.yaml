@@ -3,9 +3,9 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: envoy
 resources:
+- crds.yaml
 - helmrelease.yaml
-- gateway-class.yaml
-- gateway.yaml
-- http-route.yaml
 components:
 - ../../components/helmrelease
+- ../../components/namespace
+- ../../components/goldilocks

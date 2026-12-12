@@ -6,8 +6,8 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
-  - name: crds-envoy-gateway
   - name: crds-prometheus
   - name: operator-snapshot-controller
+  - name: system-envoy-gateway
   path: "./system/longhorn"
   wait: true

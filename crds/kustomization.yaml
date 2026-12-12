@@ -4,6 +4,5 @@ kind: Kustomization
 resources:
 # keep-sorted start
 - cert-manager/ks.yaml
-- envoy-gateway/ks.yaml
 - prometheus/ks.yaml
 # keep-sorted end
