@@ -151,8 +151,7 @@ spec:
               bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
               port: http-metrics
               scheme: https
-            tlsConfig: &tls-config
-              caFile: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+            tlsConfig:
               insecureSkipVerify: true
 
     kubeControllerManager:
@@ -167,8 +166,9 @@ spec:
           - !!merge <<: *endpoint
             port: https
             tlsConfig:
-              !!merge <<: *tls-config
+              caFile: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
               serverName: kubernetes
+              insecureSkipVerify: false
 
     kubeEtcd:
       enabled: true
