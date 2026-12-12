@@ -52,7 +52,7 @@ spec:
         type: LoadBalancer
         annotations:
           coredns.io/hostname: "ups.k8s.kevinastone.com"
-          lbipam.cilium.io/ips: 192.168.120.93
+          lbipam.cilium.io/ips: 192.168.122.93
         labels:
           ip-pool: static
         ports:

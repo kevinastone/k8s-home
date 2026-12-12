@@ -5,8 +5,8 @@ metadata:
   name: static-pool
 spec:
   blocks:
-  - start: 192.168.120.10
-    stop: 192.168.120.254
+  - start: 192.168.122.10
+    stop: 192.168.122.254
   serviceSelector:
     matchLabels:
       ip-pool: static
