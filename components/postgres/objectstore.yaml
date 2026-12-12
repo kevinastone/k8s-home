@@ -10,10 +10,10 @@ spec:
     s3Credentials:
       accessKeyId:
         name: s3-creds
-        key: ACCESS_KEY
+        key: AWS_ACCESS_KEY_ID
       secretAccessKey:
         name: s3-creds
-        key: SECRET_KEY
+        key: AWS_SECRET_ACCESS_KEY
     wal:
       compression: &compression bzip2
     data:

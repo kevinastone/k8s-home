@@ -11,11 +11,6 @@ spec:
   target:
     name: s3-creds
     creationPolicy: Owner
-    template:
-      engineVersion: v2
-      data:
-        AWS_ACCESS_KEY_ID: "{{ .AWS_ACCESS_KEY_ID }}"
-        AWS_SECRET_ACCESS_KEY: "{{ .AWS_SECRET_ACCESS_KEY }}"
   dataFrom:
   - extract:
-      key: s3/CHANGE_ME
+      key: s3/kanidm

@@ -9,6 +9,7 @@ resources:
 - helmrelease.yaml
 - http-route.yaml
 - prometheus-rule.yaml
+- s3-creds.yaml
 - tcp-route.yaml
 - users.yaml
 - vector-creds.yaml
@@ -30,15 +31,6 @@ patches:
     - op: replace
       path: /spec/vars/0/value
       value: clickhouse
-- target:
-    group: external-secrets.io
-    version: v1
-    kind: ExternalSecret
-    name: s3-creds
-  patch: |-
-    - op: replace
-      path: /spec/dataFrom/0/extract/key
-      value: s3/clickhouse
 configMapGenerator:
 - name: clickhouse-config
   files:

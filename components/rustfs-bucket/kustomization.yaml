@@ -4,5 +4,4 @@ kind: Component
 components:
 - ../tf-runner
 resources:
-- s3-creds.yaml
 - terraform.yaml

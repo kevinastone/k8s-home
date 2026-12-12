@@ -14,12 +14,3 @@ patches:
     - op: replace
       path: /spec/vars/0/value
       value: dragonfly
-- target:
-    group: external-secrets.io
-    version: v1
-    kind: ExternalSecret
-    name: s3-creds
-  patch: |-
-    - op: replace
-      path: /spec/dataFrom/0/extract/key
-      value: s3/dragonfly
