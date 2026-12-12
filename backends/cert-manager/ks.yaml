@@ -8,3 +8,9 @@ spec:
   - name: backend-cluster-secrets
   - name: system-cert-manager
   path: "./backends/cert-manager"
+  wait: true
+  healthCheckExprs:
+  - apiVersion: cert-manager.io/v1
+    kind: ClusterIssuer
+    current: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'True')
+    failed: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'False')

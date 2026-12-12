@@ -13,12 +13,14 @@ spec:
       ref:
         tag: v1.21.3
   install:
-    crds: Skip
+    crds: CreateReplace
   upgrade:
-    crds: Skip
+    crds: CreateReplace
+    serverSideApply: enabled
   values:
     crds:
-      enabled: false
+      enabled: true
+      keep: true
 
     dns01RecursiveNameservers: "rodney.ns.cloudflare.com:53,rosalyn.ns.cloudflare.com:53"
 
