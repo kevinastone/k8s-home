@@ -5,4 +5,5 @@ namespace: argo
 resources:
 - helmrelease.yaml
 components:
+- ../../components/helmrelease
 - ../../components/namespace

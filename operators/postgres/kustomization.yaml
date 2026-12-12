@@ -7,5 +7,6 @@ resources:
 - helmrelease-barman.yaml
 - image-catalog.yaml
 components:
+- ../../components/helmrelease
 - ../../components/namespace
 - ../../components/goldilocks

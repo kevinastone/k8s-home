@@ -6,16 +6,8 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
+  - name: crds-prometheus
+  - name: operator-kaniop
+  - name: operator-victoria-metrics
   - name: system
-  interval: 10m
-  sourceRef:
-    kind: GitRepository
-    name: fluxcd-sync
   path: "./monitoring"
-  prune: true
-  timeout: 10m
-  retryInterval: 1m
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age

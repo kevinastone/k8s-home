@@ -5,5 +5,6 @@ namespace: snapshot-controller
 resources:
 - helmrelease.yaml
 components:
+- ../../components/helmrelease
 - ../../components/namespace
 - ../../components/goldilocks
