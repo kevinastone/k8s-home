@@ -103,7 +103,7 @@ spec:
             :gsub("([?&]provider=)custom%%3[aA]pocket%-id", "%1keycloak")
             :gsub("([?&]provider=)custom:pocket%-id", "%1keycloak")
           if not rewritten:match("[?&]scopes=") then
-            rewritten = rewritten .. "&scopes=openid"
+            rewritten = rewritten .. "&scopes=openid%20profile%20email"
           end
           if rewritten ~= path then
             request_handle:headers():replace(":path", rewritten)

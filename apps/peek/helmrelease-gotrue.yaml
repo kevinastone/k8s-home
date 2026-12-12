@@ -68,7 +68,7 @@ spec:
               GOTRUE_SMS_AUTOCONFIRM: "false"
               GOTRUE_EXTERNAL_ANONYMOUS_USERS_ENABLED: "false"
               GOTRUE_SECURITY_MANUAL_LINKING_ENABLED: "false"
-              GOTRUE_MAILER_AUTOCONFIRM: "false"
+              GOTRUE_MAILER_AUTOCONFIRM: "true"
               GOTRUE_MAILER_URLPATHS_CONFIRMATION: /auth/v1/verify
               GOTRUE_MAILER_URLPATHS_INVITE: /auth/v1/verify
               GOTRUE_MAILER_URLPATHS_RECOVERY: /auth/v1/verify
