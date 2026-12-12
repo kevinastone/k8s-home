@@ -12,3 +12,28 @@ resources:
 - backends
 - media.yaml
 - apps
+patches:
+- target:
+    group: kustomize.toolkit.fluxcd.io
+    version: v1
+    kind: Kustomization
+    name: system-cluster-secrets
+  patch: |-
+    apiVersion: kustomize.toolkit.fluxcd.io/v1
+    kind: Kustomization
+    metadata:
+      name: system-cluster-secrets
+    spec:
+      prune: false
+- target:
+    group: kustomize.toolkit.fluxcd.io
+    version: v1
+    kind: Kustomization
+    name: system-external-dns
+  patch: |-
+    apiVersion: kustomize.toolkit.fluxcd.io/v1
+    kind: Kustomization
+    metadata:
+      name: system-external-dns
+    spec:
+      prune: false
