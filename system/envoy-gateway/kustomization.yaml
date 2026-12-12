@@ -7,3 +7,5 @@ resources:
 - gateway-class.yaml
 - gateway.yaml
 - http-route.yaml
+components:
+- ../../components/helmrelease

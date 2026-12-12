@@ -6,3 +6,5 @@ resources:
 - namespace.yaml
 - external-secret.yaml
 - helmrelease.yaml
+components:
+- ../../components/helmrelease

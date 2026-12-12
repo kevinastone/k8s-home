@@ -14,3 +14,5 @@ configMapGenerator:
       grafana_dashboard: "true"
   files:
   - dashboards/cert-manager.json
+components:
+- ../../components/helmrelease

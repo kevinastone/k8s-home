@@ -2,17 +2,11 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: system
+  name: system-envoy-gateway
   namespace: flux-system
 spec:
   dependsOn:
-  - name: crds-cert-manager
   - name: crds-envoy-gateway
   - name: crds-prometheus
-  - name: operator-external-secrets
-  - name: operator-flux
-  - name: operator-kopiur
-  - name: operator-node-feature-discovery
-  - name: operator-snapshot-controller
-  - name: repos
-  path: "./system"
+  path: "./system/envoy-gateway"
+  wait: true

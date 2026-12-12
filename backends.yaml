@@ -13,5 +13,12 @@ spec:
   - name: operator-kopiur
   - name: operator-postgres
   - name: operator-tofu-controller
-  - name: system
+  - name: repos
+  - name: system-cert-manager
+  - name: system-cilium
+  - name: system-cluster-secrets
+  - name: system-envoy-gateway
+  - name: system-external-secrets
+  - name: system-kopiur
+  - name: system-tailscale-operator
   path: "./backends"

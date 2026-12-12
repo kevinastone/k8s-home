@@ -6,5 +6,6 @@ resources:
 - helmrelease.yaml
 - webhook
 components:
+- ../../components/helmrelease
 - ../../components/namespace
 - ../../components/goldilocks

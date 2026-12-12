@@ -7,4 +7,5 @@ resources:
 - external-secret.yaml
 - storage-class.yaml
 components:
+- ../../components/helmrelease
 - ../../components/namespace

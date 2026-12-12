@@ -5,6 +5,7 @@ namespace: external-dns
 resources:
 - helmrelease.yaml
 components:
+- ../../components/helmrelease
 - ../../components/namespace
 patches:
 - target:

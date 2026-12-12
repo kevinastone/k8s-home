@@ -5,6 +5,7 @@ namespace: cloudflared
 resources:
 - helmrelease.yaml
 components:
+- ../../components/helmrelease
 - ../../components/namespace
 - ../../components/kustomizeconfig
 configMapGenerator:

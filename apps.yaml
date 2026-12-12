@@ -11,4 +11,6 @@ spec:
   - name: operator-kaniop
   - name: operator-kopiur
   - name: operator-postgres
+  - name: repos
+  - name: system-envoy-gateway
   path: "./apps"

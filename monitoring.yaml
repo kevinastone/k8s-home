@@ -9,5 +9,9 @@ spec:
   - name: crds-prometheus
   - name: operator-kaniop
   - name: operator-victoria-metrics
-  - name: system
+  - name: repos
+  - name: system-cilium
+  - name: system-envoy-gateway
+  - name: system-longhorn
+  - name: system-vertical-pod-autoscaler
   path: "./monitoring"

@@ -9,4 +9,5 @@ configMapGenerator:
   files:
   - resources/config.yaml
 components:
+- ../../components/helmrelease
 - ../../components/kustomizeconfig

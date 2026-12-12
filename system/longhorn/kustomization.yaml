@@ -16,6 +16,7 @@ configMapGenerator:
   files:
   - dashboards/longhorn.json
 components:
+- ../../components/helmrelease
 - ../../components/netpol/isolate-ingress
 - ../../components/netpol/allow-envoy
 - ../../components/netpol/allow-monitoring

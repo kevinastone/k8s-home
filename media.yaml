@@ -12,4 +12,6 @@ spec:
   - name: operator-kaniop
   - name: operator-postgres
   - name: operator-tofu-controller
+  - name: repos
+  - name: system-envoy-gateway
   path: "./media"
