@@ -9,10 +9,10 @@ spec:
   - matchLabels:
       secrets.k8s-home.internal/clickhouse-vector: "true"
   externalSecretSpec:
-    refreshInterval: 5m
+    refreshInterval: 1m
     secretStoreRef:
       kind: ClusterSecretStore
-      name: clickhouse-kubernetes-store
+      name: openbao
     target:
       name: clickhouse-vector-creds
       creationPolicy: Owner
@@ -23,4 +23,4 @@ spec:
           CLICKHOUSE_PASSWORD: "{{ .vector }}"
     dataFrom:
     - extract:
-        key: clickhouse-vector-user
+        key: clickhouse/vector

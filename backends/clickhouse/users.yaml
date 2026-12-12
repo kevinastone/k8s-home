@@ -4,7 +4,7 @@ kind: ExternalSecret
 metadata:
   name: clickhouse-grafana-user
 spec:
-  refreshPolicy: CreatedOnce
+  refreshInterval: 720h
   target:
     name: clickhouse-grafana-user
     creationPolicy: Owner
@@ -38,7 +38,7 @@ kind: ExternalSecret
 metadata:
   name: clickhouse-vector-user
 spec:
-  refreshPolicy: CreatedOnce
+  refreshInterval: 720h
   target:
     name: clickhouse-vector-user
     creationPolicy: Owner

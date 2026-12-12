@@ -8,7 +8,6 @@ resources:
 - helmrelease-ui.yaml
 - helmrelease.yaml
 - http-route.yaml
-- kubernetes-store.yaml
 - prometheus-rule.yaml
 - tcp-route.yaml
 - users.yaml

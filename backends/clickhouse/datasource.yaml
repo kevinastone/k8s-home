@@ -4,10 +4,10 @@ kind: ExternalSecret
 metadata:
   name: clickhouse-datasource
 spec:
-  refreshInterval: 5m
+  refreshInterval: 1m
   secretStoreRef:
     kind: ClusterSecretStore
-    name: clickhouse-kubernetes-store
+    name: openbao
   target:
     name: clickhouse-datasource
     creationPolicy: Owner
@@ -36,4 +36,4 @@ spec:
               password: "{{ .grafana }}"
   dataFrom:
   - extract:
-      key: clickhouse-grafana-user
+      key: clickhouse/grafana
