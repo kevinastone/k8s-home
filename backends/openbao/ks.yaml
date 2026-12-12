@@ -12,3 +12,8 @@ spec:
   - name: system-kopiur
   path: "./backends/openbao"
   wait: true
+  healthCheckExprs:
+  - apiVersion: external-secrets.io/v1
+    kind: ClusterSecretStore
+    current: status.conditions.exists(e, e.type == 'Ready' && e.status == 'True')
+    failed: status.conditions.exists(e, e.type == 'Ready' && e.status == 'False')

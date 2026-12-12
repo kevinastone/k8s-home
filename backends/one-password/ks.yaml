@@ -9,3 +9,8 @@ spec:
   - name: repos
   path: "./backends/one-password"
   wait: true
+  healthCheckExprs:
+  - apiVersion: external-secrets.io/v1
+    kind: ClusterSecretStore
+    current: status.conditions.exists(e, e.type == 'Ready' && e.status == 'True')
+    failed: status.conditions.exists(e, e.type == 'Ready' && e.status == 'False')
