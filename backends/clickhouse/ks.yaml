@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: backend-clickhouse
+  namespace: flux-system
+spec:
+  dependsOn:
+  - name: backend-one-password
+  - name: backend-openbao
+  - name: crds-prometheus
+  - name: operator-external-secrets
+  - name: operator-kopiur
+  - name: operator-tofu-controller
+  - name: repos
+  - name: system-envoy-gateway
+  - name: system-external-secrets
+  - name: system-kopiur
+  path: "./backends/clickhouse"

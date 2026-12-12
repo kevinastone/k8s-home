@@ -2,23 +2,16 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: backends
+  name: backend-kanidm
   namespace: flux-system
 spec:
   dependsOn:
-  - name: crds-prometheus
-  - name: operator-dragonfly
+  - name: backend-one-password
+  - name: backend-openbao
   - name: operator-external-secrets
   - name: operator-kaniop
-  - name: operator-kopiur
-  - name: operator-postgres
   - name: operator-tofu-controller
   - name: repos
   - name: system-cert-manager
-  - name: system-cilium
-  - name: system-cluster-secrets
   - name: system-envoy-gateway
-  - name: system-external-secrets
-  - name: system-kopiur
-  - name: system-tailscale-operator
-  path: "./backends"
+  path: "./backends/kanidm"

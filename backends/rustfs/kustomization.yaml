@@ -18,6 +18,7 @@ configMapGenerator:
   files:
   - dashboards/rustfs.json
 components:
+- ../../components/helmrelease
 - ../../components/namespace
 - ../../components/goldilocks
 - ../../components/kustomizeconfig

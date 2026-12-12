@@ -6,7 +6,12 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
-  - name: backends
+  - name: backend-envoy-gateway
+  - name: backend-kanidm
+  - name: backend-mqtt
+  - name: backend-one-password
+  - name: backend-openbao
+  - name: backend-postgres
   - name: operator-external-secrets
   - name: operator-kaniop
   - name: operator-kopiur

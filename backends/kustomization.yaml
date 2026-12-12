@@ -1,20 +1,18 @@
 # yaml-language-server: $schema=https://json.schemastore.org/kustomization
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-components:
-- ../components/helmrelease
 resources:
 # keep-sorted start
-- cert-manager
-- clickhouse
-- dns
-- dragonfly
-- envoy-gateway
-- kanidm
-- mqtt
-- one-password
-- openbao
-- postgres
-- rustfs
-- tailscale
+- cert-manager/ks.yaml
+- clickhouse/ks.yaml
+- dns/ks.yaml
+- dragonfly/ks.yaml
+- envoy-gateway/ks.yaml
+- kanidm/ks.yaml
+- mqtt/ks.yaml
+- one-password/ks.yaml
+- openbao/ks.yaml
+- postgres/ks.yaml
+- rustfs/ks.yaml
+- tailscale/ks.yaml
 # keep-sorted end

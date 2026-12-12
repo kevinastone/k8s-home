@@ -12,6 +12,7 @@ resources:
 - persons.yaml
 - s3-creds.yaml
 components:
+- ../../components/helmrelease
 - ../../components/rustfs-bucket
 patches:
 - target:
