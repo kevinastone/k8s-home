@@ -93,3 +93,47 @@ spec:
   dataFrom:
   - extract:
       key: Clickhouse
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/external-secrets.io/pushsecret_v1alpha1.json
+apiVersion: external-secrets.io/v1alpha1
+kind: PushSecret
+metadata:
+  name: clickhouse-grafana-user
+spec:
+  refreshInterval: 1m
+  updatePolicy: Replace
+  deletionPolicy: Delete
+  secretStoreRefs:
+  - name: openbao
+    kind: ClusterSecretStore
+  selector:
+    secret:
+      name: clickhouse-grafana-user
+  data:
+  - match:
+      secretKey: grafana
+      remoteRef:
+        remoteKey: clickhouse/grafana
+        property: grafana
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/external-secrets.io/pushsecret_v1alpha1.json
+apiVersion: external-secrets.io/v1alpha1
+kind: PushSecret
+metadata:
+  name: clickhouse-vector-user
+spec:
+  refreshInterval: 1m
+  updatePolicy: Replace
+  deletionPolicy: Delete
+  secretStoreRefs:
+  - name: openbao
+    kind: ClusterSecretStore
+  selector:
+    secret:
+      name: clickhouse-vector-user
+  data:
+  - match:
+      secretKey: vector
+      remoteRef:
+        remoteKey: clickhouse/vector
+        property: vector
