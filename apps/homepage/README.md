@@ -62,7 +62,7 @@ Homepage service widgets (e.g., Radarr, Sonarr, SABnzbd) require API keys to fet
    metadata:
      name: radarr-homepage-secret
    spec:
-     refreshInterval: 1h
+     refreshInterval: 1m
      updatePolicy: Replace
      deletionPolicy: Delete
      secretStoreRefs:
