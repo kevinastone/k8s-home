@@ -1,0 +1,58 @@
+name: Publish OCI Images
+on:
+  push:
+    branches:
+    - main
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      images: ${{ steps.discover.outputs.images }}
+    steps:
+    - uses: actions/checkout@v7
+    - uses: cachix/install-nix-action@v32
+      with:
+        github_access_token: ${{ secrets.GITHUB_TOKEN }}
+    - name: Discover OCI Images
+      id: discover
+      run: |
+        images=$(nix eval --json .#legacyPackages.x86_64-linux.ociImages --apply builtins.attrNames | jq -c .)
+        echo "images=$images" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: discover
+    if: needs.discover.outputs.images != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ${{ fromJson(needs.discover.outputs.images) }}
+    steps:
+    - uses: actions/checkout@v7
+    - uses: cachix/install-nix-action@v32
+      with:
+        github_access_token: ${{ secrets.GITHUB_TOKEN }}
+    - name: Magic Nix Cache (Faster Builds)
+      uses: DeterminateSystems/magic-nix-cache-action@v15
+    - name: Log in to GHCR
+      uses: docker/login-action@v4
+      with:
+        registry: ghcr.io
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    - name: Build and Push OCI Image to GHCR
+      env:
+        GITHUB_SHA: ${{ github.sha }}
+      run: |
+        IMAGE=$(nix build -L --no-link --print-out-paths ".#ociImages.${{ matrix.image }}")
+        nix run -L .#push-oci-image -- "$IMAGE" "ghcr.io/${{ github.repository }}/${{ matrix.image }}:${{ github.ref_name }}"
