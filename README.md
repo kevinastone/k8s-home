@@ -82,7 +82,7 @@ ______________________________________________________________________
 - **CNI & BGP**: [Cilium](https://cilium.io/) with eBPF, `kubeProxyReplacement: true`, native BGP Control Plane peering with upstream FRR, and LoadBalancer IPAM (`CiliumLoadBalancerIPPool`).
 - **Ingress & Gateway API**: [Envoy Gateway](https://gateway.envoyproxy.io/) implementing the Kubernetes Gateway API (`Gateway`, `HTTPRoute`, `SecurityPolicy`).
 - **DNS**: [k8s-gateway](https://github.com/ori-edge/k8s_gateway) for internal cluster service discovery, and [external-dns](https://github.com/kubernetes-sigs/external-dns) for Cloudflare public records.
-- **Certificates**: [cert-manager](https://cert-manager.io/) with Cloudflare ACME DNS-01 validation.
+- **Certificates**: [cert-manager](https://cert-manager.io/) with Cloudflare ACME DNS-01 validation (`ClusterIssuer/letsencrypt`) for public ingress, plus an internal CA (`ClusterIssuer/internal-ca`) distributed as `ConfigMap/internal-ca` via [trust-manager](https://cert-manager.io/docs/trust/trust-manager/) (`Bundle/internal-ca`) for in-cluster TLS.
 
 ### GitOps & Automation
 

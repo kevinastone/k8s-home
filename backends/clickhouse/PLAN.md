@@ -34,5 +34,5 @@ ______________________________________________________________________
 ## 3. Migration & Cleanup
 
 - Migrate `grafana` and `vector` to `ClickHouseUser` CRs with least-privilege grants (`SELECT` / `INSERT` on `metrics.*`).
-- Remove `clickhouse-grafana-user`, `clickhouse-vector-user`, [`vector-creds.yaml`](./vector-creds.yaml), and [`kubernetes-store.yaml`](./kubernetes-store.yaml).
+- Remove `clickhouse-grafana-user`, `clickhouse-vector-user`, and [`vector-creds.yaml`](./vector-creds.yaml).
 - ~~*(Optional follow-up)* Evaluate applying the same operator pattern to `RustFSBucket` to eliminate `rustfs-root-secret` fan-out in [`components/rustfs-bucket/`](../../components/rustfs-bucket/kustomization.yaml).~~ *(Resolved via OpenBao `internal/rustfs/root` + `tf-runner` Kubernetes auth.)*
