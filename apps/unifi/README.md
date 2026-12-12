@@ -23,10 +23,13 @@ UniFi OS runs on dedicated external hardware and exhibits specific protocol quir
 
 We intend to eliminate both the vendor-specific `Backend` resource and the stub pause deployment once upstream Gateway API and Envoy Gateway capabilities mature:
 
-1. **Standard Gateway API (X)Backend Support**:
+1. **Standard Gateway API (X)Backend & Skip-Verify Support**:
 
-   - Upstream Kubernetes Gateway API is evolving standard backend delegation and policy mechanisms (such as standard Backend / `BackendTLSPolicy` / Backend extensions).
-   - Once Envoy Gateway fully supports standard Gateway API backend extension specifications for IP endpoints, custom protocol enforcement, and upstream TLS skip-verify, the vendor-specific `gateway.envoyproxy.io/v1alpha1 Backend` can be replaced with standardized manifests.
+   - Upstream Kubernetes Gateway API is evolving `XBackend` for external IP/FQDN endpoints, which embeds `v1.BackendTLSPolicyValidation` for inline upstream TLS configuration.
+   - Because `BackendTLSPolicyValidation` currently requires CA verification and UniFi OS regenerates its self-signed certificate frequently, moving off Envoy Gateway's `Backend` is blocked on upstream support for skipping TLS verification:
+     - [kubernetes-sigs/gateway-api#3761](https://github.com/kubernetes-sigs/gateway-api/issues/3761) (*Enhance BackendTLSPolicy to support skipping TLS verification*)
+     - [kubernetes-sigs/gateway-api#4152](https://github.com/kubernetes-sigs/gateway-api/issues/4152) (*GEP-4152: Extending TLS Validation in BackendTLSPolicy*)
+   - Once Envoy Gateway supports `XBackend` along with upstream TLS skip-verify and HTTP/1.1 WebSocket-over-TLS protocol enforcement, the vendor-specific `gateway.envoyproxy.io/v1alpha1 Backend` can be replaced with standardized manifests.
 
 1. **Native Gateway / Controller Health Probing**:
 
