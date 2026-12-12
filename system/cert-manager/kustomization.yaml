@@ -3,9 +3,8 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: cert-manager
 resources:
+- crds.yaml
 - helmrelease.yaml
-- cluster-issuer.yaml
-- internal-ca.yaml
 - prometheus-rule.yaml
 configMapGenerator:
 - name: cert-manager-dashboard
@@ -16,3 +15,15 @@ configMapGenerator:
   - dashboards/cert-manager.json
 components:
 - ../../components/helmrelease
+- ../../components/namespace
+- ../../components/goldilocks
+patches:
+- target:
+    kind: Namespace
+  patch: |-
+    apiVersion: v1
+    kind: Namespace
+    metadata:
+      name: _
+      labels:
+        secrets.k8s-home.internal/cloudflare-dns: "true"
