@@ -6,7 +6,6 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
-  - name: backend-one-password
   - name: backend-openbao
   - name: operator-external-secrets
   - name: operator-kaniop
