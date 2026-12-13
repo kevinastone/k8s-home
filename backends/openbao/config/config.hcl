@@ -138,17 +138,10 @@ initialize "bootstrap" {
     operation = "update"
     path      = "auth/kubernetes/role/tf-runner"
     data = {
-      bound_service_account_names = ["tf-runner"]
-      bound_service_account_namespaces = [
-        "clickhouse",
-        "dragonfly-operator-system",
-        "kanidm",
-        "media",
-        "postgres",
-        "rustfs",
-      ]
-      token_policies = ["tf-runner"]
-      token_ttl      = "15m"
+      bound_service_account_names      = ["tf-runner"]
+      bound_service_account_namespaces = ["*"]
+      token_policies                   = ["tf-runner"]
+      token_ttl                        = "15m"
     }
   }
 }
