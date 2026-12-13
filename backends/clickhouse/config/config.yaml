@@ -1,6 +1,10 @@
 listen_host: 0.0.0.0
 path: /data/
 
+user_directories:
+  local_directory:
+    path: /data/access/
+
 logger:
   level: error
   console: true
