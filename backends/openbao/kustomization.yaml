@@ -6,12 +6,14 @@ resources:
 - helmrelease.yaml
 - cluster-secret-store.yaml
 - network-policy.yaml
+- terraform.yaml
 components:
 - ../../components/helmrelease
 - ../../components/namespace
 - ../../components/goldilocks
 - ../../components/kopiur/rolling
 - ../../components/kustomizeconfig
+- ../../components/tf-runner
 - ../../components/netpol/isolate-ingress
 - ../../components/netpol/allow-monitoring
 configMapGenerator:

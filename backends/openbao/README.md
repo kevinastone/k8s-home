@@ -10,7 +10,8 @@ ______________________________________________________________________
 
 - **Deployment ([`helmrelease.yaml`](./helmrelease.yaml)):** Single-node `StatefulSet` (`replicas: 1`) using Raft integrated storage on `longhorn-retain` (backed up daily via `components/kopiur/rolling`), pre-wired with a `headless` service, `podAntiAffinity`, and `retry_join` stanzas so scaling to 3-node Raft HA later requires no `StatefulSet` recreation.
 - **Static Auto-Unseal ([`config/config.hcl`](./config/config.hcl), `secrets/unseal-key.encrypted`):** Uses OpenBao's native `seal "static"` with a SOPS-encrypted 32-byte key mounted at `/openbao/unseal/current.key`.
-- **Declarative Bootstrap (`initialize "bootstrap"`):** Runs once on an empty Raft volume to mount `internal/` (KV v2), enable `auth/kubernetes`, and configure least-privilege ACL policies and roles for `external-secrets` (`1h` TTL) and `tf-runner` (`15m` TTL).
+- **Declarative Bootstrap (`initialize "bootstrap"`):** Runs once on an empty Raft volume to enable `auth/kubernetes` and create a single `openbao-admin` policy + role bound exclusively to `ServiceAccount/tf-runner` in the `openbao` namespace.
+- **Continuous GitOps Configuration ([`terraform.yaml`](./terraform.yaml), [`tofu/`](./tofu/)):** Managed by `tofu-controller` (`Terraform/openbao-config`), authenticating via `openbao-admin` to declaratively reconcile the `internal/` KV v2 mount, ACL policies (`external-secrets`, `tf-runner`), and Kubernetes auth roles.
 - **Network Isolation ([`network-policy.yaml`](./network-policy.yaml)):** Uses `components/netpol/isolate-ingress` + `components/netpol/allow-monitoring` + `openbao-allow-clients`, restricting port `8200` to `external-secrets`, `victoria-metrics`, and pods labeled `app.kubernetes.io/name: tf-runner` in any namespace.
 - **Observability:** Scraped by `vmagent` via `ServiceMonitor` (relabeled to `job="openbao-internal"`) and visualized with Grafana dashboard `23725` ([`dashboards/grafana_dashboards.toml`](./dashboards/grafana_dashboards.toml)).
 
@@ -33,7 +34,7 @@ ______________________________________________________________________
 `role_tf_runner` binds `bound_service_account_names = ["tf-runner"]` across `bound_service_account_namespaces = ["*"]`, and `openbao-allow-clients` allows ingress on port `8200` from pods labeled `app.kubernetes.io/name: tf-runner` in any namespace.
 
 1. Include `components/tf-runner` (or `components/rustfs-bucket`, which includes it) in the target namespace's `kustomization.yaml` so it creates the `tf-runner` ServiceAccount and pod labels.
-1. If the new workflow writes to a new KV v2 prefix outside `internal/{s3,media,homepage}/*`, update `policy_tf_runner` in [`config/config.hcl`](./config/config.hcl) (and apply the live policy via `bao policy write tf-runner ...`, since `initialize "bootstrap"` only runs on an empty Raft volume).
+1. If the new workflow writes to a new KV v2 prefix outside `internal/{s3,media,homepage}/*`, update `vault_policy.tf_runner` in [`tofu/main.tf`](./tofu/main.tf) — `tofu-controller` will automatically apply the change.
 
 ______________________________________________________________________
 

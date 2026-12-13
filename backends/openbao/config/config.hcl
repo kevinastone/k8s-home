@@ -38,18 +38,6 @@ seal "static" {
 }
 
 initialize "bootstrap" {
-  request "enable_internal_kv" {
-    operation = "update"
-    path      = "sys/mounts/internal"
-    data = {
-      type        = "kv"
-      description = "In-cluster internal secrets managed by OpenTofu and ESO"
-      options = {
-        version = "2"
-      }
-    }
-  }
-
   request "enable_kubernetes_auth" {
     operation = "update"
     path      = "sys/auth/kubernetes"
@@ -67,80 +55,25 @@ initialize "bootstrap" {
     }
   }
 
-  request "policy_external_secrets" {
+  request "policy_openbao_admin" {
     operation = "update"
-    path      = "sys/policies/acl/external-secrets"
+    path      = "sys/policies/acl/openbao-admin"
     data = {
       policy = <<-EOP
-        path "internal/data/*" {
-          capabilities = ["create", "read", "update", "delete", "list"]
-        }
-
-        path "internal/metadata/*" {
-          capabilities = ["create", "read", "update", "delete", "list"]
+        path "*" {
+          capabilities = ["create", "read", "update", "delete", "list", "sudo"]
         }
       EOP
     }
   }
 
-  request "policy_tf_runner" {
+  request "role_openbao_admin" {
     operation = "update"
-    path      = "sys/policies/acl/tf-runner"
-    data = {
-      policy = <<-EOP
-        path "internal/data/rustfs/root" {
-          capabilities = ["read"]
-        }
-
-        path "internal/metadata/rustfs/root" {
-          capabilities = ["read"]
-        }
-
-        path "internal/data/s3/*" {
-          capabilities = ["create", "read", "update", "delete", "list"]
-        }
-
-        path "internal/metadata/s3/*" {
-          capabilities = ["create", "read", "update", "delete", "list"]
-        }
-
-        path "internal/data/media/*" {
-          capabilities = ["create", "read", "update", "delete", "list"]
-        }
-
-        path "internal/metadata/media/*" {
-          capabilities = ["create", "read", "update", "delete", "list"]
-        }
-
-        path "internal/data/homepage/*" {
-          capabilities = ["create", "read", "update", "delete", "list"]
-        }
-
-        path "internal/metadata/homepage/*" {
-          capabilities = ["create", "read", "update", "delete", "list"]
-        }
-      EOP
-    }
-  }
-
-  request "role_external_secrets" {
-    operation = "update"
-    path      = "auth/kubernetes/role/external-secrets"
-    data = {
-      bound_service_account_names      = ["external-secrets"]
-      bound_service_account_namespaces = ["external-secrets"]
-      token_policies                   = ["external-secrets"]
-      token_ttl                        = "1h"
-    }
-  }
-
-  request "role_tf_runner" {
-    operation = "update"
-    path      = "auth/kubernetes/role/tf-runner"
+    path      = "auth/kubernetes/role/openbao-admin"
     data = {
       bound_service_account_names      = ["tf-runner"]
-      bound_service_account_namespaces = ["*"]
-      token_policies                   = ["tf-runner"]
+      bound_service_account_namespaces = ["openbao"]
+      token_policies                   = ["openbao-admin"]
       token_ttl                        = "15m"
     }
   }
