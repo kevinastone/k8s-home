@@ -42,6 +42,15 @@ resource "vault_policy" "tf_runner" {
       capabilities = ["read"]
     }
 
+    # Temporary: allow tf-runner to refresh/delete legacy internal/clickhouse/<user> secrets during migration to clickhouse/users/*
+    path "internal/data/clickhouse/*" {
+      capabilities = ["read", "delete"]
+    }
+
+    path "internal/metadata/clickhouse/*" {
+      capabilities = ["read", "delete"]
+    }
+
     path "internal/data/clickhouse/users/*" {
       capabilities = ["create", "read", "update", "delete", "list"]
     }
