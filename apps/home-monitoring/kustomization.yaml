@@ -5,6 +5,7 @@ namespace: home-monitoring
 resources:
 - clickhouse-creds.yaml
 - helmrelease.yaml
+- migrate-job.yaml
 configMapGenerator:
 - name: home-monitoring-dashboard
   options:
@@ -15,8 +16,12 @@ configMapGenerator:
 - name: home-monitoring-vector-config
   files:
   - config/vector.yaml
+- name: home-monitoring-migrations
+  files:
+  - migrations/00001_create_zigbee2mqtt.sql
 components:
 - ../../components/clickhouse-user
+- ../../components/clickhouse-migrator
 - ../../components/helmrelease
 - ../../components/namespace
 - ../../components/kustomizeconfig

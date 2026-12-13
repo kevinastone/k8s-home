@@ -11,3 +11,4 @@ spec:
   - name: operator-external-secrets
   - name: operator-tofu-controller
   path: "./apps/home-monitoring"
+  force: true

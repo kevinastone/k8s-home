@@ -37,7 +37,6 @@ configMapGenerator:
 - name: clickhouse-init
   files:
   - initdb/telegraf.sql
-  - initdb/zigbee2mqtt.sql
 - name: clickhouse-default-user
   files:
   - users/default.yaml
