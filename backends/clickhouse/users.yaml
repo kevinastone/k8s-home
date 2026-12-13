@@ -34,20 +34,20 @@ spec:
 apiVersion: external-secrets.io/v1
 kind: ExternalSecret
 metadata:
-  name: clickhouse-tofu-user
+  name: clickhouse-provisioning-user
 spec:
   refreshInterval: "0"
   target:
-    name: clickhouse-tofu-user
+    name: clickhouse-provisioning-user
     creationPolicy: Owner
     template:
       engineVersion: v2
       data:
-        CLICKHOUSE_TOFU_USER: tofu
-        CLICKHOUSE_TOFU_PASSWORD: "{{ .password }}"
-        tofu.yaml: |
+        CLICKHOUSE_USER: provisioning
+        CLICKHOUSE_PASSWORD: "{{ .password }}"
+        provisioning.yaml: |
           users:
-            tofu:
+            provisioning:
               password: "{{ .password }}"
               access_management: 1
   dataFrom:
@@ -61,7 +61,7 @@ spec:
 apiVersion: external-secrets.io/v1alpha1
 kind: PushSecret
 metadata:
-  name: clickhouse-tofu-user
+  name: clickhouse-provisioning-user
 spec:
   refreshInterval: 1m
   updatePolicy: Replace
@@ -71,15 +71,15 @@ spec:
     kind: ClusterSecretStore
   selector:
     secret:
-      name: clickhouse-tofu-user
+      name: clickhouse-provisioning-user
   data:
   - match:
-      secretKey: CLICKHOUSE_TOFU_USER
+      secretKey: CLICKHOUSE_USER
       remoteRef:
-        remoteKey: clickhouse-tofu
-        property: CLICKHOUSE_TOFU_USER
+        remoteKey: clickhouse/provisioning
+        property: CLICKHOUSE_USER
   - match:
-      secretKey: CLICKHOUSE_TOFU_PASSWORD
+      secretKey: CLICKHOUSE_PASSWORD
       remoteRef:
-        remoteKey: clickhouse-tofu
-        property: CLICKHOUSE_TOFU_PASSWORD
+        remoteKey: clickhouse/provisioning
+        property: CLICKHOUSE_PASSWORD

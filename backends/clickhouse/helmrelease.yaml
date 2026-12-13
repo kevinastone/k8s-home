@@ -122,9 +122,9 @@ spec:
             - key: admin.yaml
               path: admin.yaml
         - secret:
-            name: clickhouse-tofu-user
+            name: clickhouse-provisioning-user
             items:
-            - key: tofu.yaml
-              path: tofu.yaml
+            - key: provisioning.yaml
+              path: provisioning.yaml
         globalMounts:
         - path: /etc/clickhouse-server/users.d

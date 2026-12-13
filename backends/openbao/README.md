@@ -22,11 +22,11 @@ ______________________________________________________________________
 | Path | Writer | Consumers |
 |---|---|---|
 | `internal/rustfs/root` | `PushSecret/rustfs-root-secret` (`rustfs`) | `tf-runner` in `rustfs-bucket` & `rustfs-backup` |
-| `internal/clickhouse-tofu` | `PushSecret/clickhouse-tofu-user` (`clickhouse`) | `tf-runner` in `clickhouse-user` |
+| `internal/clickhouse/provisioning` | `PushSecret/clickhouse-provisioning-user` (`clickhouse`) | `tf-runner` (`clickhouse-user`), `clickhouse-migrator` |
 | `internal/s3/<bucket>` | `Terraform/rustfs-bucket` (30d rotation) | `ExternalSecret/s3-creds` via `ClusterSecretStore/openbao` |
 | `internal/s3/rustfs-backup` | `Terraform/rustfs-backup` (30d rotation) | `ExternalSecret/rustfs-backup-creds` (`rustfs`) |
 | `internal/homepage/<app>` | `PushSecret` (`media/{sonarr,radarr,sabnzbd}`) | `ExternalSecret/homepage-secrets` (`homepage`) |
-| `internal/clickhouse/<user>` | `Terraform/clickhouse-user` (30d rotation) | Per-namespace `ExternalSecret`s (`grafana`, `vector`, `home-monitoring`) |
+| `internal/clickhouse/users/<user>` | `Terraform/clickhouse-user` (30d rotation) | Per-namespace `ExternalSecret`s (`grafana`, `vector`, `home-monitoring`) |
 
 ______________________________________________________________________
 

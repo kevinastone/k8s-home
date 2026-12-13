@@ -33,9 +33,9 @@ provider "vault" {
   }
 }
 
-data "vault_kv_secret_v2" "clickhouse_tofu" {
+data "vault_kv_secret_v2" "clickhouse_provisioning" {
   mount = "internal"
-  name  = "clickhouse-tofu"
+  name  = "clickhouse/provisioning"
 }
 
 provider "clickhousedbops" {
@@ -45,7 +45,7 @@ provider "clickhousedbops" {
 
   auth_config = {
     strategy = "basicauth"
-    username = data.vault_kv_secret_v2.clickhouse_tofu.data["CLICKHOUSE_TOFU_USER"]
-    password = data.vault_kv_secret_v2.clickhouse_tofu.data["CLICKHOUSE_TOFU_PASSWORD"]
+    username = data.vault_kv_secret_v2.clickhouse_provisioning.data["CLICKHOUSE_USER"]
+    password = data.vault_kv_secret_v2.clickhouse_provisioning.data["CLICKHOUSE_PASSWORD"]
   }
 }

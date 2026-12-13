@@ -36,4 +36,4 @@ spec:
               password: "{{ .CLICKHOUSE_PASSWORD }}"
   dataFrom:
   - extract:
-      key: clickhouse/grafana
+      key: clickhouse/users/grafana

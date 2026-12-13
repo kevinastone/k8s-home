@@ -28,7 +28,7 @@ resource "clickhousedbops_grant_privilege" "grants" {
 
 resource "vault_kv_secret_v2" "clickhouse_creds" {
   mount = "internal"
-  name  = "clickhouse/${var.username}"
+  name  = "clickhouse/users/${var.username}"
 
   data_json = jsonencode({
     CLICKHOUSE_USER     = var.username
