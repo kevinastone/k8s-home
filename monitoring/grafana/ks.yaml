@@ -5,9 +5,13 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
+  - name: backend-clickhouse
+  - name: backend-openbao
   - name: backend-pocket-id
   - name: crds-prometheus
+  - name: operator-external-secrets
   - name: operator-pocket-id
+  - name: operator-tofu-controller
   - name: system-envoy-gateway
   path: "./monitoring/grafana"
   wait: true

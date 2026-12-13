@@ -3,7 +3,6 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: clickhouse
 resources:
-- datasource.yaml
 - gateway.yaml
 - helmrelease-ui.yaml
 - helmrelease.yaml
@@ -12,7 +11,6 @@ resources:
 - s3-creds.yaml
 - tcp-route.yaml
 - users.yaml
-- vector-creds.yaml
 components:
 - ../../components/helmrelease
 - ../../components/namespace

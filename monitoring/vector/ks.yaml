@@ -5,6 +5,10 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
+  - name: backend-clickhouse
+  - name: backend-openbao
   - name: crds-prometheus
+  - name: operator-external-secrets
+  - name: operator-tofu-controller
   - name: system-envoy-gateway
   path: "./monitoring/vector"

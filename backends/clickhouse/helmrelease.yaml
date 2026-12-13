@@ -117,19 +117,14 @@ spec:
         - configMap:
             name: clickhouse-default-user # overridden by kustomizeconfig
         - secret:
-            name: clickhouse-grafana-user
-            items:
-            - key: grafana.yaml
-              path: grafana.yaml
-        - secret:
-            name: clickhouse-vector-user
-            items:
-            - key: vector.yaml
-              path: vector.yaml
-        - secret:
             name: clickhouse-admin-user
             items:
             - key: admin.yaml
               path: admin.yaml
+        - secret:
+            name: clickhouse-tofu-user
+            items:
+            - key: tofu.yaml
+              path: tofu.yaml
         globalMounts:
         - path: /etc/clickhouse-server/users.d

@@ -2,70 +2,6 @@
 apiVersion: external-secrets.io/v1
 kind: ExternalSecret
 metadata:
-  name: clickhouse-grafana-user
-spec:
-  refreshInterval: 720h
-  target:
-    name: clickhouse-grafana-user
-    creationPolicy: Owner
-    template:
-      engineVersion: v2
-      data:
-        grafana: "{{ .grafana_password }}"
-        grafana.yaml: |
-          profiles:
-            grafana_readonly:
-              readonly: 2
-          users:
-            grafana:
-              password: "{{ .grafana_password }}"
-              profile: grafana_readonly
-              allow_databases:
-                database: metrics
-  dataFrom:
-  - sourceRef:
-      generatorRef:
-        apiVersion: generators.external-secrets.io/v1alpha1
-        kind: ClusterGenerator
-        name: password-alphanumeric
-    rewrite:
-    - transform:
-        template: grafana_password
----
-# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/external-secrets.io/externalsecret_v1.json
-apiVersion: external-secrets.io/v1
-kind: ExternalSecret
-metadata:
-  name: clickhouse-vector-user
-spec:
-  refreshInterval: 720h
-  target:
-    name: clickhouse-vector-user
-    creationPolicy: Owner
-    template:
-      engineVersion: v2
-      data:
-        vector: "{{ .vector_password }}"
-        vector.yaml: |
-          users:
-            vector:
-              password: "{{ .vector_password }}"
-              allow_databases:
-                database: metrics
-  dataFrom:
-  - sourceRef:
-      generatorRef:
-        apiVersion: generators.external-secrets.io/v1alpha1
-        kind: ClusterGenerator
-        name: password-alphanumeric
-    rewrite:
-    - transform:
-        template: vector_password
----
-# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/external-secrets.io/externalsecret_v1.json
-apiVersion: external-secrets.io/v1
-kind: ExternalSecret
-metadata:
   name: clickhouse-admin-user
 spec:
   refreshInterval: 1h
@@ -94,46 +30,56 @@ spec:
   - extract:
       key: Clickhouse
 ---
-# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/external-secrets.io/pushsecret_v1alpha1.json
-apiVersion: external-secrets.io/v1alpha1
-kind: PushSecret
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/external-secrets.io/externalsecret_v1.json
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
 metadata:
-  name: clickhouse-grafana-user
+  name: clickhouse-tofu-user
 spec:
-  refreshInterval: 1m
-  updatePolicy: Replace
-  deletionPolicy: Delete
-  secretStoreRefs:
-  - name: openbao
-    kind: ClusterSecretStore
-  selector:
-    secret:
-      name: clickhouse-grafana-user
-  data:
-  - match:
-      secretKey: grafana
-      remoteRef:
-        remoteKey: clickhouse/grafana
-        property: grafana
+  refreshInterval: "0"
+  target:
+    name: clickhouse-tofu-user
+    creationPolicy: Owner
+    template:
+      engineVersion: v2
+      data:
+        CLICKHOUSE_TOFU_USER: tofu
+        CLICKHOUSE_TOFU_PASSWORD: "{{ .password }}"
+        tofu.yaml: |
+          users:
+            tofu:
+              password: "{{ .password }}"
+              access_management: 1
+  dataFrom:
+  - sourceRef:
+      generatorRef:
+        apiVersion: generators.external-secrets.io/v1alpha1
+        kind: ClusterGenerator
+        name: password-alphanumeric
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/external-secrets.io/pushsecret_v1alpha1.json
 apiVersion: external-secrets.io/v1alpha1
 kind: PushSecret
 metadata:
-  name: clickhouse-vector-user
+  name: clickhouse-tofu-user
 spec:
   refreshInterval: 1m
   updatePolicy: Replace
-  deletionPolicy: Delete
+  deletionPolicy: None
   secretStoreRefs:
   - name: openbao
     kind: ClusterSecretStore
   selector:
     secret:
-      name: clickhouse-vector-user
+      name: clickhouse-tofu-user
   data:
   - match:
-      secretKey: vector
+      secretKey: CLICKHOUSE_TOFU_USER
       remoteRef:
-        remoteKey: clickhouse/vector
-        property: vector
+        remoteKey: clickhouse-tofu
+        property: CLICKHOUSE_TOFU_USER
+  - match:
+      secretKey: CLICKHOUSE_TOFU_PASSWORD
+      remoteRef:
+        remoteKey: clickhouse-tofu
+        property: CLICKHOUSE_TOFU_PASSWORD

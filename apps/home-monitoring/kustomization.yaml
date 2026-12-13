@@ -3,6 +3,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: home-monitoring
 resources:
+- clickhouse-creds.yaml
 - helmrelease.yaml
 configMapGenerator:
 - name: home-monitoring-dashboard
@@ -15,6 +16,7 @@ configMapGenerator:
   files:
   - config/vector.yaml
 components:
+- ../../components/clickhouse-user
 - ../../components/helmrelease
 - ../../components/namespace
 - ../../components/kustomizeconfig
@@ -22,11 +24,19 @@ components:
 - ../../components/netpol/allow-monitoring
 patches:
 - target:
-    kind: Namespace
+    group: infra.contrib.fluxcd.io
+    version: v1alpha2
+    kind: Terraform
+    name: clickhouse-user
   patch: |-
-    apiVersion: v1
-    kind: Namespace
+    apiVersion: infra.contrib.fluxcd.io/v1alpha2
+    kind: Terraform
     metadata:
-      name: _
-      labels:
-        secrets.k8s-home.internal/clickhouse-vector: "true"
+      name: clickhouse-user
+    spec:
+      vars:
+      - name: username
+        value: home-monitoring
+      - name: privileges
+        value:
+        - INSERT

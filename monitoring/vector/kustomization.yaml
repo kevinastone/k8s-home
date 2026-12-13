@@ -4,6 +4,7 @@ kind: Kustomization
 namespace: vector
 resources:
 # keep-sorted start
+- clickhouse-creds.yaml
 - gateway.yaml
 - helmrelease-agent.yaml
 - helmrelease-aggregator.yaml
@@ -11,6 +12,7 @@ resources:
 - prometheus-rule.yaml
 # keep-sorted end
 components:
+- ../../components/clickhouse-user
 - ../../components/helmrelease
 - ../../components/namespace
 - ../../components/kustomizeconfig
@@ -19,14 +21,22 @@ components:
 - ../../components/netpol/allow-monitoring
 patches:
 - target:
-    kind: Namespace
+    group: infra.contrib.fluxcd.io
+    version: v1alpha2
+    kind: Terraform
+    name: clickhouse-user
   patch: |-
-    apiVersion: v1
-    kind: Namespace
+    apiVersion: infra.contrib.fluxcd.io/v1alpha2
+    kind: Terraform
     metadata:
-      name: _
-      labels:
-        secrets.k8s-home.internal/clickhouse-vector: "true"
+      name: clickhouse-user
+    spec:
+      vars:
+      - name: username
+        value: vector
+      - name: privileges
+        value:
+        - INSERT
 configMapGenerator:
 - name: vector-aggregator-config
   files:

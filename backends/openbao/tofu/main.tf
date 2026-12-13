@@ -34,6 +34,22 @@ resource "vault_policy" "tf_runner" {
       capabilities = ["read"]
     }
 
+    path "internal/data/clickhouse-tofu" {
+      capabilities = ["read"]
+    }
+
+    path "internal/metadata/clickhouse-tofu" {
+      capabilities = ["read"]
+    }
+
+    path "internal/data/clickhouse/*" {
+      capabilities = ["create", "read", "update", "delete", "list"]
+    }
+
+    path "internal/metadata/clickhouse/*" {
+      capabilities = ["create", "read", "update", "delete", "list"]
+    }
+
     path "internal/data/s3/*" {
       capabilities = ["create", "read", "update", "delete", "list"]
     }

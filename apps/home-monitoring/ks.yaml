@@ -7,4 +7,7 @@ spec:
   dependsOn:
   - name: backend-clickhouse
   - name: backend-mqtt
+  - name: backend-openbao
+  - name: operator-external-secrets
+  - name: operator-tofu-controller
   path: "./apps/home-monitoring"
