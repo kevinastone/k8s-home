@@ -9,10 +9,12 @@ resources:
 - helmrelease-agent.yaml
 - helmrelease-aggregator.yaml
 - http-route.yaml
+- migrate-job.yaml
 - prometheus-rule.yaml
 # keep-sorted end
 components:
 - ../../components/clickhouse-user
+- ../../components/clickhouse-migrator
 - ../../components/helmrelease
 - ../../components/namespace
 - ../../components/kustomizeconfig
@@ -55,3 +57,6 @@ configMapGenerator:
   - dashboards/vector-cluster.json
   - dashboards/vector-logging.json
   # keep-sorted end
+- name: vector-migrations
+  files:
+  - migrations/00001_create_telegraf.sql

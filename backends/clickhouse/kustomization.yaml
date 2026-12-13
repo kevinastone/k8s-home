@@ -36,7 +36,7 @@ configMapGenerator:
   - config/config.yaml
 - name: clickhouse-init
   files:
-  - initdb/telegraf.sql
+  - initdb/metrics.sql
 - name: clickhouse-default-user
   files:
   - users/default.yaml

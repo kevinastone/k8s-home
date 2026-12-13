@@ -1,5 +1,5 @@
-CREATE DATABASE IF NOT EXISTS metrics;
-
+-- +goose NO TRANSACTION
+-- +goose Up
 CREATE TABLE IF NOT EXISTS metrics.telegraf
 (
     timestamp DateTime64(3, 'UTC'),
@@ -15,3 +15,6 @@ PARTITION BY toYYYYMMDD(timestamp)
 ORDER BY (name, host, timestamp)
 TTL toDateTime(timestamp) + INTERVAL 3 DAY TO VOLUME 'cold'
 SETTINGS storage_policy = 'hot_to_cold';
+
+-- +goose Down
+DROP TABLE IF EXISTS metrics.telegraf;
