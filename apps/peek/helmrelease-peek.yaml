@@ -18,7 +18,7 @@ spec:
           grant-privileges:
             image: &image
               repository: ghcr.io/kevinastone/nix-containers/peek-delivery-tracker
-              tag: main@sha256:97aa4b832bb288e1ccced3ad5f629f2db8acd4c1f42aedf04366d307eef0b8fb
+              tag: main@sha256:33d431e2564810781055db237790e933afb736c3d7210f45777203b9dfaf8ddc
             command:
             - psql
             - -X
@@ -128,7 +128,7 @@ spec:
           chromium:
             image:
               repository: ghcr.io/kevinastone/nix-containers/chrome-headless-shell
-              tag: 156.0.8078.4@sha256:a876f92f6353a6434d571b68fdb7c5802584ef413f6a24e5167970ef7ac3940e
+              tag: 156.0.8078.4@sha256:18f626ed261001be0c21494b2012b50b19d830ac0c61714e9feb04e010f89844
             securityContext: *securityContext
             resources:
               requests:

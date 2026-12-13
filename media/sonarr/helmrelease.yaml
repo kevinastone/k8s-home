@@ -19,7 +19,7 @@ spec:
           init-dirs:
             image:
               repository: ghcr.io/kevinastone/nix-containers/busybox
-              tag: 1.37.0@sha256:a38e296f868a9839b24be8c7f4061a5064c7fe4221bf79a87de48347a5c68f10
+              tag: 1.37.0@sha256:c80ed8eb6bea3a4132608e6817d6f2ac33d2ab232076eba6c7146800c097fe41
             command:
             - /bin/sh
             - -c
@@ -34,7 +34,7 @@ spec:
           app:
             image:
               repository: ghcr.io/kevinastone/nix-containers/sonarr
-              tag: 5.0.0.2997@sha256:ee87f91a6f73c84e097bfc43bd81c8149f50ed542272e5edf5df9432fbea70bc
+              tag: 5.0.0.2997@sha256:aee943863b4f716fd2bd0dc771d498266d025c31565291547c49be8bbb74b3bc
             env:
               SONARR__APP__INSTANCENAME: Sonarr
               SONARR__APP__THEME: dark
