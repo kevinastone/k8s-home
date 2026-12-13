@@ -37,11 +37,13 @@ nix develop --command build-dashboards <path-to-dashboards-dir>
 
 ### Running CUE Schema Tests Locally
 
-To run unit tests and constraint validation for the Grafana CUE library:
+To run unit tests and constraint validation for the Grafana CUE library via the `cue-vet` flake check:
 
 ```bash
-nix develop --command cue vet -c ./cue/grafana/
+nix flake check -L
 ```
+
+*(Or run just `cue-vet` with `nix build -L --no-link .#checks.<system>.cue-vet`.)*
 
 ### Running OPA Tests Locally
 
