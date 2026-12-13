@@ -32,6 +32,7 @@
         ./media/transcoder
         ./monitoring/grafana
         ./monitoring/vector
+        ./operators/tofu-controller
         ./system/kopiur
       ];
 
