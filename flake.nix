@@ -56,6 +56,7 @@
                 fluxcd
                 kubectl
                 kubectl-cnpg
+                kubectl-view-secret
                 kubernetes-helm
                 kustomize
                 sops
