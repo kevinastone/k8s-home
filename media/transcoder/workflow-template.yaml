@@ -149,7 +149,7 @@ spec:
             workflows.argoproj.io/template-name: transcode
 
     container:
-      image: ghcr.io/kevinastone/nix-containers/ffmpeg-argo:9.0.2@sha256:c7ff5bd004d5fc41ce3b1a85b9b52596e5d749247a0458d7a631ab3e4e337cf2
+      image: ghcr.io/kevinastone/nix-containers/ffmpeg-argo:9.0.2@sha256:bc99c1152cbb0c398b223c75b0afc1ab6c1030ecc8d1808af309e9646f0c118f
       command: [/scripts/transcode.sh]
       env:
       - name: FILEPATH
@@ -181,7 +181,7 @@ spec:
       - name: input_filepath
       - name: output_filepath
     container:
-      image: ghcr.io/kevinastone/nix-containers/busybox:1.37.0@sha256:a38e296f868a9839b24be8c7f4061a5064c7fe4221bf79a87de48347a5c68f10
+      image: ghcr.io/kevinastone/nix-containers/busybox:1.37.0@sha256:c80ed8eb6bea3a4132608e6817d6f2ac33d2ab232076eba6c7146800c097fe41
       command: [/scripts/delete-original.sh]
       args:
       - "{{inputs.parameters.input_filepath}}"
@@ -206,7 +206,7 @@ spec:
         valueFrom:
           path: /tmp/media-info.json
     container:
-      image: ghcr.io/kevinastone/nix-containers/ffmpeg-argo:9.0.2@sha256:c7ff5bd004d5fc41ce3b1a85b9b52596e5d749247a0458d7a631ab3e4e337cf2
+      image: ghcr.io/kevinastone/nix-containers/ffmpeg-argo:9.0.2@sha256:bc99c1152cbb0c398b223c75b0afc1ab6c1030ecc8d1808af309e9646f0c118f
       command: [/scripts/probe-file.sh]
       args: ["{{inputs.parameters.filepath}}"]
       volumeMounts:
@@ -286,7 +286,7 @@ spec:
       - name: output_filepath
       - name: replace_original
     container:
-      image: ghcr.io/kevinastone/nix-containers/busybox:1.37.0@sha256:a38e296f868a9839b24be8c7f4061a5064c7fe4221bf79a87de48347a5c68f10
+      image: ghcr.io/kevinastone/nix-containers/busybox:1.37.0@sha256:c80ed8eb6bea3a4132608e6817d6f2ac33d2ab232076eba6c7146800c097fe41
       command: [/scripts/move-file.sh]
       args:
       - "{{inputs.parameters.input_filepath}}"

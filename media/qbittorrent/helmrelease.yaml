@@ -23,7 +23,7 @@ spec:
           app:
             image:
               repository: ghcr.io/kevinastone/nix-containers/qbittorrent
-              tag: 5.3.1@sha256:6898c56fdaa802815d6cb10b37da95e6f7a6e1ce1d436a0797909d63868f1f4e
+              tag: 5.3.1@sha256:f4e60e9ee9f7c24dd0c6f7c2047053cc02ca07fd2bab1e21ec5a266ffc917c0a
             env:
               UMASK: "022"
             probes:
@@ -44,7 +44,7 @@ spec:
           init-config:
             image:
               repository: ghcr.io/kevinastone/nix-containers/busybox
-              tag: 1.37.0@sha256:a38e296f868a9839b24be8c7f4061a5064c7fe4221bf79a87de48347a5c68f10
+              tag: 1.37.0@sha256:c80ed8eb6bea3a4132608e6817d6f2ac33d2ab232076eba6c7146800c097fe41
             command:
             - sh
             - -c
