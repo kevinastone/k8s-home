@@ -103,14 +103,12 @@ ______________________________________________________________________
     - Copied `@repo/components/netpol/**` in [`operators/artifact.yaml`](./operators/artifact.yaml) and added `isolate-ingress`, `allow-envoy`, `allow-monitoring`, and `goldilocks` to [`operators/argo/kustomization.yaml`](./operators/argo/kustomization.yaml) (keeping `authModes: [server]` safely behind `auth-gateway`).
     - Added [`components/netpol/allow-external-secrets`](./components/netpol/allow-external-secrets/kustomization.yaml) and applied `isolate-ingress` + `allow-external-secrets` to [`backends/one-password/kustomization.yaml`](./backends/one-password/kustomization.yaml) and [`backends/openbao/kustomization.yaml`](./backends/openbao/kustomization.yaml).
 
-- [ ] **Authenticate `pgmqtt` & `vector-gateway` (OTLP)**:
+- [ ] **Authenticate `pgmqtt`**:
 
-  - **Why it matters:** Unauthenticated MQTT and OTLP endpoints allow any pod or network client to publish/subscribe to Zigbee topics or inject arbitrary rows into ClickHouse `metrics.telegraf`.
-  - **Current state:**
-    - [`backends/mqtt/pgmqtt/helmrelease.yaml`](./backends/mqtt/pgmqtt/helmrelease.yaml) runs with `allowAnonymous: true` on `:1883`.
-    - [`monitoring/vector/gateway.yaml`](./monitoring/vector/gateway.yaml) exposes `otlp.k8s.kevinastone.com` (`:4317`, `:4318`, `:443`) with no authentication or rate limit.
+  - **Why it matters:** Unauthenticated MQTT allows any pod or network client to publish/subscribe anonymously to Zigbee topics.
+  - **Current state:** [`backends/mqtt/pgmqtt/helmrelease.yaml`](./backends/mqtt/pgmqtt/helmrelease.yaml) runs with `allowAnonymous: true` on `:1883`.
   - **Changes:**
-    - Enable MQTT authentication on `pgmqtt` (backed by OpenBao) and attach an Envoy `SecurityPolicy` + `BackendTrafficPolicy` rate limit to `vector-gateway`.
+    - Enable MQTT authentication on `pgmqtt` (backed by OpenBao) and wire credentials into `zigbee2mqtt` and `home-monitoring`.
 
 - [x] **Remove `10.96.0.0/12` ClusterIP Advertisement from Tailscale**:
 
