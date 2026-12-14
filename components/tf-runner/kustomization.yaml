@@ -4,3 +4,18 @@ kind: Component
 resources:
 - rbac.yaml
 - network-policy.yaml
+patches:
+- target:
+    group: infra.contrib.fluxcd.io
+    version: v1alpha2
+    kind: Terraform
+  patch: |-
+    apiVersion: infra.contrib.fluxcd.io/v1alpha2
+    kind: Terraform
+    metadata:
+      name: _
+    spec:
+      runnerPodTemplate:
+        metadata:
+          annotations:
+            k8tz.io/inject: "false"
