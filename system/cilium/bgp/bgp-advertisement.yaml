@@ -11,6 +11,8 @@ spec:
     service:
       addresses:
       - LoadBalancerIP
+    # Cilium BGP v2 treats an empty selector `{}` as matching no Services;
+    # this NotIn idiom is required to match all LoadBalancer Services.
     selector:
       matchExpressions:
       - key: somekey

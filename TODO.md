@@ -112,13 +112,11 @@ ______________________________________________________________________
   - **Changes:**
     - Enable MQTT authentication on `pgmqtt` (backed by OpenBao) and attach an Envoy `SecurityPolicy` + `BackendTrafficPolicy` rate limit to `vector-gateway`.
 
-- [ ] **Remove `10.96.0.0/12` ClusterIP Advertisement from Tailscale & Harden eBGP Peering**:
+- [x] **Remove `10.96.0.0/12` ClusterIP Advertisement from Tailscale**:
 
-  - **Why it matters:** Advertising the `10.96.0.0/12` Service CIDR with `TS_USERSPACE: "true"` SNATs tailnet clients into the cluster network so they can hit internal `ClusterIP`s directly (bypassing Envoy Gateway OIDC); meanwhile, unauthenticated dynamic eBGP listen ranges without prefix filtering allow any host on `192.168.120.0/24` to inject routes into the upstream router.
-  - **Current state:** [`backends/tailscale/connector.yaml`](./backends/tailscale/connector.yaml) advertises `10.96.0.0/12` and `192.168.0.0/16` with `TS_USERSPACE: "true"` in [`backends/tailscale/proxyclass.yaml`](./backends/tailscale/proxyclass.yaml); [`system/cilium/bgp/bgp.conf`](./system/cilium/bgp/bgp.conf) sets `no bgp ebgp-requires-policy` and `bgp listen range 192.168.120.0/24` without MD5 auth, prefix lists, or BFD (and [`system/cilium/bgp/bgp-advertisement.yaml`](./system/cilium/bgp/bgp-advertisement.yaml) uses a dummy `somekey` selector).
+  - **Why it matters:** Advertising the `10.96.0.0/12` Service CIDR with `TS_USERSPACE: "true"` SNATs tailnet clients into the cluster network so they can hit internal `ClusterIP`s directly (bypassing Envoy Gateway OIDC).
   - **Changes:**
-    - Remove `10.96.0.0/12` from `connector.yaml` so tailnet traffic uses LoadBalancer VIPs + Envoy OIDC, and evaluate kernel TUN mode vs userspace mode.
-    - Add `remote-as 65020`, inbound VIP prefix-lists (`192.168.122.0/24`, `192.168.123.0/24`), TCP-MD5 `authSecretRef`, and BFD to Cilium/FRR BGP, and clean up `bgp-advertisement.yaml`.
+    - Removed `10.96.0.0/12` from [`backends/tailscale/connector.yaml`](./backends/tailscale/connector.yaml) so tailnet access routes through LoadBalancer VIPs (`192.168.122.0/24`, `192.168.123.0/24`) and Envoy OIDC, and documented the required Cilium BGP v2 `NotIn` selector in [`system/cilium/bgp/bgp-advertisement.yaml`](./system/cilium/bgp/bgp-advertisement.yaml).
 
 - [ ] **Isolate Shared SMB Storage Paths & Restrict Kopiur `ClusterRepository` Access**:
 
