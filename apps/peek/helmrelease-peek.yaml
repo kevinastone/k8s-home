@@ -88,7 +88,7 @@ spec:
               JWT_SECRET:
                 valueFrom:
                   secretKeyRef:
-                    name: peek-jwt
+                    name: peek-secrets
                     key: JWT_SECRET
               AUTH_GOOGLE_ENABLED: "false"
               AUTH_APPLE_ENABLED: "false"

@@ -24,7 +24,7 @@ spec:
   encryptionKey:
     valueFrom:
       secretKeyRef:
-        name: pocket-id-encryption-key
+        name: pocket-id-secrets
         key: encryptionKey
   metrics:
     enabled: true

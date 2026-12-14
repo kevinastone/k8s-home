@@ -194,12 +194,10 @@ ______________________________________________________________________
 
 ## 5. Backup, Disaster Recovery & Storage Resilience
 
-- [ ] **Persist Generated App Encryption Keys (`pocket-id-encryption-key`, `peek-jwt`) for Disaster Recovery**:
+- [x] **Persist Generated App Encryption Keys (`pocket-id-encryption-key`, `peek-jwt`) for Disaster Recovery**:
 
-  - **Why it matters:** Both keys are generated once in-namespace via `ClusterGenerator` (`refreshPolicy: CreatedOnce`) and are never backed up externally; restoring CNPG backups after cluster/namespace loss generates new random keys and permanently bricks encrypted fields in Pocket ID and Peek.
-  - **Current state:** [`backends/pocket-id/external-secret.yaml`](./backends/pocket-id/external-secret.yaml) (`pocket-id-encryption-key`) and [`apps/peek/external-secret.yaml`](./apps/peek/external-secret.yaml) (`peek-jwt`) exist only in Kubernetes `etcd`.
-  - **Changes:**
-    - Persist both keys via SOPS bootstrap secrets or 1Password / OpenBao (`PushSecret` backed up off-cluster) so database restores remain decryptable across cluster rebuilds.
+  - **Why it matters:** Both keys were generated once in-namespace via `ClusterGenerator` (`refreshPolicy: CreatedOnce`) and were never backed up externally; restoring CNPG backups after cluster/namespace loss would generate new random keys and permanently brick encrypted fields in Pocket ID and Peek.
+  - **Current state:** Encrypted the live keys with SOPS/Age into [`backends/pocket-id/secrets/encryption.key.encrypted`](./backends/pocket-id/secrets/encryption.key.encrypted) (`pocket-id-secrets`) and [`apps/peek/secrets/jwt.secret.encrypted`](./apps/peek/secrets/jwt.secret.encrypted) (`peek-secrets`), wired via `secretGenerator` (`disableNameSuffixHash: true`) and removed the `ClusterGenerator` `ExternalSecret`s.
 
 - [ ] **Eliminate ClickHouse ↔ `rustfs-backup` 4-Hour Split-Brain Window & Extend OpenBao Retention**:
 

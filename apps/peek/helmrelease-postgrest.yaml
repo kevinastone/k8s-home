@@ -33,7 +33,7 @@ spec:
               PGRST_JWT_SECRET:
                 valueFrom:
                   secretKeyRef:
-                    name: peek-jwt
+                    name: peek-secrets
                     key: JWT_SECRET
             ports:
             - containerPort: *port

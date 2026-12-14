@@ -45,7 +45,7 @@ spec:
               GOTRUE_JWT_SECRET:
                 valueFrom:
                   secretKeyRef:
-                    name: peek-jwt
+                    name: peek-secrets
                     key: JWT_SECRET
               # Use GoTrue's built-in keycloak provider (mapped to Pocket ID via Envoy URLRewrite rules
               # in backends/pocket-id/http-route.yaml) because GoTrue's custom OIDC provider rejects

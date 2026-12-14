@@ -18,3 +18,9 @@ components:
 - ../../components/netpol/isolate-ingress
 - ../../components/netpol/allow-envoy
 - ../../components/netpol/allow-monitoring
+secretGenerator:
+- name: peek-secrets
+  options:
+    disableNameSuffixHash: true
+  files:
+  - JWT_SECRET=secrets/jwt.secret.encrypted
