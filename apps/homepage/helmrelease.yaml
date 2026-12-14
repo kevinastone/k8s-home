@@ -46,6 +46,11 @@ spec:
               requests:
                 cpu: 25m
                 memory: 50Mi
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                - ALL
     service:
       main:
         controller: main
@@ -78,6 +83,9 @@ spec:
       homepage: {}
     defaultPodOptions:
       securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
       automountServiceAccountToken: true
