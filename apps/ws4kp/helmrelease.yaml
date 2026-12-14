@@ -30,6 +30,11 @@ spec:
                 enabled: true
                 type: HTTP
               readiness: *probes
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                - ALL
     service:
       main:
         controller: main
@@ -38,5 +43,8 @@ spec:
             port: 8080
     defaultPodOptions:
       securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
