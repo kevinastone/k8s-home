@@ -7,4 +7,6 @@ spec:
   endpointSelector: {}
   ingress:
   - fromEntities:
+    - host
+    - remote-node
     - kube-apiserver
