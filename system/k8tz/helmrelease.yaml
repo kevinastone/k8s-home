@@ -13,6 +13,15 @@ spec:
       ref:
         tag: 0.22.0
   values:
+    replicaCount: 2
     namespace: null
     timezone: America/Los_Angeles
     injectionStrategy: hostPath
+    topologySpreadConstraints:
+    - maxSkew: 1
+      topologyKey: kubernetes.io/hostname
+      whenUnsatisfiable: ScheduleAnyway
+      labelSelector:
+        matchLabels:
+          app.kubernetes.io/name: k8tz
+          app.kubernetes.io/instance: k8tz

@@ -223,7 +223,7 @@ ______________________________________________________________________
 - [x] **Add `PodDisruptionBudget`s & Hostname Spread to Multi-Replica Tier-0 Workloads**:
 
   - **Why it matters:** Without PDBs and hostname spread constraints, voluntary disruptions or scheduling collisions can drop ingress (`envoy-proxy`), S3 quorum (`rustfs`), SSO (`pocket-id`), MQTT (`pgmqtt`), or VPN (`tailscale`).
-  - **Changes:** Added PDBs (`minAvailable: 1`, `minAvailable: 2` for `rustfs`) and hostname `topologySpreadConstraints` (`ScheduleAnyway`) to `envoy-proxy`, `rustfs`, `pocket-id`, `pgmqtt`, and `tailscale`. Kept Descheduler thresholds and single-replica operators unchanged.
+  - **Changes:** Added PDBs (`minAvailable: 1`, `minAvailable: 2` for `rustfs`) and hostname `topologySpreadConstraints` (`ScheduleAnyway`) to `envoy-proxy`, `rustfs`, `pocket-id`, `pgmqtt`, and `tailscale`, and scaled `k8tz`, `cloudflared`, and `cloudnative-pg` to 2 replicas with PDBs and hostname spread. Kept Descheduler thresholds and `onepassword-connect` unchanged.
 
 - [x] **Fix Unintended Memory Reservations & Standardize Resource Requests / `goldilocks`**:
 

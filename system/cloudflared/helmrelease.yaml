@@ -12,6 +12,9 @@ spec:
   values:
     controllers:
       main:
+        replicas: 2
+        podDisruptionBudget:
+          minAvailable: 1
         containers:
           main:
             image:
@@ -51,6 +54,14 @@ spec:
                 memory: 256Mi
     defaultPodOptions:
       automountServiceAccountToken: false
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: cloudflared
+            app.kubernetes.io/instance: cloudflared
       securityContext:
         runAsNonRoot: true
         runAsUser: 65532

@@ -4,6 +4,7 @@ kind: Kustomization
 namespace: k8tz
 resources:
 - helmrelease.yaml
+- poddisruptionbudget.yaml
 components:
 - ../../components/helmrelease
 - ../../components/namespace
