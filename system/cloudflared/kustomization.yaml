@@ -9,7 +9,7 @@ resources:
 components:
 - ../../components/helmrelease
 - ../../components/namespace
-- ../../components/pss/restricted-audit
+- ../../components/pss/restricted
 - ../../components/goldilocks
 - ../../components/kustomizeconfig
 - ../../components/netpol/isolate-ingress

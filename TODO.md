@@ -127,7 +127,7 @@ ______________________________________________________________________
   - **Changes:**
     - Added `seccompProfile: { type: RuntimeDefault }` under `defaultPodOptions.securityContext` across all 26 remaining `app-template` `HelmRelease`s.
     - Switched `system/k8tz` from `injectionStrategy: hostPath` to its default `initContainer`.
-    - Added [`components/pss/restricted-audit`](./components/pss/restricted-audit/kustomization.yaml) (`audit: restricted`, `warn: restricted`) and attached it to 19 non-privileged namespaces so violations can be verified before flipping to `enforce: restricted`.
+    - Added [`components/pss/restricted`](./components/pss/restricted/kustomization.yaml) (`enforce: restricted`) on 8 compliant tier-0 namespaces (`openbao`, `one-password`, `clickhouse`, `rustfs`, `cloudflared`, `envoy`, `pocket-id`, `mqtt`) and [`components/pss/restricted-audit`](./components/pss/restricted-audit/kustomization.yaml) (`audit`/`warn: restricted`) on the remaining 11 non-privileged namespaces.
 
 ______________________________________________________________________
 
