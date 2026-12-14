@@ -2,22 +2,12 @@
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: cloudflared-egress
+  name: cloudflared-allow-flux-webhook
 spec:
   podSelector: {}
   policyTypes:
   - Egress
   egress:
-  # Cluster DNS
-  - to:
-    - namespaceSelector:
-        matchLabels:
-          kubernetes.io/metadata.name: kube-system
-    ports:
-    - protocol: UDP
-      port: 53
-    - protocol: TCP
-      port: 53
   # Flux webhook receiver (Service :80 -> targetPort :9292)
   - to:
     - namespaceSelector:
@@ -31,18 +21,3 @@ spec:
       port: 9292
     - protocol: TCP
       port: 80
-  # Public Cloudflare edge connections (QUIC/HTTP2), blocking all RFC1918 LAN/cluster CIDRs
-  - to:
-    - ipBlock:
-        cidr: 0.0.0.0/0
-        except:
-        - 10.0.0.0/8
-        - 172.16.0.0/12
-        - 192.168.0.0/16
-    ports:
-    - protocol: UDP
-      port: 7844
-    - protocol: TCP
-      port: 7844
-    - protocol: TCP
-      port: 443

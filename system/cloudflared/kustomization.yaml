@@ -12,6 +12,7 @@ components:
 - ../../components/kustomizeconfig
 - ../../components/netpol/isolate-ingress
 - ../../components/netpol/allow-monitoring
+- ../../components/netpol/deny-lan-egress
 configMapGenerator:
 - name: cloudflared-config
   files:
