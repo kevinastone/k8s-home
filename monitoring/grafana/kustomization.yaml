@@ -11,6 +11,7 @@ components:
 - ../../components/clickhouse-user
 - ../../components/helmrelease
 - ../../components/namespace
+- ../../components/pss/restricted
 - ../../components/goldilocks
 - ../../components/netpol/isolate-ingress
 - ../../components/netpol/allow-envoy
