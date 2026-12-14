@@ -43,7 +43,7 @@ ______________________________________________________________________
     - Preserve the original extension in `move-file` when `should_transcode == false`.
     - Decouple `device/vaapi: 1` from software encoding (or default `encoder` to `"hardware"`), add `emptyDir.sizeLimit` + `ephemeral-storage` requests/limits, normalize audio codec casing with `lower(...)`, and evaluate explicit stream `-map` flags in `transcode.sh`.
 
-- [ ] **Fix `qBittorrent` `orphan-cleanup` `postStart` Race & Harden Gluetun VPN Sidecar**:
+- [x] **Fix `qBittorrent` `orphan-cleanup` `postStart` Race & Harden Gluetun VPN Sidecar**:
 
   - **Why it matters:** Kubernetes executes `lifecycle.postStart` hooks asynchronously in parallel with container `command`, racing `qbit_manage.py` against config file copy; meanwhile, `qbittorrent` starts before WireGuard `tun0` is ready and never restarts a wedged Gluetun tunnel.
   - **Current state:** [`media/qbittorrent/helmrelease.yaml`](./media/qbittorrent/helmrelease.yaml) copies `/config-src/qbit-manage.yaml` via `postStart` in the `orphan-cleanup` CronJob, omits `probes` and `resources` on the `vpn` (`gluetun`) sidecar, shadows `FIREWALL_VPN_INPUT_PORTS` from `vpn-secret` with a hardcoded `"55920"`, and allows outbound non-VPN traffic to all RFC1918 (`10.0.0.0/8,172.16.0.0/12,192.168.0.0/16`) while `Session\LSDEnabled=true` in [`media/qbittorrent/resources/qBittorrent.conf`](./media/qbittorrent/resources/qBittorrent.conf).

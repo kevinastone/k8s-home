@@ -26,6 +26,11 @@ spec:
               tag: 5.3.1@sha256:f4e60e9ee9f7c24dd0c6f7c2047053cc02ca07fd2bab1e21ec5a266ffc917c0a
             env:
               UMASK: "022"
+              QBT_TORRENTING_PORT:
+                valueFrom:
+                  secretKeyRef:
+                    name: vpn-secret
+                    key: FIREWALL_VPN_INPUT_PORTS
             probes:
               liveness:
                 enabled: true
@@ -36,13 +41,13 @@ spec:
                 spec:
                   failureThreshold: 30
                   periodSeconds: 5
-            securityContext:
+            securityContext: &nonRootSecurityContext
               runAsNonRoot: true
               runAsUser: 568
               runAsGroup: 568
         initContainers:
           init-config:
-            image:
+            image: &busyboxImage
               repository: ghcr.io/kevinastone/nix-containers/busybox
               tag: 1.37.0@sha256:c80ed8eb6bea3a4132608e6817d6f2ac33d2ab232076eba6c7146800c097fe41
             command:
@@ -59,18 +64,37 @@ spec:
               tag: v3.41.3@sha256:fa19cc76b2af13d57a8d3dc3066f2ada061b1c761b8aecf989b3877c0486e027
             env:
               VPN_TYPE: wireguard
-              # Allow local traffic without the VPN
-              FIREWALL_OUTBOUND_SUBNETS: "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
+              # Allow cluster pod/service return traffic outside the VPN
+              FIREWALL_OUTBOUND_SUBNETS: "10.0.0.0/8"
               # Don't tunnel the webui port
               FIREWALL_INPUT_PORTS: &port 8080
-              FIREWALL_VPN_INPUT_PORTS: &btPort "55920"
               SERVER_COUNTRIES: "United States"
               SERVER_CITIES: "Los Angeles"
             envFrom:
             - secretRef:
                 name: vpn-secret
+            probes:
+              liveness: &vpnProbes
+                enabled: true
+                type: HTTP
+                path: /
+                port: 9999
+                spec:
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+              startup:
+                !!merge <<: *vpnProbes
+                spec:
+                  initialDelaySeconds: 5
+                  periodSeconds: 5
+                  failureThreshold: 30
             resources:
+              requests: &smallRequests
+                cpu: 25m
+                memory: 64Mi
               limits:
+                memory: &smallMemLimit 256Mi
                 device/tun: 1
             securityContext:
               capabilities:
@@ -89,15 +113,19 @@ spec:
           securityContext:
             fsGroup: 568
             fsGroupChangePolicy: OnRootMismatch
+        initContainers:
+          init-config:
+            image: *busyboxImage
+            command:
+            - sh
+            - -c
+            - "cp /config-src/qbit-manage.yaml /config/config.yml"
+            securityContext: *nonRootSecurityContext
         containers:
           app:
             image:
               repository: ghcr.io/stuffanthings/qbit_manage
               tag: v5.0.0@sha256:42eb8c7071f753192c7fbc55e398228fc803a25ca70f810d3fae0db3e8896c51
-            lifecycle:
-              postStart:
-                exec:
-                  command: ["/bin/sh", "-c", "cp /config-src/qbit-manage.yaml /config/config.yml"]
             command:
             - python3
             - qbit_manage.py
@@ -106,10 +134,13 @@ spec:
             - --rem-orphaned
             env:
               QBT_WEB_SERVER: "false"
-            securityContext:
-              runAsNonRoot: true
-              runAsUser: 568
-              runAsGroup: 568
+            resources:
+              requests:
+                !!merge <<: *smallRequests
+                cpu: 10m
+              limits:
+                memory: *smallMemLimit
+            securityContext: *nonRootSecurityContext
 
     service:
       app:
@@ -142,9 +173,17 @@ spec:
               subPath: watched_folders.json
               readOnly: true
           orphan-cleanup:
-            app:
+            init-config:
             - path: /config-src
               readOnly: true
+      orphan-config:
+        type: emptyDir
+        advancedMounts:
+          orphan-cleanup:
+            init-config:
+            - path: /config
+            app:
+            - path: /config
       incoming:
         type: persistentVolumeClaim
         existingClaim: media-incoming
