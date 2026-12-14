@@ -9,7 +9,6 @@ resources:
 - helmrelease-agent.yaml
 - helmrelease-aggregator.yaml
 - http-route.yaml
-- migrate-job.yaml
 - prometheus-rule.yaml
 # keep-sorted end
 components:
@@ -39,6 +38,24 @@ patches:
       - name: privileges
         value:
         - INSERT
+- target:
+    group: batch
+    version: v1
+    kind: Job
+    name: clickhouse-migrate
+  patch: |-
+    apiVersion: batch/v1
+    kind: Job
+    metadata:
+      name: clickhouse-migrate
+    spec:
+      template:
+        spec:
+          containers:
+          - name: goose
+            env:
+            - name: GOOSE_TABLE
+              value: goose_db_version_telegraf
 configMapGenerator:
 - name: vector-aggregator-config
   files:
@@ -57,6 +74,6 @@ configMapGenerator:
   - dashboards/vector-cluster.json
   - dashboards/vector-logging.json
   # keep-sorted end
-- name: vector-migrations
+- name: clickhouse-migrations
   files:
   - migrations/00001_create_telegraf.sql

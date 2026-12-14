@@ -5,7 +5,6 @@ namespace: home-monitoring
 resources:
 - clickhouse-creds.yaml
 - helmrelease.yaml
-- migrate-job.yaml
 configMapGenerator:
 - name: home-monitoring-dashboard
   options:
@@ -16,7 +15,7 @@ configMapGenerator:
 - name: home-monitoring-vector-config
   files:
   - config/vector.yaml
-- name: home-monitoring-migrations
+- name: clickhouse-migrations
   files:
   - migrations/00001_create_zigbee2mqtt.sql
 components:
@@ -45,3 +44,21 @@ patches:
       - name: privileges
         value:
         - INSERT
+- target:
+    group: batch
+    version: v1
+    kind: Job
+    name: clickhouse-migrate
+  patch: |-
+    apiVersion: batch/v1
+    kind: Job
+    metadata:
+      name: clickhouse-migrate
+    spec:
+      template:
+        spec:
+          containers:
+          - name: goose
+            env:
+            - name: GOOSE_TABLE
+              value: goose_db_version_zigbee2mqtt

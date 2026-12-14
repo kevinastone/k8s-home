@@ -12,4 +12,3 @@ spec:
   - name: operator-tofu-controller
   - name: system-envoy-gateway
   path: "./monitoring/vector"
-  force: true

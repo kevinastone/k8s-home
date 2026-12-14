@@ -172,7 +172,7 @@ ______________________________________________________________________
   - **Changes:**
     - Add `wait: true` to `backends/envoy-gateway/ks.yaml`, `system/csi-driver-smb/ks.yaml`, and `system/openebs/ks.yaml`, and wire accurate `dependsOn` entries across consuming `ks.yaml` manifests.
 
-- [ ] **Re-enable Helm Wait on Webhook Operators & Scope `force: true` on ClickHouse Migrations**:
+- [x] **Re-enable Helm Wait on Webhook Operators & Scope `force: true` on ClickHouse Migrations**:
 
   - **Why it matters:** Global `disableWait: true` marks operator `HelmRelease`s `Ready` before webhook pods start serving (racing downstream CR reconciliation), while Kustomization-wide `force: true` risks destructive delete/recreate on `Gateway`s and `HelmRelease`s.
   - **Current state:**
