@@ -18,7 +18,7 @@ spec:
               repository: ghcr.io/kevinastone/httpbox
               tag: master@sha256:2afe3eaf401710d7ce53d6b25845d73600b4b358c804dfb789310d491db584b0
             env:
-              PORT: &port 80
+              PORT: &port 8080
             ports:
             - containerPort: *port
               name: http
@@ -28,6 +28,12 @@ spec:
                 type: HTTP
                 path: /healthz
               readiness: *probes
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop:
+                - ALL
 
     service:
       main:
@@ -35,7 +41,11 @@ spec:
         ports:
           http:
             port: 80
+            targetPort: *port
     defaultPodOptions:
       securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
         seccompProfile:
           type: RuntimeDefault
