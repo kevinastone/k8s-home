@@ -21,8 +21,6 @@ spec:
             accessMode: ReadWriteOnce
             size: 15Gi
             storageClass: longhorn-retain
-            labels:
-              kopiur.home-operations.com/backup: "true"
             globalMounts:
             - path: /data
         containers:

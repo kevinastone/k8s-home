@@ -11,11 +11,9 @@ spec:
   - name: backend-rustfs
   - name: crds-prometheus
   - name: operator-external-secrets
-  - name: operator-kopiur
   - name: operator-tofu-controller
   - name: repos
   - name: system-envoy-gateway
   - name: system-external-secrets
-  - name: system-kopiur
   - name: system-longhorn
   path: "./backends/clickhouse"

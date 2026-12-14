@@ -15,8 +15,7 @@ ______________________________________________________________________
 flowchart LR
   subgraph K8s["Kubernetes Cluster"]
     RB["components/rustfs-bucket\n(Terraform per consumer)"] -->|"Provisions buckets"| RFS["rustfs StatefulSet\n(s3.k8s.kevinastone.com)"]
-    CH["ClickHouse\n(data-clickhouse-0)"] -.->|"kopiur @ 02:00 PT\n(/data + s3_cold pointers)"| KOP["/NAS/kopiur"]
-    CH -->|"TTL +3d tiering"| RFS
+    CH["ClickHouse\n(data-clickhouse-0)"] -->|"TTL +3d tiering"| RFS
     TF["Terraform CR\n(rustfs-backup)"] -->|"Wildcard read-only\nIAM user & policy"| RFS
     TF -->|"30d rotated creds\n(internal/s3/rustfs-backup)"| BAO["OpenBao\n(KV v2)"]
     BAO --> ES["ExternalSecret\n(rustfs-backup-creds)"]
@@ -25,7 +24,6 @@ flowchart LR
   end
 
   subgraph NAS["NAS (//storage.home.kevinastone.com/NAS)"]
-    KOP
     BKP["/NAS/rustfs-backup/<bucket>/"]
   end
 
@@ -34,7 +32,7 @@ flowchart LR
 
 ### Backup Posture & ClickHouse `s3_cold` Coupling
 
-- **`clickhouse` (`s3_cold` — Highest Priority):** [`initdb/telegraf.sql`](../clickhouse/initdb/telegraf.sql) and [`initdb/zigbee2mqtt.sql`](../clickhouse/initdb/zigbee2mqtt.sql) tier all partitions older than 3 days onto `s3://clickhouse` with **no `DELETE` TTL**. For data older than 3 days, `rustfs` is **Copy 1 (live primary storage)** and `/NAS/rustfs-backup/clickhouse` is **Copy 2**. Local pointer files mapping MergeTree parts to S3 object keys live in `/data/disks/s3_cold/` on `data-clickhouse-0` (backed up daily to `/NAS/kopiur` via [`components/kopiur/rolling`](../../components/kopiur/rolling/kustomization.yaml)).
+- **`clickhouse` (`s3_cold`):** ClickHouse tiers partitions older than 3 days onto `s3://clickhouse` with **no `DELETE` TTL**, and `/NAS/rustfs-backup/clickhouse` mirrors those objects off-cluster. Local metadata pointers on `data-clickhouse-0` (Longhorn) are not backed up via Kopiur due to split-brain skew between PVC snapshots and async S3 replication; if full ClickHouse DR is needed later, use ClickHouse native `BACKUP DATABASE` instead.
 - **`postgres` (including `pocket-id`, `peek`, `media`, `mqtt`) & `dragonfly`:** Live state resides on worker node disks (**Copy 1**), backups stream to `rustfs` (**Copy 2**), and `/NAS/rustfs-backup` provides the off-cluster **Copy 3**.
 
 ______________________________________________________________________
@@ -100,7 +98,6 @@ If all 3 `openebs-rawfile` drives backing `rustfs` are lost simultaneously:
 
    - **ClickHouse:**
      - If `data-clickhouse-0` (Longhorn) survived intact: resume `HelmRelease/clickhouse` once `rustfs:clickhouse` finishes restoring.
-     - If `data-clickhouse-0` was *also* lost: restore `data-clickhouse-0` from `ClusterRepository/nas-smb` following [`components/kopiur/README.md`](../../components/kopiur/README.md#scenario-2-in-place-restore-to-an-existing-pvc) *before* starting `StatefulSet/clickhouse`, so `/data/disks/s3_cold/` pointer files match the restored `s3://clickhouse` blobs.
    - **PostgreSQL (CloudNativePG — `pocket-id`, `peek`, `media`, `mqtt`):** Follow [`components/postgres/README.md`](../../components/postgres/README.md) (`spec.bootstrap.recovery` against `s3://postgres/<app>`).
    - **Dragonfly:** Restore from the snapshot restored into `s3://dragonfly`.
    - **Resume `HelmRelease/rustfs-backup`** once all buckets are verified populated.

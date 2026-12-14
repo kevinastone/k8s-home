@@ -199,13 +199,10 @@ ______________________________________________________________________
   - **Why it matters:** Both keys were generated once in-namespace via `ClusterGenerator` (`refreshPolicy: CreatedOnce`) and were never backed up externally; restoring CNPG backups after cluster/namespace loss would generate new random keys and permanently brick encrypted fields in Pocket ID and Peek.
   - **Current state:** Encrypted the live keys with SOPS/Age into [`backends/pocket-id/secrets/encryption.key.encrypted`](./backends/pocket-id/secrets/encryption.key.encrypted) (`pocket-id-secrets`) and [`apps/peek/secrets/jwt.secret.encrypted`](./apps/peek/secrets/jwt.secret.encrypted) (`peek-secrets`), wired via `secretGenerator` (`disableNameSuffixHash: true`) and removed the `ClusterGenerator` `ExternalSecret`s.
 
-- [ ] **Eliminate ClickHouse ↔ `rustfs-backup` 4-Hour Split-Brain Window & Extend OpenBao Retention**:
+- [x] **Remove Unreliable ClickHouse Kopiur Snapshots**:
 
-  - **Why it matters:** Kopiur snapshots ClickHouse's local `s3_cold` metadata pointers at ~`02:00`, while `rustfs-backup` runs `rclone sync` at `06:00` — any cold S3 MergeTree parts merged between `02:00` and `06:00` are deleted from both `rustfs` and `/NAS/rustfs-backup`, leaving the `02:00` Kopiur snapshot pointing to missing S3 objects (`NO_SUCH_KEY`). Additionally, OpenBao only retains 3 days of Kopiur snapshots.
-  - **Current state:** [`backends/clickhouse/kustomization.yaml`](./backends/clickhouse/kustomization.yaml) uses `components/kopiur/rolling` independently of [`backends/rustfs/backup/helmrelease.yaml`](./backends/rustfs/backup/helmrelease.yaml) (`rclone sync` with no `--backup-dir`), and [`backends/openbao/kustomization.yaml`](./backends/openbao/kustomization.yaml) uses 3-day `components/kopiur/rolling` instead of `components/kopiur` (7d/4w/12m).
-  - **Changes:**
-    - Add `--backup-dir=/backup/.archive/<date>` (retaining >=4 days of deleted/overwritten S3 objects to cover Kopiur snapshot skew, or use ClickHouse native `BACKUP DATABASE ... TO S3(...)`) in `rustfs-backup`.
-    - Switch `backends/openbao/kustomization.yaml` to `../../components/kopiur` for full GFS retention.
+  - **Why it matters:** Kopiur PVC snapshots of ClickHouse's `/data` (`s3_cold` metadata pointers) at `02:00` are inherently out of sync with `rustfs-backup`'s `06:00` `rclone sync`, producing unrecoverable `NO_SUCH_KEY` restores.
+  - **Changes:** Removed `components/kopiur/rolling` and the Kopiur backup label from [`backends/clickhouse/`](./backends/clickhouse/) and updated [`backends/rustfs/BACKUP.md`](./backends/rustfs/BACKUP.md). Kept `components/kopiur/rolling` on OpenBao (only latest state is needed for rotating internal secrets).
 
 - [ ] **Expand Kopiur Backup Coverage to Unprotected Stateful PVCs (`changedetection`, `qbittorrent`, `sabnzbd`)**:
 

@@ -15,7 +15,6 @@ components:
 - ../../components/helmrelease
 - ../../components/namespace
 - ../../components/goldilocks
-- ../../components/kopiur/rolling
 - ../../components/kustomizeconfig
 - ../../components/rustfs-bucket
 configurations:
