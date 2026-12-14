@@ -141,19 +141,6 @@ ______________________________________________________________________
     - Use `marocchino/sticky-pull-request-comment@v3` (`header: flate-diff`, `path: diff.patch`) to upsert a single comment across PR updates.
     - *(Optional)* Re-enable the `diff` job for `renovate[bot]` PRs if rendered diffs on dependency bumps are useful.
 
-- [ ] **Run `nix flake check` on Renovate PRs & Tighten `fix-format` / `oci-images` Workflows**:
-
-  - **Why it matters:** Renovate automerges minor/digest and `flake.lock` updates without running `nix flake check` (skipping Vector config validation, CUE schema checks, OPA/Regal tests, `tflint`, and formatting), while `oci-images.yaml` boots Nix runners on every unrelated push to `main`.
-  - **Current state:**
-    - `jobs.check` in [`.github/workflows/ci.yaml`](./.github/workflows/ci.yaml) skips `renovate[bot]`, and `fix-format` runs on any `check` failure (not just formatting), lacks a same-repo fork guard, and pushes with `GITHUB_TOKEN` (which does not re-trigger CI status checks).
-    - [`.github/workflows/oci-images.yaml`](./.github/workflows/oci-images.yaml) runs on every push to `main` without `paths` filters.
-    - [`nix/treefmt.nix`](./nix/treefmt.nix) excludes `"**/secrets/*.encrypted"`, missing [`system/cloudflared/secrets/credentials.encrypted.json`](./system/cloudflared/secrets/credentials.encrypted.json) (ends in `.json`).
-  - **Changes:**
-    - Enable `jobs.check` on Renovate PRs (at least when `*.nix`, `flake.lock`, `*.tf`, `*.cue`, or Vector/OPA files change).
-    - Guard `fix-format` with `github.event.pull_request.head.repo.full_name == github.repository` and only commit when `nix fmt` produces a diff.
-    - Add `paths` filters (`flake.nix`, `flake.lock`, `nix/oci.nix`, `media/transcoder/**`) to `oci-images.yaml`.
-    - Broaden `nix/treefmt.nix` exclude to `"**/secrets/*.encrypted*"`.
-
 - [ ] **Close Renovate Tracking Gaps (`kubectl-kopiur`, Nix Images, Action Digests) & Prune Dead Rules**:
 
   - **Why it matters:** Unmonitored versions drift silently (`kubectl-kopiur` is on `0.11.2` while the cluster operator is on `0.11.6`), GitHub Actions use mutable tags, and dead rules add maintenance noise.
