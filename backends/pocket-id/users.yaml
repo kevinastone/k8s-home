@@ -1,16 +1,27 @@
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/external-secrets.io/externalsecret_v1.json
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: &name user-info-kstone
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: one-password
+  target:
+    name: *name
+    creationPolicy: Owner
+  dataFrom:
+  - extract:
+      key: "Pocket ID - kstone"
+---
 apiVersion: pocketid.internal/v1alpha1
 kind: PocketIDUser
 metadata:
   name: kstone
+  annotations:
+    pocketid.internal/delete-from-pocket-id: "true"
 spec:
   admin: true
-  username:
-    value: kstone
-  firstName:
-    value: Kevin
-  lastName:
-    value: Stone
-  displayName:
-    value: Kevin Stone
-  email:
-    value: kstone@k8s.kevinastone.com
+  userInfoSecretRef:
+    name: user-info-kstone
