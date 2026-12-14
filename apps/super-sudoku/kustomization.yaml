@@ -9,7 +9,7 @@ components:
 - ../../components/helmrelease
 - ../../components/auth/any
 - ../../components/namespace
-- ../../components/pss/restricted-audit
+- ../../components/pss/baseline
 - ../../components/goldilocks
 - ../../components/netpol/isolate-ingress
 - ../../components/netpol/allow-envoy

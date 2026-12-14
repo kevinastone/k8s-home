@@ -14,7 +14,7 @@ resources:
 components:
 - ../../components/helmrelease
 - ../../components/namespace
-- ../../components/pss/restricted-audit
+- ../../components/pss/restricted
 - ../../components/goldilocks
 - ../../components/netpol/isolate-ingress
 - ../../components/netpol/allow-envoy

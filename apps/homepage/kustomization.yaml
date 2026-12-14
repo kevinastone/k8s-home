@@ -23,7 +23,7 @@ components:
 - ../../components/helmrelease
 - ../../components/auth/any
 - ../../components/namespace
-- ../../components/pss/restricted-audit
+- ../../components/pss/baseline
 - ../../components/goldilocks
 - ../../components/kustomizeconfig
 - ../../components/netpol/isolate-ingress

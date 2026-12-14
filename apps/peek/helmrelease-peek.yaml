@@ -157,6 +157,7 @@ spec:
                 spec:
                   periodSeconds: 2
                   failureThreshold: 30
+            securityContext: *securityContext
             resources:
               requests:
                 cpu: 100m

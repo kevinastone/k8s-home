@@ -8,6 +8,6 @@ resources:
 components:
 - ../../components/helmrelease
 - ../../components/namespace
-- ../../components/pss/restricted-audit
+- ../../components/pss/baseline
 - ../../components/goldilocks
 - ../../components/netpol/isolate-ingress

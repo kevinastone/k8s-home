@@ -20,6 +20,20 @@ spec:
     podDisruptionBudget:
       minAvailable: 1
 
+    podSecurityContext:
+      runAsNonRoot: true
+      runAsUser: 65532
+      runAsGroup: 65532
+      seccompProfile:
+        type: RuntimeDefault
+
+    securityContext:
+      allowPrivilegeEscalation: false
+      readOnlyRootFilesystem: true
+      capabilities:
+        drop:
+        - ALL
+
     topologySpreadConstraints:
     - maxSkew: 1
       topologyKey: kubernetes.io/hostname
