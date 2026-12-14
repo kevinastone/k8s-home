@@ -19,6 +19,11 @@ spec:
             image:
               repository: ghcr.io/dmunozv04/isponsorblocktv
               tag: v2.11.0@sha256:d1e876636754fb2b54490feebe3af4a321f7f2a932a2d57b67b2a667eea40823
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                - ALL
 
     persistence:
       config:
@@ -30,5 +35,8 @@ spec:
           subPath: config.json
     defaultPodOptions:
       securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
