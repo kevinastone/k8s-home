@@ -5,6 +5,8 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
+  - name: backend-openbao
+  - name: backend-postgres
   - name: crds-prometheus
   - name: operator-external-secrets
   - name: operator-postgres

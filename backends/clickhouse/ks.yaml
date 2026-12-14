@@ -7,6 +7,7 @@ spec:
   dependsOn:
   - name: backend-one-password
   - name: backend-openbao
+  - name: backend-rustfs
   - name: crds-prometheus
   - name: operator-external-secrets
   - name: operator-kopiur

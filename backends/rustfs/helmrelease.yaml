@@ -81,6 +81,7 @@ spec:
             envFrom:
             - secretRef:
                 name: rustfs-oidc-credentials
+                optional: true
             - secretRef:
                 name: rustfs-root-secret
             ports:

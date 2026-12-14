@@ -154,7 +154,7 @@ ______________________________________________________________________
 
 ## 4. GitOps Orchestration, Dependency Ordering & Lifecycle
 
-- [ ] **Break `backend-rustfs` ↔ `backend-pocket-id` ↔ `backend-postgres` Bootstrap / DR Deadlock**:
+- [x] **Break `backend-rustfs` ↔ `backend-pocket-id` ↔ `backend-postgres` Bootstrap / DR Deadlock**:
 
   - **Why it matters:** During full cluster recovery where `pocket-id`'s CNPG database recovers from `s3://postgres/pocket-id`, `backend-rustfs` waits for `backend-pocket-id` (`Ready`), while `backend-pocket-id` cannot restore its database until `backend-rustfs` is running.
   - **Current state:** [`backends/rustfs/ks.yaml`](./backends/rustfs/ks.yaml) depends on `backend-pocket-id` and mounts `rustfs-oidc-credentials` without `optional: true` in [`backends/rustfs/helmrelease.yaml`](./backends/rustfs/helmrelease.yaml), while [`backends/postgres/ks.yaml`](./backends/postgres/ks.yaml), [`backends/clickhouse/ks.yaml`](./backends/clickhouse/ks.yaml), and [`backends/dragonfly/ks.yaml`](./backends/dragonfly/ks.yaml) run `Terraform/rustfs-bucket` against `rustfs-main` without listing `backend-rustfs` in `dependsOn`.

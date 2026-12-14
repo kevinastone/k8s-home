@@ -4,9 +4,9 @@ metadata:
   name: backend-rustfs
   namespace: flux-system
 spec:
+  wait: true
   dependsOn:
   - name: backend-openbao
-  - name: backend-pocket-id
   - name: crds-prometheus
   - name: operator-external-secrets
   - name: operator-pocket-id
