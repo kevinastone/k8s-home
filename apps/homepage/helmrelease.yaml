@@ -59,6 +59,10 @@ spec:
             port: 80
             targetPort: 3000
     persistence:
+      config-dir:
+        type: emptyDir
+        globalMounts:
+        - path: /app/config
       config:
         type: configMap
         name: homepage-config # overriden by kustomizeconfig
@@ -86,6 +90,7 @@ spec:
         runAsNonRoot: true
         runAsUser: 1000
         runAsGroup: 1000
+        fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
       automountServiceAccountToken: true
