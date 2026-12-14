@@ -51,7 +51,7 @@ ______________________________________________________________________
     - Pass `--config-file /config-src/qbit-manage.yaml` (or use an `initContainer`) instead of `postStart`.
     - Add `startup`, `liveness`, and `readiness` HTTP probes against Gluetun's health server (`127.0.0.1:9999`), add CPU/memory requests/limits, deduplicate `FIREWALL_VPN_INPUT_PORTS`, disable `LSDEnabled`, and narrow `FIREWALL_OUTBOUND_SUBNETS`.
 
-- [ ] **Fix Homepage → Longhorn NetworkPolicy Block & Reusable Component Patch Pitfalls**:
+- [x] **Fix Homepage → Longhorn NetworkPolicy Block & Reusable Component Patch Pitfalls**:
 
   - **Why it matters:** Homepage's Longhorn widget is blocked by ingress isolation, `components/kopiur` clobbers any pre-existing namespace annotations, and an unpatched `components/postgres` inclusion would corrupt S3 backups.
   - **Current state:**

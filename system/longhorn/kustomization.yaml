@@ -19,4 +19,5 @@ components:
 - ../../components/helmrelease
 - ../../components/netpol/isolate-ingress
 - ../../components/netpol/allow-envoy
+- ../../components/netpol/allow-homepage
 - ../../components/netpol/allow-monitoring
