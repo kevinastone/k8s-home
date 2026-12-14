@@ -126,9 +126,8 @@ ______________________________________________________________________
   - **Current state:**
     - [`backends/envoy-gateway/security-policy.yaml`](./backends/envoy-gateway/security-policy.yaml) sets `cookieDomain: k8s.kevinastone.com`, `disableTokenEncryption: true`, `defaultRefreshTokenTTL: 8760h` (1 year, matching [`backends/pocket-id/instance.yaml`](./backends/pocket-id/instance.yaml)), and `cors.allowOrigins: ["https://*.k8s.kevinastone.com"]` with `allowCredentials: true`.
     - [`apps/ws4kp/http-route.yaml`](./apps/ws4kp/http-route.yaml) (containing SOPS-encrypted home coordinates) and [`apps/httpbox/http-route.yaml`](./apps/httpbox/http-route.yaml) sit on unauthenticated `public-gateway`.
-    - [`apps/dao-2048/helmrelease.yaml`](./apps/dao-2048/helmrelease.yaml) pulls its Helm chart over unencrypted `http://daocloud.github.io/dao-2048/`.
   - **Changes:**
-    - Move `ws4kp` and `httpbox` onto `auth-gateway` (`components/auth/any`), isolate OIDC cookie scope (or host untrusted public apps outside the OIDC cookie domain), remove global wildcard credentialed CORS from `auth-gateway-policy`, reduce 1-year token TTLs to `720h` (30d), add Envoy `BackendTrafficPolicy` rate limits / `ClientTrafficPolicy` TLS floors, and switch `dao-2048` to `https://` in `repos/helm/`.
+    - Move `ws4kp` and `httpbox` onto `auth-gateway` (`components/auth/any`), isolate OIDC cookie scope (or host untrusted public apps outside the OIDC cookie domain), remove global wildcard credentialed CORS from `auth-gateway-policy`, reduce 1-year token TTLs to `720h` (30d), and add Envoy `BackendTrafficPolicy` rate limits / `ClientTrafficPolicy` TLS floors.
 
 - [ ] **Remove `10.96.0.0/12` ClusterIP Advertisement from Tailscale & Harden eBGP Peering**:
 
