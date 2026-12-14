@@ -151,7 +151,7 @@ ______________________________________________________________________
     - Add regex `customManagers` for `system/kopiur/nix/sources.json` and `# renovate:` comments in `.nix` files, and extend `"helpers:pinGitHubActionDigests"`.
     - Remove obsolete `kanidm`, `home-assistant`, and unused CRD asset rules, then validate with `nix flake check -L`.
 
-- [ ] **Strengthen Nix Flake Checks (`tflint` Ruleset, `bootstrap.nu` Check, CUE Cache Scope)**:
+- [x] **Strengthen Nix Flake Checks (`tflint` Ruleset, `bootstrap.nu` Check, CUE Cache Scope)**:
 
   - **Why it matters:** `tflint` runs with no preset rules enabled, Nushell bumps in `nixpkgs-unstable` can silently break `bootstrap/bootstrap.nu`, and editing any `.json` file in the repo forces a full CUE dashboard rebuild.
   - **Current state:** [`nix/tofu.nix`](./nix/tofu.nix) copies only `.tf` files with no `.tflint.hcl`; [`bootstrap/default.nix`](./bootstrap/default.nix) has no `nu-check` derivation (and [`bootstrap/bootstrap.nu`](./bootstrap/bootstrap.nu) `--dry-run` still requires live `kubectl cluster-info` and `op read`, while duplicating `writeNuBin` from [`monitoring/grafana/default.nix`](./monitoring/grafana/default.nix)); `dashboardsSrc` in `monitoring/grafana/default.nix` includes every `.json` file repo-wide.

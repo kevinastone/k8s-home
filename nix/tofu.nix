@@ -8,6 +8,14 @@ in
 {
   perSystem =
     { pkgs, ... }:
+    let
+      tflintConfig = pkgs.writeText "tflint.hcl" ''
+        plugin "terraform" {
+          enabled = true
+          preset  = "recommended"
+        }
+      '';
+    in
     {
       treefmt.programs.terraform.enable = true;
 
@@ -18,7 +26,7 @@ in
           }
           ''
             set -o pipefail
-            tflint --recursive --chdir=${tfSrc}
+            tflint --config=${tflintConfig} --recursive --chdir=${tfSrc}
             touch $out
           '';
     };

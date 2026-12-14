@@ -1,7 +1,7 @@
 { lib, ... }:
 {
   perSystem =
-    { pkgs, ... }:
+    { pkgs, writeNuBin, ... }:
     let
       root = ../..;
       cueSrc = lib.fileset.toSource {
@@ -11,36 +11,19 @@
           (root + "/cue.mod")
         ];
       };
-      dashboardsSrc = lib.fileset.toSource {
-        inherit root;
-        fileset = lib.fileset.unions [
-          (root + "/cue")
-          (root + "/cue.mod")
-          (lib.fileset.fileFilter (file: file.hasExt "cue" || file.hasExt "json") root)
-        ];
+      dashboardsSrc = lib.sources.cleanSourceWith {
+        src = root;
+        filter =
+          path: type:
+          let
+            rel = lib.removePrefix (toString root + "/") path;
+          in
+          type == "directory"
+          || lib.hasPrefix "cue/" rel
+          || lib.hasPrefix "cue.mod/" rel
+          || lib.hasSuffix ".cue" rel
+          || (lib.hasInfix "/dashboards/" rel && lib.hasSuffix ".json" rel);
       };
-      writeNuBin =
-        {
-          name ? pkgs.lib.removeSuffix ".nu" (baseNameOf script),
-          script,
-          runtimeInputs ? [ ],
-        }:
-        let
-          writer = pkgs.writers.makeScriptWriter (
-            {
-              interpreter = "${pkgs.nushell}/bin/nu";
-            }
-            // (pkgs.lib.optionalAttrs (runtimeInputs != [ ]) {
-              makeWrapperArgs = [
-                "--prefix"
-                "PATH"
-                ":"
-                (pkgs.lib.makeBinPath runtimeInputs)
-              ];
-            })
-          );
-        in
-        writer "/bin/${name}" (builtins.readFile script);
 
       build-dashboards = writeNuBin {
         name = "build-dashboards";

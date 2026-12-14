@@ -21,6 +21,7 @@
         inputs.treefmt-nix.flakeModule
         ./nix/treefmt.nix
         ./nix/devshell.nix
+        ./nix/nushell.nix
         ./nix/oci.nix
         ./nix/sofka
         ./nix/tofu.nix
