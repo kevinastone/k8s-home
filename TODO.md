@@ -131,16 +131,6 @@ ______________________________________________________________________
 
 ## 3. CI/CD, Renovate & Nix Tooling
 
-- [ ] **Rendered Manifest Diff as Pull Request Comment**:
-
-  - **Benefit:** Surfaces rendered Flux/Helm manifest diffs inline in the PR discussion instead of requiring a click into the GitHub Actions job summary.
-  - **Current state:** The `diff` job in [`.github/workflows/ci.yaml`](./.github/workflows/ci.yaml) already runs `flate diff all -o github >> $GITHUB_STEP_SUMMARY` on non-Renovate PRs.
-  - **Changes:**
-    - Grant `pull-requests: write` to the `diff` job.
-    - Pipe `flate diff all -o github` to both `$GITHUB_STEP_SUMMARY` (supports up to 1MB) and a truncated `diff.patch` (~60,000 chars max) to stay under GitHub's 65,536-character comment limit.
-    - Use `marocchino/sticky-pull-request-comment@v3` (`header: flate-diff`, `path: diff.patch`) to upsert a single comment across PR updates.
-    - *(Optional)* Re-enable the `diff` job for `renovate[bot]` PRs if rendered diffs on dependency bumps are useful.
-
 - [x] **Close Renovate Tracking Gaps (`kubectl-kopiur`, Nix Images, Action Digests) & Prune Dead Rules**:
 
   - **Why it matters:** Unmonitored versions drift silently (`kubectl-kopiur` is on `0.11.2` while the cluster operator is on `0.11.6`), GitHub Actions use mutable tags, and dead rules add maintenance noise.
