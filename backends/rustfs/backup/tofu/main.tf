@@ -34,14 +34,19 @@ resource "rustfs_policy" "backup_readonly" {
   ]
 }
 
+locals {
+  access_key = "${var.access_key}-${substr(sha256(time_rotating.backup_creds.id), 0, 6)}"
+}
+
 resource "rustfs_user" "backup" {
-  access_key = var.access_key
+  access_key = local.access_key
   secret_key = random_password.backup_secret_key.result
   policy     = rustfs_policy.backup_readonly.name
   status     = "enabled"
 
   lifecycle {
-    ignore_changes = [secret_key]
+    create_before_destroy = true
+    ignore_changes        = [secret_key]
     replace_triggered_by = [
       terraform_data.secret_rotation,
       terraform_data.user_replacement,
@@ -62,9 +67,7 @@ resource "vault_kv_secret_v2" "backup_creds" {
   name  = "s3/${var.access_key}"
 
   data_json = jsonencode({
-    AWS_ACCESS_KEY_ID     = var.access_key
+    AWS_ACCESS_KEY_ID     = rustfs_user.backup.access_key
     AWS_SECRET_ACCESS_KEY = random_password.backup_secret_key.result
   })
-
-  depends_on = [rustfs_user.backup]
 }

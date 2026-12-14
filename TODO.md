@@ -182,7 +182,7 @@ ______________________________________________________________________
     - Override `disableWait: false` on webhook-serving operators (`cert-manager`, `envoy-gateway`, `external-secrets`, `postgres`, `pocket-id-operator`, `longhorn`) and raise `timeout: 5m` on stateful Kustomizations.
     - Deduplicate `clickhouse-migrate` `Job` into [`components/clickhouse-migrator/`](./components/clickhouse-migrator/kustomization.yaml) with `kustomize.toolkit.fluxcd.io/force: Enabled` and `ttlSecondsAfterFinished: 3600` on the `Job` only, removing `force: true` from `ks.yaml`.
 
-- [ ] **Prevent Destructive OpenTofu Prunes & Zero-Overlap Credential Rotation Cutovers**:
+- [x] **Prevent Destructive OpenTofu Prunes & Zero-Overlap Credential Rotation Cutovers**:
 
   - **Why it matters:** Renaming or refactoring a Flux Kustomization triggers `tofu destroy`, deleting live S3 IAM users and OpenBao secrets for CNPG/ClickHouse; meanwhile, 30-day single-key rotations revoke the active credential up to ~60s before `ExternalSecret` updates consumers and force a full `StatefulSet/clickhouse` restart via Reloader.
   - **Current state:** [`components/rustfs-bucket/terraform.yaml`](./components/rustfs-bucket/terraform.yaml), [`components/clickhouse-user/terraform.yaml`](./components/clickhouse-user/terraform.yaml), and [`backends/rustfs/backup/terraform.yaml`](./backends/rustfs/backup/terraform.yaml) set `destroyResourcesOnDeletion: true`, and [`components/rustfs-bucket/tofu/main.tf`](./components/rustfs-bucket/tofu/main.tf) overwrites a single static `access_key = var.bucket_name` on `time_rotating` rollover.
