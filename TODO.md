@@ -118,14 +118,6 @@ ______________________________________________________________________
   - **Changes:**
     - Removed `10.96.0.0/12` from [`backends/tailscale/connector.yaml`](./backends/tailscale/connector.yaml) so tailnet access routes through LoadBalancer VIPs (`192.168.122.0/24`, `192.168.123.0/24`) and Envoy OIDC, and documented the required Cilium BGP v2 `NotIn` selector in [`system/cilium/bgp/bgp-advertisement.yaml`](./system/cilium/bgp/bgp-advertisement.yaml).
 
-- [ ] **Isolate Shared SMB Storage Paths & Restrict Kopiur `ClusterRepository` Access**:
-
-  - **Why it matters:** Every Kopiur-enabled namespace mounts `/NAS/kopiur` read-write with `0777` permissions and `KOPIA_PASSWORD` projection, and any namespace creating a `storage-nas` PVC named `rustfs-backup` mounts the unencrypted S3 backup archive on the NAS.
-  - **Current state:** [`system/csi-driver-smb/storage-class.yaml`](./system/csi-driver-smb/storage-class.yaml) uses `subDir: "${pvc.metadata.name}"` (omitting `${pvc.metadata.namespace}`) with `0777` modes, and [`system/kopiur/cluster-repository.yaml`](./system/kopiur/cluster-repository.yaml) sets `allowedNamespaces.all: true`.
-  - **Changes:**
-    - Restrict `ClusterRepository/nas-smb` `allowedNamespaces` via a namespace label selector patched by `components/kopiur`.
-    - Add `${pvc.metadata.namespace}/${pvc.metadata.name}` and `0770`/`0660` permissions to a general-purpose SMB `StorageClass` (or bind `rustfs-backup` to a static PV).
-
 - [x] **Harden `cloudflared` & Grafana Config**:
 
   - **Changes:**
