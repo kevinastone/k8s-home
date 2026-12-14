@@ -34,7 +34,7 @@ spec:
           app:
             image:
               repository: ghcr.io/kevinastone/nix-containers/sonarr
-              tag: 5.0.0.2997@sha256:aee943863b4f716fd2bd0dc771d498266d025c31565291547c49be8bbb74b3bc
+              tag: 5.0.0.2997@sha256:8899fb69144f3bafd416ae461220cb357dfab6f444f83dc553070e6e3bb2cb80
             env:
               SONARR__APP__INSTANCENAME: Sonarr
               SONARR__APP__THEME: dark
