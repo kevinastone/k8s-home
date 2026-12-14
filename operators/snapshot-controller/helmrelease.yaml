@@ -25,5 +25,16 @@ spec:
     installCRDs: true
     controller:
       replicaCount: 1
+      podSecurityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        readOnlyRootFilesystem: true
+        runAsNonRoot: true
+        runAsUser: 1000
       serviceMonitor:
         create: true
