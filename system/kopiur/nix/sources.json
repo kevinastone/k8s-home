@@ -1,5 +1,5 @@
 {
-  "version": "0.11.2",
+  "version": "0.11.6",
   "platforms": {
     "x86_64-linux": {
       "asset": "linux_amd64",
