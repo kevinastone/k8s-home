@@ -19,3 +19,16 @@ patches:
         metadata:
           annotations:
             k8tz.io/inject: "false"
+        spec:
+          env:
+          - name: TF_CLI_CONFIG_FILE
+            value: /etc/tofu-providers/cli.tfrc
+          volumeMounts:
+          - name: tofu-providers
+            mountPath: /etc/tofu-providers
+            readOnly: true
+          volumes:
+          - name: tofu-providers
+            image:
+              reference: ghcr.io/kevinastone/k8s-home/tofu-providers:main
+              pullPolicy: IfNotPresent

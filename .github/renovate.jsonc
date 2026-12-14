@@ -40,9 +40,10 @@
     },
     {
       "customType": "regex",
-      "description": "Track OCI image volume references in workflow templates",
+      "description": "Track OCI image volume references",
       "managerFilePatterns": [
-        "/(^|/)workflow-template\\.yaml$/"
+        "/(^|/)workflow-template\\.yaml$/",
+        "/^components/tf-runner/kustomization\\.yaml$/"
       ],
       "matchStrings": [
         "reference:\\s*[\"']?(?<depName>[^\\s\"':@]+):(?<currentValue>[^\\s\"':@]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?[\"']?"
@@ -87,8 +88,11 @@
       "groupName": "docker-digests"
     },
     {
-      "description": ["Keep transcoder-policy digest updates independent from docker-digests"],
-      "matchPackageNames": ["ghcr.io/kevinastone/k8s-home/transcoder-policy"],
+      "description": ["Keep in-repo OCI image digest updates independent from docker-digests"],
+      "matchPackageNames": [
+        "ghcr.io/kevinastone/k8s-home/transcoder-policy",
+        "ghcr.io/kevinastone/k8s-home/tofu-providers"
+      ],
       "groupName": null
     },
     {

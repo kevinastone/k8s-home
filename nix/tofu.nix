@@ -19,6 +19,49 @@ in
     {
       treefmt.programs.terraform.enable = true;
 
+      packages.mirror-tofu-providers = pkgs.writeShellApplication {
+        name = "mirror-tofu-providers";
+        runtimeInputs = with pkgs; [
+          coreutils
+          fd
+          opentofu
+        ];
+        text = ''
+          if [ "$#" -ne 1 ]; then
+            echo "Usage: mirror-tofu-providers <output-dir>" >&2
+            exit 1
+          fi
+
+          OUT_DIR=$(realpath -m "$1")
+          mkdir -p "$OUT_DIR/plugins"
+
+          mapfile -t PROVIDER_DIRS < <(
+            fd --type f --glob 'providers.tf' --format '{//}' | sort -u
+          )
+
+          if [ "''${#PROVIDER_DIRS[@]}" -eq 0 ]; then
+            echo "No providers.tf files found" >&2
+            exit 1
+          fi
+
+          for dir in "''${PROVIDER_DIRS[@]}"; do
+            echo "Mirroring providers from $dir..."
+            tofu -chdir="$dir" providers mirror -platform=linux_amd64 "$OUT_DIR/plugins"
+          done
+
+          cat > "$OUT_DIR/cli.tfrc" <<'EOF'
+          provider_installation {
+            filesystem_mirror {
+              path    = "/etc/tofu-providers/plugins"
+              include = ["registry.opentofu.org/*/*"]
+            }
+          }
+          EOF
+
+          chmod -R a+rX "$OUT_DIR"
+        '';
+      };
+
       checks.tofu-lint =
         pkgs.runCommandLocal "tofu-lint"
           {

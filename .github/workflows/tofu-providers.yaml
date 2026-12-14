@@ -1,0 +1,58 @@
+name: Publish OpenTofu Providers OCI Image
+on:
+  push:
+    branches:
+    - main
+    paths:
+    - "**/tofu/providers.tf"
+    - "nix/tofu.nix"
+    - ".github/workflows/tofu-providers.yaml"
+  schedule:
+  - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+    - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32
+      with:
+        github_access_token: ${{ secrets.GITHUB_TOKEN }}
+    - name: Magic Nix Cache (Faster Builds)
+      uses: DeterminateSystems/magic-nix-cache-action@84c0677f58dcedf3b91f8223ce36a9ea5b3c84b7 # v15
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+    - name: Log in to GHCR
+      uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+      with:
+        registry: ghcr.io
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    - name: Mirror OpenTofu Providers
+      run: nix run -L .#mirror-tofu-providers -- "$RUNNER_TEMP/tofu-providers"
+    - name: Build and Push OCI Image to GHCR
+      env:
+        SOURCE_DATE_EPOCH: "0"
+        IMAGE_REF: ghcr.io/${{ github.repository }}/tofu-providers:${{ github.ref_name }}
+      run: |
+        docker buildx build \
+          --platform linux/amd64 \
+          --provenance=false \
+          --sbom=false \
+          --build-arg SOURCE_DATE_EPOCH=0 \
+          --output "type=image,name=${IMAGE_REF},push=true,rewrite-timestamp=true" \
+          -f - "$RUNNER_TEMP/tofu-providers" <<'EOF'
+        FROM scratch
+        LABEL org.opencontainers.image.source="https://github.com/kevinastone/k8s-home"
+        LABEL org.opencontainers.image.description="Pre-mirrored OpenTofu providers for tf-runner"
+        COPY . /
+        EOF
