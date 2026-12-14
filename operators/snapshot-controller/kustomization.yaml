@@ -9,3 +9,5 @@ components:
 - ../../components/namespace
 - ../../components/pss/restricted
 - ../../components/goldilocks
+- ../../components/netpol/isolate-ingress
+- ../../components/netpol/allow-monitoring

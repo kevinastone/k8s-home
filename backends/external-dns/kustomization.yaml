@@ -8,6 +8,8 @@ components:
 - ../../components/helmrelease
 - ../../components/namespace
 - ../../components/pss/restricted
+- ../../components/netpol/isolate-ingress
+- ../../components/netpol/allow-monitoring
 patches:
 - target:
     kind: Namespace
