@@ -23,12 +23,12 @@ ______________________________________________________________________
   - **Changes:**
     - Add `source.extensions.fluxcd.io` (`artifactgenerators`, `externalartifacts`) and `fluxcd.controlplane.io` (`fluxinstances`) to `kube-state-metrics` RBAC and `customResourceState` in [`monitoring/victoria-metrics/helmrelease.yaml`](./monitoring/victoria-metrics/helmrelease.yaml).
 
-- [ ] **Fix `external-dns` Domain Filter Ignoring `fluxcd.kevinastone.com`**:
+- [x] **Fix `external-dns` Domain Filter Ignoring `fluxcd.kevinastone.com`**:
 
   - **Why it matters:** The Cloudflare Tunnel webhook CNAME is never reconciled by `external-dns`.
   - **Current state:** [`backends/external-dns/helmrelease.yaml`](./backends/external-dns/helmrelease.yaml) sets `domainFilters: [k8s.kevinastone.com]` with `sources: [service]`, while the only `external-dns.alpha.kubernetes.io/hostname` annotation in the repository is `fluxcd.kevinastone.com` in [`system/cloudflared/helmrelease.yaml`](./system/cloudflared/helmrelease.yaml).
   - **Changes:**
-    - Change `domainFilters` to `[kevinastone.com]` and add `extraArgs.annotation-filter: "external-dns.alpha.kubernetes.io/hostname"` in [`backends/external-dns/helmrelease.yaml`](./backends/external-dns/helmrelease.yaml) so `external-dns` reconciles `fluxcd.kevinastone.com` without publishing unannotated internal RFC1918 Services.
+    - Add `fluxcd.kevinastone.com` to `domainFilters` and add `extraArgs.annotation-filter: "external-dns.alpha.kubernetes.io/hostname"` in [`backends/external-dns/helmrelease.yaml`](./backends/external-dns/helmrelease.yaml) so `external-dns` reconciles `fluxcd.kevinastone.com` without broadening scope to all of `kevinastone.com` or publishing unannotated internal RFC1918 Services.
 
 - [ ] **Fix `media/transcoder` Error-Swallowing, Extension-Renaming & GPU-Locking Bugs**:
 

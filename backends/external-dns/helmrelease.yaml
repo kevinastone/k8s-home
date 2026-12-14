@@ -19,6 +19,7 @@ spec:
     provider:
       name: cloudflare
     extraArgs:
+      "annotation-filter": "external-dns.alpha.kubernetes.io/hostname"
       "cloudflare-dns-records-per-page": 5000
     env:
     - name: CF_API_TOKEN
@@ -28,6 +29,7 @@ spec:
           key: api-token
     domainFilters:
     - k8s.kevinastone.com
+    - fluxcd.kevinastone.com
     sources:
     - service
     txtOwnerId: k8s-home
