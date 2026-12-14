@@ -4,10 +4,14 @@ kind: Kustomization
 namespace: cloudflared
 resources:
 - helmrelease.yaml
+- network-policy.yaml
 components:
 - ../../components/helmrelease
 - ../../components/namespace
+- ../../components/goldilocks
 - ../../components/kustomizeconfig
+- ../../components/netpol/isolate-ingress
+- ../../components/netpol/allow-monitoring
 configMapGenerator:
 - name: cloudflared-config
   files:
