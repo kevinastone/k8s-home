@@ -21,7 +21,20 @@ spec:
   upgrade:
     crds: CreateReplace
   values:
+    global:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 9731
+        runAsGroup: 9731
+        seccompProfile:
+          type: RuntimeDefault
     controller:
+      containerSecurityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop:
+          - ALL
       metrics:
         enabled: true
         serviceMonitor:
@@ -57,6 +70,9 @@ spec:
       install: true
       full: false
     controller:
+      podSecurityContext:
+        seccompProfile:
+          type: RuntimeDefault
       deploymentAnnotations:
         reloader.stakater.com/auto: "true"
       metricsConfig:
@@ -65,5 +81,8 @@ spec:
         enabled: true
     server:
       enabled: true
+      podSecurityContext:
+        seccompProfile:
+          type: RuntimeDefault
       authModes:
       - server
