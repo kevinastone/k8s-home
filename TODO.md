@@ -190,14 +190,6 @@ ______________________________________________________________________
     - Set `destroyResourcesOnDeletion: false` on stateful bucket/user `Terraform` CRs.
     - Rotate `rustfs_user.secret_key` in-place (removing the legacy `ignore_changes` + `replace_triggered_by` user-replacement workaround) so `rustfs_user` is never destroyed/recreated during rotation.
 
-- [ ] **Harmonize `media.yaml` Layout, Scope `ArtifactGenerator` Copies & Prune Unused Dragonfly Stack**:
-
-  - **Why it matters:** Editing any `components/*` file invalidates 5 `ExternalArtifact` tarballs simultaneously, `media.yaml` breaks the per-layer directory convention, and an unused Dragonfly operator + S3 bucket + Tofu rotation job run continuously with zero `Dragonfly` instances in the cluster.
-  - **Current state:** [`media.yaml`](./media.yaml) sits at the repo root while `system`, `monitoring`, `backends`, and `apps` copy wildcard `@repo/components/**` in their `artifact.yaml` files; `operators/dragonfly-operator/`, `backends/dragonfly/`, `components/dragonfly/`, and `monitoring/dragonfly/` have zero consumers.
-  - **Changes:**
-    - Move `media.yaml` into `media/artifact.yaml` + per-workload or `media/ks.yaml` structure, and narrow `@repo/components/...` copies per layer (matching `crds/artifact.yaml` and `operators/artifact.yaml`).
-    - Decommission the unused Dragonfly directories (or document them if a consumer is planned soon) and scope SOPS `spec.decryption` to an opt-in component for the 6 Kustomizations that actually contain encrypted secrets.
-
 ______________________________________________________________________
 
 ## 5. Backup, Disaster Recovery & Storage Resilience
