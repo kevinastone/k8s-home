@@ -15,6 +15,7 @@ components:
 - ../../components/kustomizeconfig
 - ../../components/tf-runner
 - ../../components/netpol/isolate-ingress
+- ../../components/netpol/allow-external-secrets
 - ../../components/netpol/allow-monitoring
 configMapGenerator:
 - name: openbao-config

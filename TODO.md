@@ -101,7 +101,7 @@ ______________________________________________________________________
   - **Why it matters:** Unprotected secret/control-plane services allowed any compromised pod (or Tailscale peer) to spawn arbitrary Argo Workflow pods (bypassing Envoy `auth-gateway`) or query 1Password Connect directly. *(General shared backends like `clickhouse`, `rustfs`, `victoria-metrics`, and `network-ups-tools` intentionally omit `isolate-ingress` by design.)*
   - **Changes:**
     - Copied `@repo/components/netpol/**` in [`operators/artifact.yaml`](./operators/artifact.yaml) and added `isolate-ingress`, `allow-envoy`, `allow-monitoring`, and `goldilocks` to [`operators/argo/kustomization.yaml`](./operators/argo/kustomization.yaml) (keeping `authModes: [server]` safely behind `auth-gateway`).
-    - Added `isolate-ingress` + [`backends/one-password/network-policy.yaml`](./backends/one-password/network-policy.yaml) allowing port `8438` only from `external-secrets` (matching `backends/openbao/network-policy.yaml`).
+    - Added [`components/netpol/allow-external-secrets`](./components/netpol/allow-external-secrets/kustomization.yaml) and applied `isolate-ingress` + `allow-external-secrets` to [`backends/one-password/kustomization.yaml`](./backends/one-password/kustomization.yaml) and [`backends/openbao/kustomization.yaml`](./backends/openbao/kustomization.yaml).
 
 - [ ] **Authenticate `pgmqtt` & `vector-gateway` (OTLP)**:
 

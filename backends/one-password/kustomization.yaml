@@ -6,13 +6,13 @@ resources:
 - helmrelease.yaml
 - cluster-secret-store.yaml
 - cluster-secret-store-sdk.yaml
-- network-policy.yaml
 components:
 - ../../components/helmrelease
 - ../../components/namespace
 - ../../components/goldilocks
 - ../../components/kustomizeconfig
 - ../../components/netpol/isolate-ingress
+- ../../components/netpol/allow-external-secrets
 configurations:
 - kustomizeconfig.yaml
 secretGenerator:

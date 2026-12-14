@@ -11,9 +11,6 @@ spec:
   - Ingress
   ingress:
   - from:
-    - namespaceSelector:
-        matchLabels:
-          kubernetes.io/metadata.name: external-secrets
     - namespaceSelector: {}
       podSelector:
         matchLabels:
