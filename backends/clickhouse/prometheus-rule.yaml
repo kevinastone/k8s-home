@@ -40,3 +40,35 @@ spec:
       for: 5m
       labels:
         severity: warning
+    - alert: ClickHouseHotDiskLow
+      annotations:
+        summary: "ClickHouse hot disk space low"
+        description: "ClickHouse pod {{ $labels.pod }} default disk free space is below 15% ({{ $value | humanizePercentage }})."
+      expr: ClickHouseAsyncMetrics_DiskAvailable{disk="default"} / ClickHouseAsyncMetrics_DiskTotal{disk="default"} < 0.15
+      for: 15m
+      labels:
+        severity: warning
+    - alert: ClickHouseHotDiskCritical
+      annotations:
+        summary: "ClickHouse hot disk space critically low"
+        description: "ClickHouse pod {{ $labels.pod }} default disk free space is below 5% ({{ $value | humanizePercentage }})."
+      expr: ClickHouseAsyncMetrics_DiskAvailable{disk="default"} / ClickHouseAsyncMetrics_DiskTotal{disk="default"} < 0.05
+      for: 5m
+      labels:
+        severity: critical
+    - alert: ClickHouseBrokenDisks
+      annotations:
+        summary: "ClickHouse reports broken disk(s)"
+        description: "ClickHouse pod {{ $labels.pod }} has {{ $value }} broken disk(s)."
+      expr: ClickHouseMetrics_BrokenDisks > 0
+      for: 2m
+      labels:
+        severity: critical
+    - alert: ClickHouseTooManyParts
+      annotations:
+        summary: "ClickHouse part merge backlog"
+        description: "ClickHouse pod {{ $labels.pod }} has {{ $value }} parts in a single partition (threshold: 150)."
+      expr: ClickHouseAsyncMetrics_MaxPartCountForPartition > 150
+      for: 15m
+      labels:
+        severity: warning

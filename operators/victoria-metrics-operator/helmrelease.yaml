@@ -21,5 +21,4 @@ spec:
       enable_converter_ownership: true
       useCustomConfigReloader: true
     serviceMonitor:
-      # Currently failing due to a timeouts
-      enabled: false
+      enabled: true

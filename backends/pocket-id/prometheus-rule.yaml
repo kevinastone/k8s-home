@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: pocket-id-rules
+  namespace: pocket-id
+spec:
+  groups:
+  - name: pocket-id
+    rules:
+    - alert: PocketIDDown
+      annotations:
+        summary: "Pocket ID is down"
+        description: "Pocket ID has zero available replicas."
+      expr: kube_deployment_status_replicas_available{namespace="pocket-id", deployment="pocket-id"} == 0
+      for: 2m
+      labels:
+        severity: critical
+    - alert: PocketIDDegraded
+      annotations:
+        summary: "Pocket ID is degraded"
+        description: "Pocket ID has fewer available replicas ({{ $value }}) than desired."
+      expr: |
+        kube_deployment_status_replicas_available{namespace="pocket-id", deployment="pocket-id"}
+        < kube_deployment_spec_replicas{namespace="pocket-id", deployment="pocket-id"}
+      for: 10m
+      labels:
+        severity: warning
+    - alert: PocketIDHigh5xxRate
+      annotations:
+        summary: "Pocket ID returning 5xx errors"
+        description: "Envoy is seeing elevated 5xx responses from Pocket ID ({{ $value | humanize }}/s)."
+      expr: |
+        sum(rate(envoy_cluster_upstream_rq_xx{envoy_cluster_name=~"httproute/pocket-id/.*", envoy_response_code_class="5"}[5m])) > 0.1
+      for: 5m
+      labels:
+        severity: warning

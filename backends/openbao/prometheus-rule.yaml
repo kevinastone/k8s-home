@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: openbao-rules
+  namespace: openbao
+spec:
+  groups:
+  - name: openbao
+    rules:
+    - alert: OpenBaoDown
+      annotations:
+        summary: "OpenBao is down"
+        description: "OpenBao metrics target is unavailable or not being scraped."
+      expr: absent(up{namespace="openbao", job="openbao-internal"} == 1)
+      for: 5m
+      labels:
+        severity: critical
+    - alert: OpenBaoSealed
+      annotations:
+        summary: "OpenBao is sealed"
+        description: "OpenBao pod {{ $labels.pod }} is sealed and cannot serve secret requests."
+      expr: vault_core_unsealed{namespace="openbao"} == 0
+      for: 2m
+      labels:
+        severity: critical

@@ -9,4 +9,5 @@ resources:
 - http-route.yaml
 - https-redirect.yaml
 - oauth2-client.yaml
+- prometheus-rule.yaml
 - security-policy.yaml

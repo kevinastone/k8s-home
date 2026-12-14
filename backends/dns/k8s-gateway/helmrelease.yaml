@@ -39,3 +39,9 @@ spec:
         ip-pool: static
       annotations:
         lbipam.cilium.io/ips: 192.168.122.54
+
+    prometheus:
+      service:
+        enabled: true
+      monitor:
+        enabled: true

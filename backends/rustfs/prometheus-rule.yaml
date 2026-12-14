@@ -80,3 +80,19 @@ spec:
       for: 5m
       labels:
         severity: critical
+    - alert: RustFSBackupStale
+      annotations:
+        summary: "RustFS off-cluster backup is stale"
+        description: "CronJob/rustfs-backup has not completed successfully in {{ $value | humanizeDuration }}."
+      expr: time() - kube_cronjob_status_last_successful_time{namespace="rustfs", cronjob="rustfs-backup"} > 30 * 3600
+      for: 15m
+      labels:
+        severity: warning
+    - alert: RustFSBackupFailed
+      annotations:
+        summary: "RustFS off-cluster backup job failed"
+        description: "Job {{ $labels.job_name }} in namespace rustfs failed."
+      expr: kube_job_status_failed{namespace="rustfs", job_name=~"rustfs-backup-.*"} > 0
+      for: 5m
+      labels:
+        severity: warning

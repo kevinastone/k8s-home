@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: argo-rules
+  namespace: argo
+spec:
+  groups:
+  - name: argo
+    rules:
+    - alert: ArgoWorkflowControllerDown
+      annotations:
+        summary: "Argo Workflows controller is down"
+        description: "Argo Workflows controller metrics target is unavailable or not being scraped."
+      expr: absent(up{namespace="argo", job="argo-workflows-workflow-controller"} == 1)
+      for: 5m
+      labels:
+        severity: critical
+    - alert: ArgoEventsControllerDown
+      annotations:
+        summary: "Argo Events controller is down"
+        description: "Argo Events controller metrics target is unavailable or not being scraped."
+      expr: absent(up{namespace="argo", job="argo-events-controller-manager-metrics"} == 1)
+      for: 5m
+      labels:
+        severity: critical
+    - alert: ArgoWorkflowFailed
+      annotations:
+        summary: "Argo Workflows in {{ $labels.phase }} state"
+        description: "{{ $value }} Argo Workflow(s) are currently in {{ $labels.phase }} phase."
+      expr: sum by (namespace, phase) (argo_workflows_gauge{phase=~"Failed|Error"}) > 0
+      for: 5m
+      labels:
+        severity: warning

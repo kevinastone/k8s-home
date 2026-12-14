@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: cloudflared-rules
+  namespace: cloudflared
+spec:
+  groups:
+  - name: cloudflared
+    rules:
+    - alert: CloudflaredDown
+      annotations:
+        summary: "Cloudflared tunnel is down"
+        description: "Cloudflared metrics target is unavailable or not being scraped."
+      expr: absent(up{namespace="cloudflared", job="cloudflared"} == 1)
+      for: 5m
+      labels:
+        severity: critical
+    - alert: CloudflaredNoHAConnections
+      annotations:
+        summary: "Cloudflared has no active tunnel connections"
+        description: "Cloudflared reports 0 active HA connections to Cloudflare edge."
+      expr: sum(cloudflared_tunnel_ha_connections{namespace="cloudflared"}) == 0
+      for: 2m
+      labels:
+        severity: critical

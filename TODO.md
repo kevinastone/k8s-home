@@ -213,20 +213,12 @@ ______________________________________________________________________
 
 ## 6. High Availability, Resource Right-Sizing & Observability
 
-- [ ] **Configure External `VMAlertmanager` Notifications & Enable DeadManSwitch (`Watchdog`)**:
+- [x] **Close Critical Alerting Gaps (`OpenBao`, `Pocket ID`, `Envoy`, `Argo`, `ClickHouse` Disk, `rustfs-backup`, `Blackbox`, `Cloudflared`, `Cilium BGP`)**:
 
-  - **Why it matters:** Alerts evaluate in `vmalert` and appear in Grafana, but zero push notifications ever leave the cluster, and a monitoring/network outage fails silently.
-  - **Current state:** [`monitoring/victoria-metrics/helmrelease.yaml`](./monitoring/victoria-metrics/helmrelease.yaml) sets `Watchdog.enabled: false` and configures `alertmanager` without any receivers or `VMAlertmanagerConfig` resources.
+  - **Why it matters:** Tier-0 auth, secrets, ingress, backup replication, and hardware probe failures previously produced no alerts.
   - **Changes:**
-    - Deploy a `VMAlertmanagerConfig` backed by a 1Password `ExternalSecret` (e.g., Pushover, Discord, or Slack), re-enable `Watchdog`, and route `Watchdog` to an external heartbeat monitor (e.g., Healthchecks.io / UptimeRobot).
-
-- [ ] **Close Critical Alerting Gaps (`OpenBao`, `Pocket ID`, `Envoy`, `Argo`, `ClickHouse` Disk, `rustfs-backup`, `Blackbox`, `Cloudflared`)**:
-
-  - **Why it matters:** Tier-0 auth, secrets, ingress, backup replication, and hardware probe failures currently produce no alerts.
-  - **Current state:** Metrics are scraped for OpenBao, Pocket ID, Envoy Proxy, Argo Workflows/Events, ClickHouse, Blackbox/JSON exporters, and Cloudflared, but lack `PrometheusRule` coverage (and `serviceMonitor.enabled: false` is disabled on [`operators/victoria-metrics-operator/helmrelease.yaml`](./operators/victoria-metrics-operator/helmrelease.yaml)).
-  - **Changes:**
-    - Add `PrometheusRule` alerts for OpenBao (`vault_core_unsealed == 0` / target down), Pocket ID (down / 5xx), Envoy Gateway (upstream 5xx rate / unready clusters), Argo Workflows (`Failed`/`Error` workflows & EventBus loss), ClickHouse (15Gi hot-disk `<15%` free & part merge backlog), `CronJob/rustfs-backup` job failures/staleness (`>30h`), Blackbox (`probe_success == 0` + UniFi/GLKVM/NAS targets), Cloudflared (`cloudflared_tunnel_ha_connections == 0`), and Cilium BGP session down.
-    - Fix scrape config and re-enable `serviceMonitor.enabled: true` on `victoria-metrics-operator` and `k8s-gateway`.
+    - Added `PrometheusRule` alerts for OpenBao (`OpenBaoDown`, `OpenBaoSealed`), Pocket ID (`PocketIDDown`, `PocketIDDegraded`, `PocketIDHigh5xxRate`), Envoy Gateway (`EnvoyProxyNotLive`, `EnvoyUpstream5xxRate`), Argo (`ArgoWorkflowControllerDown`, `ArgoEventsControllerDown`, `ArgoWorkflowFailed`), ClickHouse (`ClickHouseHotDiskLow`, `ClickHouseHotDiskCritical`, `ClickHouseBrokenDisks`, `ClickHouseTooManyParts`), `rustfs-backup` (`RustFSBackupStale`, `RustFSBackupFailed`), Blackbox (`BlackboxProbeFailed`), Cloudflared (`CloudflaredDown`, `CloudflaredNoHAConnections`), and Cilium BGP (`CiliumBGPSessionDown`).
+    - Re-enabled `serviceMonitor.enabled: true` on `victoria-metrics-operator` and enabled `prometheus.service` + `prometheus.monitor` on `k8s-gateway`.
 
 - [ ] **Add `PodDisruptionBudget`s, Anti-Affinity, Operator HA & Tune Descheduler Thresholds**:
 

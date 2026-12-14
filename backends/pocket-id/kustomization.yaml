@@ -7,6 +7,7 @@ resources:
 - http-route.yaml
 - instance.yaml
 - postgres
+- prometheus-rule.yaml
 - users.yaml
 components:
 - ../../components/netpol/isolate-ingress

@@ -5,6 +5,7 @@ namespace: cloudflared
 resources:
 - helmrelease.yaml
 - network-policy.yaml
+- prometheus-rule.yaml
 components:
 - ../../components/helmrelease
 - ../../components/namespace

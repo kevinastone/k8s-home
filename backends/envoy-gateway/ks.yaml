@@ -6,6 +6,7 @@ metadata:
 spec:
   dependsOn:
   - name: backend-pocket-id
+  - name: crds-prometheus
   - name: operator-pocket-id
   - name: system-envoy-gateway
   path: "./backends/envoy-gateway"

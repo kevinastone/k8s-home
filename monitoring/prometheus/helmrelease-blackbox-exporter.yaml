@@ -39,3 +39,11 @@ spec:
         annotations:
           summary: "Certificate for {{ $labels.instance }} will expire in {{ $value | humanizeDuration }}"
           description: "The certificate for {{ $labels.instance }} is about to expire in less than 14 days."
+      - alert: BlackboxProbeFailed
+        expr: probe_success == 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Blackbox probe failed for {{ $labels.target }}"
+          description: "Blackbox probe for {{ $labels.instance }} ({{ $labels.target }}) has been failing for 5 minutes."
