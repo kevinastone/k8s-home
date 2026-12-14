@@ -76,25 +76,29 @@ spec:
             probes:
               liveness: &vpnProbes
                 enabled: true
-                type: HTTP
-                path: /
-                port: 9999
+                custom: true
                 spec:
+                  exec: &vpnHealthcheck
+                    command:
+                    - /gluetun-entrypoint
+                    - healthcheck
                   periodSeconds: 30
-                  timeoutSeconds: 5
+                  timeoutSeconds: 10
                   failureThreshold: 3
               startup:
                 !!merge <<: *vpnProbes
                 spec:
+                  exec: *vpnHealthcheck
                   initialDelaySeconds: 5
                   periodSeconds: 5
+                  timeoutSeconds: 10
                   failureThreshold: 30
             resources:
               requests: &smallRequests
                 cpu: 25m
                 memory: 64Mi
               limits:
-                memory: &smallMemLimit 256Mi
+                memory: 512Mi
                 device/tun: 1
             securityContext:
               capabilities:
@@ -139,7 +143,7 @@ spec:
                 !!merge <<: *smallRequests
                 cpu: 10m
               limits:
-                memory: *smallMemLimit
+                memory: 256Mi
             securityContext: *nonRootSecurityContext
 
     service:
