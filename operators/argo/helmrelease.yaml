@@ -71,6 +71,7 @@ spec:
       full: false
     controller:
       podSecurityContext:
+        runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
       deploymentAnnotations:
@@ -82,6 +83,7 @@ spec:
     server:
       enabled: true
       podSecurityContext:
+        runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
       authModes:
