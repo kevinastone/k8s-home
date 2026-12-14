@@ -12,3 +12,13 @@ components:
 - ../../components/netpol/isolate-ingress
 - ../../components/netpol/allow-apiserver
 - ../../components/netpol/allow-monitoring
+patches:
+- target:
+    kind: Namespace
+  patch: |-
+    apiVersion: v1
+    kind: Namespace
+    metadata:
+      name: _
+      annotations:
+        k8tz.io/inject: "false"
