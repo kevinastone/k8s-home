@@ -141,7 +141,7 @@ ______________________________________________________________________
     - Use `marocchino/sticky-pull-request-comment@v3` (`header: flate-diff`, `path: diff.patch`) to upsert a single comment across PR updates.
     - *(Optional)* Re-enable the `diff` job for `renovate[bot]` PRs if rendered diffs on dependency bumps are useful.
 
-- [ ] **Close Renovate Tracking Gaps (`kubectl-kopiur`, Nix Images, Action Digests) & Prune Dead Rules**:
+- [x] **Close Renovate Tracking Gaps (`kubectl-kopiur`, Nix Images, Action Digests) & Prune Dead Rules**:
 
   - **Why it matters:** Unmonitored versions drift silently (`kubectl-kopiur` is on `0.11.2` while the cluster operator is on `0.11.6`), GitHub Actions use mutable tags, and dead rules add maintenance noise.
   - **Current state:**

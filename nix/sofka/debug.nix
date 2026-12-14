@@ -10,6 +10,7 @@
         mutating = true;
         args = [
           "-c"
+          # renovate: datasource=docker depName=nicolaka/netshoot
           ''kubectl debug -it --context "$1" -n "$2" "$3" --image=nicolaka/netshoot:v0.14 --profile=sysadmin --share-processes -- bash''
           "sofka"
           "$CONTEXT"

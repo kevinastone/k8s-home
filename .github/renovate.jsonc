@@ -6,7 +6,8 @@
     "docker:enableMajor",
     ":automergeMinor",
     ":automergeDigest",
-    ":disableRateLimiting"
+    ":disableRateLimiting",
+    "helpers:pinGitHubActionDigests"
   ],
   "rebaseWhen": "conflicted",
   "ignorePaths": ["**/resources/**"],
@@ -51,31 +52,37 @@
     },
     {
       "customType": "regex",
-      "description": "Track GitHub release asset URLs in Kustomize manifests",
+      "description": "Track container images annotated in Nix files",
       "managerFilePatterns": [
-        "/(^|/)kustomization\\.ya?ml$/"
+        "/\\.nix$/"
       ],
       "matchStrings": [
-        "https://github\\.com/(?<depName>[^/\\s]+/[^/\\s]+)/releases/download/(?<currentValue>[^/\\s]+)/"
-      ],
-      "datasourceTemplate": "github-releases"
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n.*?--image=[^\\s:]+:(?<currentValue>[^\\s\"'@]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?"
+      ]
     },
     {
       "customType": "regex",
-      "description": "Track Kanidm cluster images",
+      "description": "Track kubectl-kopiur CLI version in Nix sources.json",
       "managerFilePatterns": [
-        "/(^|/)kanidm\\.ya?ml$/"
+        "/^system/kopiur/nix/sources\\.json$/"
       ],
       "matchStrings": [
-        "image:\\s*[\"']?(?<depName>[^\\s\"':@]+):(?<currentValue>[^\\s\"':@]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?[\"']?"
+        "\"version\":\\s*\"(?<currentValue>[^\"]+)\""
       ],
-      "autoReplaceStringTemplate": "image: {{{depName}}}:{{{newValue}}}{{#if newDigest}}@{{{newDigest}}}{{/if}}",
-      "datasourceTemplate": "docker"
+      "depNameTemplate": "home-operations/kopiur",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v?(?<version>.*)$"
     }
   ],
   "packageRules": [
     {
+      "description": ["Disable automerge for kubectl-kopiur sources.json (requires running update script for SRI hashes)"],
+      "matchFileNames": ["system/kopiur/nix/sources.json"],
+      "automerge": false
+    },
+    {
       "description": ["Group container digest updates into a single PR"],
+      "matchDatasources": ["docker"],
       "matchUpdateTypes": ["digest"],
       "groupName": "docker-digests"
     },
@@ -105,12 +112,6 @@
       "description": ["CalVer for Cloudflared"],
       "matchDatasources": ["docker"],
       "matchPackageNames": ["cloudflare/cloudflared"],
-      "automerge": true
-    },
-    {
-      "description": ["CalVer for Home-Assistant"],
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["ghcr.io/home-assistant/home-assistant"],
       "automerge": true
     },
     {
@@ -146,11 +147,10 @@
       "pinDigests": false
     },
     {
-      "description": ["Group Envoy Gateway controller and CRD updates"],
+      "description": ["Group Envoy Gateway updates"],
       "matchPackageNames": [
         "docker.io/envoyproxy/gateway-helm",
         "envoyproxy/gateway-helm",
-        "envoy-gateway-crds",
         "envoyproxy/gateway",
         "https://github.com/envoyproxy/gateway",
         "/envoyproxy/gateway/"
@@ -158,11 +158,10 @@
       "groupName": "envoy-gateway"
     },
     {
-      "description": ["Group cert-manager controller and CRD updates"],
+      "description": ["Group cert-manager updates"],
       "matchPackageNames": [
         "quay.io/jetstack/charts/cert-manager",
         "jetstack/charts/cert-manager",
-        "cert-manager-crds",
         "cert-manager/cert-manager",
         "https://github.com/cert-manager/cert-manager",
         "/cert-manager/"
