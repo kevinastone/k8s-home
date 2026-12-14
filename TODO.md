@@ -132,11 +132,16 @@ ______________________________________________________________________
     - Switched [`system/cloudflared/helmrelease.yaml`](./system/cloudflared/helmrelease.yaml) to `--loglevel info`, hardened `securityContext` + `automountServiceAccountToken: false` + `resources`, and added [`system/cloudflared/network-policy.yaml`](./system/cloudflared/network-policy.yaml) (`Egress` restricted to DNS, `flux-system` `notification-controller`, and public Cloudflare edge ports) + `isolate-ingress`/`allow-monitoring`/`goldilocks`.
     - Set `disable_sanitize_html: false` and scoped Reloader (`deploymentAnnotations` `secret.reloader.stakater.com/reload: "grafana-oidc-credentials"`) in [`monitoring/grafana/helmrelease.yaml`](./monitoring/grafana/helmrelease.yaml).
 
-- [ ] **Enforce Egress Policies on Headless Browsers & Roll Out Pod Security Standards**:
+- [x] **Enforce Egress Policies on Headless Browsers (`changedetection`, `peek`)**:
 
-  - **Why it matters:** Headless-browser scrapers (`changedetection` `trawl`, `peek` `chromium`/`trawl`) fetch arbitrary external sites with unrestricted egress to LAN hosts (`192.168.0.0/16`) and cluster internals, and zero namespaces enforce `pod-security.kubernetes.io/*`.
   - **Changes:**
-    - Add an RFC1918-denying `Egress` `NetworkPolicy` component for `changedetection` and `peek`.
+    - Added [`components/netpol/deny-lan-egress`](./components/netpol/deny-lan-egress/network-policy.yaml) (allowing same-namespace, DNS, and public internet while blocking RFC1918 CIDRs) and applied it to [`apps/changedetection/kustomization.yaml`](./apps/changedetection/kustomization.yaml).
+    - Added pod-scoped [`apps/peek/network-policy.yaml`](./apps/peek/network-policy.yaml) targeting `app.kubernetes.io/name: peek` (allowing same-namespace, DNS, `envoy`, and public internet while leaving CNPG `postgres` and `gotrue` unaffected).
+
+- [ ] **Roll Out Pod Security Standards (`seccompProfile` & `restricted` Enforcement)**:
+
+  - **Why it matters:** Zero namespaces enforce `pod-security.kubernetes.io/*`, and several `app-template` releases omit `seccompProfile: { type: RuntimeDefault }`.
+  - **Changes:**
     - Add `seccompProfile: { type: RuntimeDefault }` across `app-template` releases and enforce `pod-security.kubernetes.io/enforce: restricted` on non-privileged namespaces.
 
 ______________________________________________________________________

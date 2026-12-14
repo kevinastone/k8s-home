@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/networking.k8s.io/networkpolicy_v1.json
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: peek-egress
+spec:
+  # Scope to peek (where chromium + trawl run) so CNPG postgres and gotrue are unaffected
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: peek
+  policyTypes:
+  - Egress
+  egress:
+  # Same-namespace traffic (postgres, gotrue, postgrest)
+  - to:
+    - podSelector: {}
+  # Cluster DNS
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53
+  # Envoy Gateway for https://peek-supabase.k8s.kevinastone.com
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: envoy
+    ports:
+    - protocol: TCP
+      port: 443
+    - protocol: TCP
+      port: 10443
+  # Public internet only (block all RFC1918 LAN/cluster CIDRs)
+  - to:
+    - ipBlock:
+        cidr: 0.0.0.0/0
+        except:
+        - 10.0.0.0/8
+        - 172.16.0.0/12
+        - 192.168.0.0/16
