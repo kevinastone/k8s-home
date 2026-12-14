@@ -8,7 +8,7 @@ resources:
 components:
 - ../../components/helmrelease
 - ../../components/namespace
-- ../../components/pss/baseline
+- ../../components/pss/restricted
 - ../../components/goldilocks
 - ../../components/netpol/isolate-ingress
 - ../../components/netpol/allow-envoy
