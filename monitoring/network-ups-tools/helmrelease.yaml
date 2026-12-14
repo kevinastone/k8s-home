@@ -17,6 +17,8 @@ spec:
     controllers:
       main:
         strategy: Recreate
+        annotations:
+          reloader.stakater.com/auto: "true"
         pod:
           nodeSelector:
             hardware.device/ups: "true"
@@ -49,6 +51,7 @@ spec:
     service:
       app:
         controller: main
+        forceRename: network-ups-tools
         type: LoadBalancer
         annotations:
           coredns.io/hostname: "ups.k8s.kevinastone.com"
@@ -59,12 +62,17 @@ spec:
           http:
             port: 3493
             protocol: TCP
+      metrics:
+        controller: main
+        type: ClusterIP
+        ports:
           metrics:
             port: 9199
     serviceMonitor:
       app:
         enabled: true
-        serviceName: network-ups-tools
+        service:
+          identifier: metrics
         endpoints:
         - path: /ups_metrics
           interval: 5s
@@ -97,5 +105,22 @@ spec:
         advancedMounts:
           main:
             app:
-            - path: /etc/nut
+            - path: /etc/nut/nut.conf
+              subPath: nut.conf
+              readOnly: true
+            - path: /etc/nut/ups.conf
+              subPath: ups.conf
+              readOnly: true
+            - path: /etc/nut/upsd.conf
+              subPath: upsd.conf
+              readOnly: true
+      users:
+        type: secret
+        name: network-ups-tools-users
+        defaultMode: 0640
+        advancedMounts:
+          main:
+            app:
+            - path: /etc/nut/upsd.users
+              subPath: upsd.users
               readOnly: true

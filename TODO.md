@@ -89,24 +89,25 @@ ______________________________________________________________________
 
 ## 2. Security & Access Control Hardening
 
-- [ ] **Eliminate Plaintext `root`/`root` NUT Admin Credentials on LAN LoadBalancer**:
+- [x] **Eliminate Plaintext `root`/`root` NUT Admin Credentials on LAN LoadBalancer**:
 
   - **Why it matters:** Any pod in the cluster or host on the LAN can connect to `192.168.122.93:3493` (`ups.k8s.kevinastone.com`) with `root`/`root` and execute `instcmds = ALL` (including `load.off`, cutting power to the entire rack).
-  - **Current state:** [`monitoring/network-ups-tools/resources/upsd.users`](./monitoring/network-ups-tools/resources/upsd.users) commits plaintext `password = root`, `actions = SET`, and `instcmds = ALL`, exposed via LoadBalancer in [`monitoring/network-ups-tools/helmrelease.yaml`](./monitoring/network-ups-tools/helmrelease.yaml) alongside exporter port `9199`, with no `NetworkPolicy`.
+  - **Current state:** [`monitoring/network-ups-tools/resources/upsd.users`](./monitoring/network-ups-tools/resources/upsd.users) committed plaintext `password = root`, `actions = SET`, and `instcmds = ALL`, exposed via LoadBalancer in [`monitoring/network-ups-tools/helmrelease.yaml`](./monitoring/network-ups-tools/helmrelease.yaml) alongside exporter port `9199`.
   - **Changes:**
-    - Move `upsd.users` to a SOPS-encrypted secret (or 1Password `ExternalSecret`) with a read-only `upsmon slave` user, drop `actions = SET` / `instcmds = ALL` unless required, split metrics port `9199` onto an internal `ClusterIP` service, and add `isolate-ingress` + `allow-monitoring` + a `peanut` ingress policy.
+    - Replaced plaintext `upsd.users` with an ESO `ExternalSecret` (`ClusterGenerator/password-alphanumeric`, `refreshPolicy: CreatedOnce`) and split metrics port `9199` onto an internal `ClusterIP` service. *(Intentionally omits `isolate-ingress` as a shared backend service.)*
 
-- [ ] **Lock Down Unisolated In-Cluster Backends, `argo-workflows-server` & OTLP Gateway**:
+- [ ] **Lock Down Secret & Control-Plane Endpoints (`one-password`, `argo-workflows-server`, `pgmqtt` Auth & OTLP Gateway)**:
 
-  - **Why it matters:** Unprotected services allow any compromised pod (or Tailscale peer) to spawn arbitrary Argo Workflow pods, query 1Password Connect, publish/subscribe anonymously to Zigbee MQTT topics, or inject rows into ClickHouse.
+  - **Why it matters:** Unprotected secret/control-plane services allow any compromised pod (or Tailscale peer) to spawn arbitrary Argo Workflow pods, query 1Password Connect, publish/subscribe anonymously to Zigbee MQTT topics, or inject rows into ClickHouse via OTLP. *(General shared backends like `clickhouse`, `rustfs`, `victoria-metrics`, and `network-ups-tools` intentionally omit `isolate-ingress` by design.)*
   - **Current state:**
     - [`operators/argo/helmrelease.yaml`](./operators/argo/helmrelease.yaml) runs `argo-workflows-server` with `authModes: [server]` (no client auth) and zero `NetworkPolicy` (note `operators/argo/kustomization.yaml` also overrides `namespace: argo-events` to `argo`).
-    - [`backends/one-password/`](./backends/one-password/kustomization.yaml) (`:8438`), [`backends/mqtt/pgmqtt/helmrelease.yaml`](./backends/mqtt/pgmqtt/helmrelease.yaml) (`allowAnonymous: true` on `:1883`), [`backends/clickhouse/`](./backends/clickhouse/kustomization.yaml) (`:8123`, `:9000`, `:3488`), [`backends/rustfs/`](./backends/rustfs/kustomization.yaml) (`:9000`, `:9001`), and [`monitoring/victoria-metrics/`](./monitoring/victoria-metrics/kustomization.yaml) have no namespace `isolate-ingress` `NetworkPolicy`.
+    - [`backends/one-password/`](./backends/one-password/kustomization.yaml) (`:8438`, secret store analogous to `openbao`) has no `isolate-ingress` `NetworkPolicy` restricting it to `external-secrets`.
+    - [`backends/mqtt/pgmqtt/helmrelease.yaml`](./backends/mqtt/pgmqtt/helmrelease.yaml) runs with `allowAnonymous: true` on `:1883`.
     - [`monitoring/vector/gateway.yaml`](./monitoring/vector/gateway.yaml) exposes `otlp.k8s.kevinastone.com` (`:4317`, `:4318`, `:443`) with no authentication or rate limit.
   - **Changes:**
     - Copy `@repo/components/netpol/**` in [`operators/artifact.yaml`](./operators/artifact.yaml), isolate `argo`, and switch `argo-workflows-server` `authModes` to `[sso]` or `[client]`.
-    - Add `isolate-ingress` + scoped consumer `NetworkPolicy` rules to `one-password` (only `external-secrets`), `mqtt` (enable auth + allow only `zigbee2mqtt` / `home-monitoring`), `clickhouse`, `rustfs`, and `victoria-metrics` (and tighten `allow-monitoring` to `vmagent` pod labels).
-    - Attach an Envoy `SecurityPolicy` (bearer token / IP allowlist) and `BackendTrafficPolicy` rate limit to `vector-gateway`.
+    - Add `isolate-ingress` + a `NetworkPolicy` to `one-password` allowing port `8438` only from `external-secrets` (matching `backends/openbao/network-policy.yaml`).
+    - Enable MQTT authentication on `pgmqtt` (backed by OpenBao) and attach an Envoy `SecurityPolicy` + `BackendTrafficPolicy` rate limit to `vector-gateway`.
 
 - [ ] **Scope OpenBao `tf-runner` Roles by Domain & Tighten Secret RBAC**:
 

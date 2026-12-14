@@ -1,4 +1,0 @@
-[root]
-    password = root
-    actions = SET
-    instcmds = ALL
