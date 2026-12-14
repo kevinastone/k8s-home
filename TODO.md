@@ -225,10 +225,7 @@ ______________________________________________________________________
   - **Why it matters:** Without PDBs and hostname spread constraints, voluntary disruptions or scheduling collisions can drop ingress (`envoy-proxy`), S3 quorum (`rustfs`), SSO (`pocket-id`), MQTT (`pgmqtt`), or VPN (`tailscale`).
   - **Changes:** Added PDBs (`minAvailable: 1`, `minAvailable: 2` for `rustfs`) and hostname `topologySpreadConstraints` (`ScheduleAnyway`) to `envoy-proxy`, `rustfs`, `pocket-id`, `pgmqtt`, and `tailscale`. Kept Descheduler thresholds and single-replica operators unchanged.
 
-- [ ] **Fix 14 GiB of Unintended Memory Reservations & Standardize Resource Requests / `goldilocks`**:
+- [x] **Fix Unintended Memory Reservations (`requests.memory`)**:
 
-  - **Why it matters:** Setting `limits.memory` without `requests.memory` causes Kubernetes to default `requests.memory = limits.memory`, silently reserving 14 GiB of schedulable RAM across 12 pods while other daemonsets/apps run completely unbounded.
-  - **Current state:** [`components/postgres/cluster.yaml`](./components/postgres/cluster.yaml) (`1Gi` × 10 pods) and `radarr`/`sonarr` (`2Gi` × 2 pods) omit `requests.memory`; [`monitoring/vector/helmrelease-agent.yaml`](./monitoring/vector/helmrelease-agent.yaml), `envoy-proxy`, `pocket-id`, `pgmqtt`, `qbittorrent`, `grafana`, and several web apps define no resource requests/limits; and `components/goldilocks` is attached to pod-less namespaces (`crds/prometheus`, `backends/dns`) while missing from `media`, `monitoring/vector`, and active app namespaces.
-  - **Changes:**
-    - Set explicit `requests.memory` (`256Mi` on baseline CNPG clusters, `256Mi`–`512Mi` on `radarr`/`sonarr`) and baseline requests/limits on `vector` agent, `envoy-proxy`, `pocket-id`, `pgmqtt`, and `cloudflared`.
-    - Remove `components/goldilocks` from pod-less namespaces and enable it on active workload namespaces (`media`, `monitoring/vector`, `apps/*`).
+  - **Why it matters:** Setting `limits.memory` without `requests.memory` caused Kubernetes to default `requests.memory = limits.memory`, silently reserving ~12 GiB of schedulable RAM across CNPG pods and `radarr`/`sonarr`.
+  - **Changes:** Set explicit `requests.memory: 256Mi` in [`components/postgres/cluster.yaml`](./components/postgres/cluster.yaml) and `requests.memory: 512Mi` in [`media/radarr/helmrelease.yaml`](./media/radarr/helmrelease.yaml) and [`media/sonarr/helmrelease.yaml`](./media/sonarr/helmrelease.yaml).
