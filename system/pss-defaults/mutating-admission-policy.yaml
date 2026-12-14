@@ -38,10 +38,7 @@ spec:
             containers: object.spec.containers.map(c, Object.spec.containers{
               name: c.name,
               securityContext: Object.spec.containers.securityContext{
-                allowPrivilegeEscalation: has(c.securityContext) && has(c.securityContext.allowPrivilegeEscalation) ? c.securityContext.allowPrivilegeEscalation : false,
-                capabilities: Object.spec.containers.securityContext.capabilities{
-                  drop: has(c.securityContext) && has(c.securityContext.capabilities) && has(c.securityContext.capabilities.drop) ? c.securityContext.capabilities.drop : ["ALL"]
-                }
+                allowPrivilegeEscalation: has(c.securityContext) && has(c.securityContext.allowPrivilegeEscalation) ? c.securityContext.allowPrivilegeEscalation : false
               }
             })
           }
@@ -55,15 +52,46 @@ spec:
               initContainers: object.spec.initContainers.map(c, Object.spec.initContainers{
                 name: c.name,
                 securityContext: Object.spec.initContainers.securityContext{
-                  allowPrivilegeEscalation: has(c.securityContext) && has(c.securityContext.allowPrivilegeEscalation) ? c.securityContext.allowPrivilegeEscalation : false,
-                  capabilities: Object.spec.initContainers.securityContext.capabilities{
-                    drop: has(c.securityContext) && has(c.securityContext.capabilities) && has(c.securityContext.capabilities.drop) ? c.securityContext.capabilities.drop : ["ALL"]
-                  }
+                  allowPrivilegeEscalation: has(c.securityContext) && has(c.securityContext.allowPrivilegeEscalation) ? c.securityContext.allowPrivilegeEscalation : false
                 }
               })
             }
           } :
           Object{}
+  - patchType: JSONPatch
+    jsonPatch:
+      expression: |
+        lists.range(size(object.spec.containers))
+          .filter(i, !has(object.spec.containers[i].securityContext.capabilities) || !has(object.spec.containers[i].securityContext.capabilities.drop))
+          .map(i, !has(object.spec.containers[i].securityContext.capabilities) ?
+            JSONPatch{
+              op: "add",
+              path: "/spec/containers/" + string(i) + "/securityContext/capabilities",
+              value: {"drop": ["ALL"]}
+            } :
+            JSONPatch{
+              op: "add",
+              path: "/spec/containers/" + string(i) + "/securityContext/capabilities/drop",
+              value: ["ALL"]
+            })
+  - patchType: JSONPatch
+    jsonPatch:
+      expression: |
+        has(object.spec.initContainers) ?
+          lists.range(size(object.spec.initContainers))
+            .filter(i, !has(object.spec.initContainers[i].securityContext.capabilities) || !has(object.spec.initContainers[i].securityContext.capabilities.drop))
+            .map(i, !has(object.spec.initContainers[i].securityContext.capabilities) ?
+              JSONPatch{
+                op: "add",
+                path: "/spec/initContainers/" + string(i) + "/securityContext/capabilities",
+                value: {"drop": ["ALL"]}
+              } :
+              JSONPatch{
+                op: "add",
+                path: "/spec/initContainers/" + string(i) + "/securityContext/capabilities/drop",
+                value: ["ALL"]
+              }) :
+          []
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/admissionregistration.k8s.io/mutatingadmissionpolicybinding_v1.json
 apiVersion: admissionregistration.k8s.io/v1
