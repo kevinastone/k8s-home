@@ -7,3 +7,7 @@ resources:
 components:
 - ../../components/helmrelease
 - ../../components/namespace
+- ../../components/goldilocks
+- ../../components/netpol/isolate-ingress
+- ../../components/netpol/allow-envoy
+- ../../components/netpol/allow-monitoring

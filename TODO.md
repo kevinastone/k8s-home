@@ -96,17 +96,20 @@ ______________________________________________________________________
   - **Changes:**
     - Replaced plaintext `upsd.users` with an ESO `ExternalSecret` (`ClusterGenerator/password-alphanumeric`, `refreshPolicy: CreatedOnce`) and split metrics port `9199` onto an internal `ClusterIP` service. *(Intentionally omits `isolate-ingress` as a shared backend service.)*
 
-- [ ] **Lock Down Secret & Control-Plane Endpoints (`one-password`, `argo-workflows-server`, `pgmqtt` Auth & OTLP Gateway)**:
+- [x] **Isolate Secret & Control-Plane UIs (`one-password`, `argo-workflows-server`)**:
 
-  - **Why it matters:** Unprotected secret/control-plane services allow any compromised pod (or Tailscale peer) to spawn arbitrary Argo Workflow pods, query 1Password Connect, publish/subscribe anonymously to Zigbee MQTT topics, or inject rows into ClickHouse via OTLP. *(General shared backends like `clickhouse`, `rustfs`, `victoria-metrics`, and `network-ups-tools` intentionally omit `isolate-ingress` by design.)*
+  - **Why it matters:** Unprotected secret/control-plane services allowed any compromised pod (or Tailscale peer) to spawn arbitrary Argo Workflow pods (bypassing Envoy `auth-gateway`) or query 1Password Connect directly. *(General shared backends like `clickhouse`, `rustfs`, `victoria-metrics`, and `network-ups-tools` intentionally omit `isolate-ingress` by design.)*
+  - **Changes:**
+    - Copied `@repo/components/netpol/**` in [`operators/artifact.yaml`](./operators/artifact.yaml) and added `isolate-ingress`, `allow-envoy`, `allow-monitoring`, and `goldilocks` to [`operators/argo/kustomization.yaml`](./operators/argo/kustomization.yaml) (keeping `authModes: [server]` safely behind `auth-gateway`).
+    - Added `isolate-ingress` + [`backends/one-password/network-policy.yaml`](./backends/one-password/network-policy.yaml) allowing port `8438` only from `external-secrets` (matching `backends/openbao/network-policy.yaml`).
+
+- [ ] **Authenticate `pgmqtt` & `vector-gateway` (OTLP)**:
+
+  - **Why it matters:** Unauthenticated MQTT and OTLP endpoints allow any pod or network client to publish/subscribe to Zigbee topics or inject arbitrary rows into ClickHouse `metrics.telegraf`.
   - **Current state:**
-    - [`operators/argo/helmrelease.yaml`](./operators/argo/helmrelease.yaml) runs `argo-workflows-server` with `authModes: [server]` (no client auth) and zero `NetworkPolicy` (note `operators/argo/kustomization.yaml` also overrides `namespace: argo-events` to `argo`).
-    - [`backends/one-password/`](./backends/one-password/kustomization.yaml) (`:8438`, secret store analogous to `openbao`) has no `isolate-ingress` `NetworkPolicy` restricting it to `external-secrets`.
     - [`backends/mqtt/pgmqtt/helmrelease.yaml`](./backends/mqtt/pgmqtt/helmrelease.yaml) runs with `allowAnonymous: true` on `:1883`.
     - [`monitoring/vector/gateway.yaml`](./monitoring/vector/gateway.yaml) exposes `otlp.k8s.kevinastone.com` (`:4317`, `:4318`, `:443`) with no authentication or rate limit.
   - **Changes:**
-    - Copy `@repo/components/netpol/**` in [`operators/artifact.yaml`](./operators/artifact.yaml), isolate `argo`, and switch `argo-workflows-server` `authModes` to `[sso]` or `[client]`.
-    - Add `isolate-ingress` + a `NetworkPolicy` to `one-password` allowing port `8438` only from `external-secrets` (matching `backends/openbao/network-policy.yaml`).
     - Enable MQTT authentication on `pgmqtt` (backed by OpenBao) and attach an Envoy `SecurityPolicy` + `BackendTrafficPolicy` rate limit to `vector-gateway`.
 
 - [ ] **Scope OpenBao `tf-runner` Roles by Domain & Tighten Secret RBAC**:

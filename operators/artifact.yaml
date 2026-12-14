@@ -24,3 +24,5 @@ spec:
       to: "@artifact/components/namespace"
     - from: "@repo/components/goldilocks/**"
       to: "@artifact/components/goldilocks"
+    - from: "@repo/components/netpol/**"
+      to: "@artifact/components/netpol"
