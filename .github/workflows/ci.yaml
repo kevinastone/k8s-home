@@ -15,12 +15,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v7
-    - uses: cachix/install-nix-action@v32
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+    - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32
       with:
         github_access_token: ${{ secrets.GITHUB_TOKEN }}
     - name: Magic Nix Cache (Faster Builds)
-      uses: DeterminateSystems/magic-nix-cache-action@v15
+      uses: DeterminateSystems/magic-nix-cache-action@84c0677f58dcedf3b91f8223ce36a9ea5b3c84b7 # v15
     - name: Run All Flake Checks
       run: nix flake check -L
 
@@ -28,10 +28,10 @@ jobs:
     name: Flux Manifest Validation
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       with:
         fetch-depth: 0
-    - uses: home-operations/flate/action@v0.8.2
+    - uses: home-operations/flate/action@618e44b5785f81a16f64217f0323f0934d638580 # v0.8.2
     - name: Run flate test
       # Workaround: flate v0.8.2 changed-only mode (--base) fails to resolve the
       # root entry with per-layer ArtifactGenerators + self-synced FluxInstance
@@ -45,10 +45,10 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'renovate[bot]'
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       with:
         fetch-depth: 0
-    - uses: home-operations/flate/action@v0.8.2
+    - uses: home-operations/flate/action@618e44b5785f81a16f64217f0323f0934d638580 # v0.8.2
     - name: Generate rendered diff
       run: |
         flate diff all -o github >> $GITHUB_STEP_SUMMARY
@@ -60,15 +60,15 @@ jobs:
     permissions:
       contents: write
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       with:
         ref: ${{ github.head_ref }}
         token: ${{ secrets.GITHUB_TOKEN }}
-    - uses: cachix/install-nix-action@v32
+    - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32
       with:
         github_access_token: ${{ secrets.GITHUB_TOKEN }}
     - name: Magic Nix Cache (Faster Builds)
-      uses: DeterminateSystems/magic-nix-cache-action@v15
+      uses: DeterminateSystems/magic-nix-cache-action@84c0677f58dcedf3b91f8223ce36a9ea5b3c84b7 # v15
     - name: Auto-format
       run: |
         nix fmt
