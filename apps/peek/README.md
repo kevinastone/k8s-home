@@ -6,30 +6,30 @@ ______________________________________________________________________
 
 ## Architecture
 
-- **PostgreSQL (`postgres/`):** Dedicated 3-node CloudNativePG cluster via `components/postgres` (backups to `s3://postgres/peek`). Uses CNPG's built-in `postgres-app` (`peek`) and `postgres-superuser` secrets for GoTrue and migrations, declarative `Database` (`database.yaml`) for `auth`/`extensions` schemas and `pgcrypto`/`pg_stat_statements`, and `DatabaseRole` (`roles.yaml`) for PostgREST's RLS roles (`anon`, `authenticated`, `service_role`, `authenticator`).
-- **GoTrue (`helmrelease-gotrue.yaml`):** Stateless `supabase/gotrue` pod handling user auth, JWT issuance, `auth.*` schema migrations (including `auth.uid()` and `auth.jwt()`), and Kanidm OIDC via GoTrue's built-in `keycloak` provider (`GOTRUE_EXTERNAL_KEYCLOAK_*`).
+- **PostgreSQL (`postgres/`):** Dedicated 2-node CloudNativePG cluster via `components/postgres` (backups to `s3://postgres/peek`). Uses CNPG's built-in `postgres-app` (`peek`) and `postgres-superuser` secrets for GoTrue and migrations, declarative `Database` (`database.yaml`) for `auth`/`extensions` schemas and `pgcrypto`/`pg_stat_statements`, and `DatabaseRole` (`roles.yaml`) for PostgREST's RLS roles (`anon`, `authenticated`, `service_role`, `authenticator`).
+- **GoTrue (`helmrelease-gotrue.yaml`):** Stateless `supabase/gotrue` pod handling user auth, JWT issuance, `auth.*` schema migrations (including `auth.uid()` and `auth.jwt()`), and Pocket ID OIDC via GoTrue's built-in `keycloak` provider (`GOTRUE_EXTERNAL_KEYCLOAK_*`).
 - **PostgREST (`helmrelease-postgrest.yaml`):** Stateless `postgrest/postgrest` pod serving `/rest/v1/*` with Postgres RLS enforced per user JWT.
 - **Envoy Gateway (`http-route.yaml`):** Replaces Kong by routing `https://peek-supabase.k8s.kevinastone.com` directly using standard HS256 JWT keys:
   - `/auth/v1/*` (prefix rewritten to `/`) → `Service/gotrue:9999`
   - `/rest/v1/*` (prefix rewritten to `/`) → `Service/postgrest:3000`
   - `https://peek.k8s.kevinastone.com` → `Service/peek:3000`
-- **Kanidm OIDC (`oauth2-client.yaml`):** Declarative `KanidmOAuth2Client/peek` (`kaniop.rs/v1beta1`) granting `openid`, `profile`, and `email` scopes to `idm_all_persons` (with `allowInsecureClientDisablePkce: true`) and syncing client credentials into `Secret/peek-kanidm-oauth2-credentials`.
+- **Pocket ID OIDC (`oauth2-client.yaml`):** Declarative `PocketIDOIDCClient/peek` (`pocketid.internal/v1alpha1`) with `pkceEnabled: false` and `skipConsent: true`, syncing client credentials (`CLIENT_ID`, `CLIENT_SECRET`) into `Secret/peek-oidc-credentials`.
 - **Peek (`helmrelease-peek.yaml`):** Runs the multi-arch distroless Nix image [`ghcr.io/kevinastone/nix-containers/peek-delivery-tracker`](https://github.com/kevinastone/nix-containers/tree/main/nix/containers/peek-delivery-tracker), which bundles deterministic HS256 JWT derivation from `JWT_SECRET` (`derive-supabase-keys.mjs`), upstream SQL migrations, and `peek-migrate`. Its three ordered `initContainers` apply Supabase schema/default privileges (`grant-privileges`), run `peek-migrate` (`migrate`), and notify PostgREST to reload its schema cache (`reload-postgrest`) before startup. Two helper containers run alongside `main` over pod loopback: [`ghcr.io/kevinastone/nix-containers/chrome-headless-shell`](https://github.com/kevinastone/nix-containers/tree/main/nix/containers/chrome-headless-shell) (`TRACKING_CHROMIUM_CDP_URL=http://127.0.0.1:9222`) for direct Playwright carrier lookups and `trawl` (`FLARESOLVERR_URL=http://127.0.0.1:8191`) for anti-bot-protected carriers.
 
 ______________________________________________________________________
 
 ## Authentication & Secrets
 
-Sign-in uses **Kanidm OIDC** (`Continue with Kanidm` → `https://idm.k8s.kevinastone.com/oauth2/openid/peek` → callback `https://peek-supabase.k8s.kevinastone.com/auth/v1/callback`); email OTP is disabled so no SMTP server is required.
+Sign-in uses **Pocket ID OIDC** (`https://id.k8s.kevinastone.com` → callback `https://peek-supabase.k8s.kevinastone.com/auth/v1/callback`); email OTP is disabled so no SMTP server is required.
 
-*(Note: GoTrue uses its built-in `keycloak` provider mapped to Kanidm's `/ui/oauth2`, `/oauth2/token`, and `/oauth2/openid/peek/userinfo` endpoints via `URLRewrite` rules in `backends/kanidm/http-route.yaml`, because GoTrue's custom OIDC provider unconditionally rejects issuers that resolve to private/RFC1918 IPs.)*
+*(Note: GoTrue uses its built-in `keycloak` provider mapped to Pocket ID's OIDC endpoints via `URLRewrite` rules in `backends/pocket-id/http-route.yaml` and an `EnvoyExtensionPolicy` Lua filter in `apps/peek/http-route.yaml` rewriting `custom:pocket-id` to `keycloak`, because GoTrue's custom OIDC provider unconditionally rejects issuers that resolve to private/RFC1918 IPs.)*
 
 No manual secret creation or 1Password item is required to deploy Peek—all required credentials are generated automatically in-cluster:
 
 - **`postgres-app` & `postgres-superuser`:** Auto-generated by CloudNativePG.
 - **`peek-db-authenticator`:** Auto-generated once (`refreshPolicy: CreatedOnce`) via ESO `ClusterGenerator/password-alphanumeric` for PostgREST's `NOINHERIT` `authenticator` role.
 - **`peek-jwt` (`JWT_SECRET`):** Auto-generated once (`refreshPolicy: CreatedOnce`) via ESO `ClusterGenerator/password-alphanumeric` and shared by GoTrue (`GOTRUE_JWT_SECRET`), PostgREST (`PGRST_JWT_SECRET`), and Peek (`JWT_SECRET`). Peek deterministically derives its `anon` (`SUPABASE_PUBLISHABLE_KEY`) and `service_role` (`SUPABASE_SERVICE_ROLE_KEY`) HS256 JWTs from `JWT_SECRET` at startup.
-- **`peek-kanidm-oauth2-credentials`:** Auto-generated and rotated by the `kaniop` operator from `KanidmOAuth2Client/peek` and mounted directly into GoTrue (`GOTRUE_EXTERNAL_KEYCLOAK_*`, restarted automatically on rotation via Reloader).
+- **`peek-oidc-credentials`:** Auto-generated and managed by `pocket-id-operator` from `PocketIDOIDCClient/peek` and mounted directly into GoTrue (`GOTRUE_EXTERNAL_KEYCLOAK_*`, restarted automatically on rotation via Reloader).
 
 *(Note: Peek derives its parcel-notes encryption key from `SUPABASE_SERVICE_ROLE_KEY`. If the `peek` namespace is ever deleted and rebuilt from a CNPG backup without preserving `Secret/peek-jwt`, previously encrypted parcel notes will not decrypt.)*
 
@@ -37,7 +37,7 @@ No manual secret creation or 1Password item is required to deploy Peek—all req
 
 ```bash
 kubectl cnpg status postgres -n peek
-kubectl get pods,externalsecrets,kanidmoauth2clients,httproutes -n peek
+kubectl get pods,externalsecrets,pocketidoidcclients,httproutes -n peek
 curl -fsS https://peek-supabase.k8s.kevinastone.com/auth/v1/health
 curl -fsS https://peek.k8s.kevinastone.com/health
 ```

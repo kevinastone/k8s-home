@@ -29,7 +29,7 @@ flowchart TD
         end
 
         subgraph Security ["Identity, Secrets & Policy"]
-            Kanidm["Kanidm + kaniop (OIDC / Passkeys)"]
+            PocketID["Pocket ID + pocket-id-operator (OIDC / Passkeys)"]
             OpenBao["OpenBao (In-Cluster KV v2)"]
             ESO["External Secrets Operator"]
             SOPS["SOPS (age encryption)"]
@@ -52,7 +52,7 @@ flowchart TD
         end
 
         subgraph Apps ["Workloads"]
-            HA["Home Assistant"]
+            HomeMon["Home Monitoring & Zigbee2MQTT"]
             Media["Media Stack (Radarr, Sonarr, qBittorrent, etc.)"]
             OtherApps["Other Web & IoT Services"]
         end
@@ -92,7 +92,7 @@ ______________________________________________________________________
 
 ### Identity & Secrets Management
 
-- **Identity & SSO**: [Kanidm](https://kanidm.com/) managed declaratively via the [kaniop](https://github.com/pando85/kaniop) operator (`Kanidm`, `KanidmGroup`, `KanidmPersonAccount`, `KanidmOAuth2Client`) providing OIDC and WebAuthn/Passkey authentication.
+- **Identity & SSO**: [Pocket ID](https://pocket-id.org/) managed declaratively via the [pocket-id-operator](https://github.com/aclerici38/pocket-id-operator) (`PocketIDInstance`, `PocketIDGroup`, `PocketIDUser`, `PocketIDOIDCClient`) providing OIDC and WebAuthn/Passkey authentication.
 - **External Secrets**: [External Secrets Operator](https://external-secrets.io/) syncing external/third-party credentials from **1Password** (`ClusterSecretStore/one-password`).
 - **In-Cluster Ephemeral Secrets**: [OpenBao](https://openbao.org/) (`backends/openbao/`, KV v2 `internal/`, SOPS static auto-unseal, Kubernetes auth) storing auto-generated and rotating in-cluster credentials (e.g., RustFS/S3 bucket & backup keys managed by OpenTofu) and serving them across namespaces via `ClusterSecretStore/openbao`.
 - **Bootstrap Secrets**: [SOPS](https://github.com/getsops/sops) with `age` encryption for cluster bootstrap tokens (1Password credentials, OpenBao static unseal key, Flux webhooks).
@@ -121,11 +121,11 @@ The deployment flow is defined by the top-level Flux `Kustomization` manifests:
 
 ```
 ├── repos/          # Helm repository & OCI source definitions
-├── crds/           # Pure Custom Resource Definitions (cert-manager, envoy-gateway, prometheus)
-├── operators/      # Cluster operators & CRD controllers (CNPG, ESO, Flux Operator, VM Operator, etc.)
+├── crds/           # Pure Custom Resource Definitions (prometheus-operator CRDs)
+├── operators/      # Cluster operators & CRD controllers (CNPG, ESO, Flux Operator, Pocket ID Operator, VM Operator, etc.)
 ├── system/         # Core infrastructure (Cilium, Envoy Gateway, Storage, Cert-Manager)
 ├── monitoring/     # Observability stack (VictoriaMetrics, VictoriaLogs, Grafana, Alerting Rules, Vector)
-├── backends/       # Foundational shared services (DNS, Kanidm, ClickHouse, MQTT, RustFS)
+├── backends/       # Foundational shared services (DNS, Pocket ID, OpenBao, ClickHouse, MQTT, RustFS)
 ├── media/          # Media stack (Radarr, Sonarr, Prowlarr, SABnzbd, qBittorrent, Transcoder)
 ├── apps/           # User-facing applications (Homepage, Zigbee2MQTT, Web & IoT services)
 ├── cue/

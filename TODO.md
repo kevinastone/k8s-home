@@ -73,7 +73,7 @@ ______________________________________________________________________
     - Switch `#AlertCountTile` to `color: mode: "thresholds"`.
     - Add `_h?: int` alongside `_w?: int` and a row-width bounds assertion in [`cue/grafana/layout.cue`](./cue/grafana/layout.cue), fix `batteryVoltsTimeseries` width in `network-ups-tools.cue`, and recompile dashboards with `build-dashboards`.
 
-- [ ] **Reconcile Stale Documentation (`Kanidm` → `Pocket ID`, `Home Assistant`, CNPG & Vector)**:
+- [x] **Reconcile Stale Documentation (`Kanidm` → `Pocket ID`, `Home Assistant`, CNPG & Vector)**:
 
   - **Why it matters:** Multiple READMEs and runbooks reference decommissioned operators and broken links, misleading operators and AI agents during troubleshooting or disaster recovery.
   - **Current state:**

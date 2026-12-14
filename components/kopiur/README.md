@@ -6,19 +6,19 @@ ______________________________________________________________________
 
 ## Architecture Overview
 
-- **Operator & CRDs:** Deployed in `crds/kopiur/` (`kopiur-system` namespace) alongside `crds/snapshot-controller/` and the default Longhorn `VolumeSnapshotClass` (`longhorn-snapshot-vsc` in `system/longhorn/`).
+- **Operator & CRDs:** Deployed in `operators/kopiur/` (`kopiur-system` namespace) alongside `operators/snapshot-controller/` and the default Longhorn `VolumeSnapshotClass` (`longhorn-snapshot-vsc` in `system/longhorn/`).
 - **Repository:** `ClusterRepository/nas-smb` (`system/kopiur/`) backed by the shared `storage-nas` SMB `StorageClass` (`system/csi-driver-smb/`, `subDir: "${pvc.metadata.name}"`, `onDelete: "retain"`) and encrypted with `KOPIA_PASSWORD` from 1Password (`ExternalSecret/kopiur-repository-secret`).
 - **Component Resources (`components/kopiur/`):**
   - `pvc.yaml`: Provisions `kopiur` (`ReadWriteMany`, `storageClassName: storage-nas`, mapping to `/NAS/kopiur`) in the consuming namespace so mover Jobs can mount the shared repository.
-  - `snapshot-policy.yaml`: `SnapshotPolicy/kopiur-backup` selecting PVCs labeled `kopiur.home-operations.com/backup: "true"` in the namespace (`sourcePathStrategy: PvcNamespacedName`, `credentialProjection.enabled: true`, `mover.securityContext.runAsUser: 0`), with weekly `quick` verification (`H 4 * * 0`, `verifyFilesPercent: 5`).
+  - `snapshot-policy.yaml`: `SnapshotPolicy/kopiur-backup` selecting PVCs labeled `kopiur.home-operations.com/backup: "true"` in the namespace (`sourcePathStrategy: PvcNamespacedName`, `credentialProjection.enabled: true`, `mover.privilegedMode: true`, `mover.securityContext.runAsUser: 0`), with weekly `quick` verification (`H 4 * * 0`, `verifyFilesPercent: 5`).
   - `snapshot-schedule.yaml`: `SnapshotSchedule/kopiur-daily` running daily at `H 2 * * *` (`America/Los_Angeles`, `concurrencyPolicy: Forbid`).
-  - `kustomization.yaml`: Patches the consuming `Namespace` with `kopiur.home-operations.com/privileged-movers: "true"` so movers can read `0600` app files (e.g. Home Assistant `.storage/*`).
+  - `kustomization.yaml`: Patches the consuming `Namespace` with `kopiur.home-operations.com/privileged-movers: "true"` so movers can read `0600` app files (e.g., OpenBao Raft data or Zigbee2MQTT state).
 
 ### Enabling Backups on a Workload
 
-1. Add `../../components/kopiur` to `components:` in the workload's `kustomization.yaml`.
+1. Add `../../components/kopiur` (or `../../components/kopiur/rolling` for 3-day rolling retention) to `components:` in the workload's `kustomization.yaml`.
 1. Add the label `kopiur.home-operations.com/backup: "true"` to the PVC (or Helm `persistence` / `volumeClaimTemplate`).
-1. *(Optional)* Override `spec.retention` with a Kustomize JSON patch (see `monitoring/victoria-metrics/kustomization.yaml`).
+1. *(Optional)* Override `spec.retention` with a Kustomize patch (see `components/kopiur/rolling/kustomization.yaml`).
 
 ______________________________________________________________________
 

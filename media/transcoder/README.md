@@ -13,18 +13,22 @@ graph TD
     A[Incoming Media File] --> C[probe-file]
     C -->|Extracts metadata| D[evaluate-rules]
     D -->|OPA Decision| E{Should Transcode?}
-    E -->|Yes| F[transcode]
-    E -->|No/Skip| H[Skip pipeline]
-    F --> G[delete-original]
+    E -->|Yes + software| FS[transcode-software]
+    E -->|Yes + hardware| FH[transcode-hardware]
+    E -->|No + no error| H[move-file]
+    FS --> G[delete-original]
+    FH --> G
     G -->|Cleanup| I[Done]
+    H --> I
 ```
 
 ### Workflow Steps:
 
-1. **`probe-file`**: Runs `ffprobe` on the input media to output structural JSON metadata containing codec, size, height, width, bitrate, and BPP (Bits Per Pixel).
-1. **`evaluate-rules`**: Invokes the **Open Policy Agent (OPA)** engine (using `policy/main.rego`) to make a declarative decision on whether the file needs transcoding.
-1. **`transcode`**: Runs **FFmpeg** (using VAAPI hardware acceleration) to convert the video to highly-compatible formats at the desired quality tier if the policy dictates it.
-1. **`delete-original`**: Safely cleans up the input file after ensuring the output is valid and not overwriting itself.
+1. **`probe-file`**: Runs `ffprobe` on the input media to output structural JSON metadata containing codec, size, height, width, bitrate, and BPP (Bits Per Pixel). Exits non-zero on missing/unreadable files so Argo's `retryStrategy` retries transient SMB copies.
+1. **`evaluate-rules`**: Invokes the **Open Policy Agent (OPA)** engine (using `policy/main.rego`) to make a declarative decision on whether the file needs transcoding (`should_transcode`, `has_error`, `transcode_params`, `output_filepath`).
+1. **`transcode-software` / `transcode-hardware`**: Runs **FFmpeg** via CPU software encoding (default, no GPU lock) or VAAPI hardware acceleration (`device/vaapi: 1`) to convert the video while preserving audio tracks and MKV subtitles.
+1. **`move-file`**: Moves or copies skipped files (preserving original extensions) to the destination when `should_transcode == false` and `has_error == false`.
+1. **`delete-original`**: Safely cleans up the input file after transcoding completes, ensuring the output is valid and not overwriting itself.
 
 ______________________________________________________________________
 
@@ -32,7 +36,7 @@ ______________________________________________________________________
 
 The rule engine makes decisions based on the following criteria:
 
-- **Skip Conditions**: Avoids transcoding if the file is already encoded using an efficient codec (`hevc`, `h265`, `av1`, `vp9`) or if the file is too small (under 50 MB).
+- **Skip Conditions**: Avoids transcoding if the file is already encoded using an efficient codec (`hevc`, `h265`, `av1`, `vp9`) or if the file is too small (under 500 MB).
 - **Resolution Eligibility**: Matches the video against specific resolution tiers (4K, 1080P, 720P, SD) and triggers a transcode if the bitrate or BPP is higher than defined targets (meaning the file is bloated/inefficiently encoded):
   - **4K**: `bpp >= 0.03` or `bitrate >= 10M`
   - **1080P**: `bpp >= 0.04` or `bitrate >= 4M`
@@ -57,16 +61,6 @@ To run Regal policy linter:
 
 ```bash
 nix develop --command regal lint media/transcoder/policy
-```
-
-### Running Tests via Docker / Colima (Alternative)
-
-If developing outside the Nix development shell, use the official OPA container image:
-
-```bash
-docker run --rm \
-  -v $(pwd)/policy:/policy \
-  openpolicyagent/opa:1.16.2-debug test /policy/ -v
 ```
 
 ______________________________________________________________________

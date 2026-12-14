@@ -80,7 +80,7 @@ ______________________________________________________________________
 
 This repository intentionally maintains three distinct secret management patterns:
 
-- **SOPS / Age:** Used strictly for static, immutable, or one-way configuration secrets (e.g., Zigbee network coordinator keys, weather station coordinates, Home Assistant local config, OpenBao static auto-unseal key, bootstrap credentials). These are versioned directly in Git alongside the code and must **not** be migrated to 1Password or OpenBao.
+- **SOPS / Age:** Used strictly for static, immutable, or one-way configuration secrets (e.g., Zigbee network coordinator keys, weather station coordinates, Cloudflare tunnel credentials, OpenBao static auto-unseal key, bootstrap credentials). These are versioned directly in Git alongside the code and must **not** be migrated to 1Password or OpenBao.
 - **1Password (`ClusterSecretStore/one-password`):** Used for external, human-managed, or third-party credentials (e.g., Cloudflare API tokens, Tailscale auth keys, VPN credentials, NZBGeek API keys, SMB credentials, Kopiur repository password).
 - **1Password Stores:** Both `one-password` (Connect server) and `one-password-sdk` (Service Account SDK) are deployed; active `ExternalSecret` manifests currently point to `one-password`. Deciding between Connect and the SDK is deferred.
 - **OpenBao (`ClusterSecretStore/openbao`, KV v2 `internal/`):** Used for **in-cluster ephemeral, auto-generated, and rotating credentials** (e.g., RustFS/S3 bucket and backup credentials rotated via OpenTofu + `time_rotating`, and cross-namespace internal secrets). Prefer OpenBao over creating new per-namespace `kubernetes`-provider `ClusterSecretStore`s.

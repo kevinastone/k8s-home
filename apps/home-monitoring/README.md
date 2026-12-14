@@ -1,16 +1,16 @@
 # Home Monitoring
 
-This app provisions home environment and power monitoring dashboards into Grafana, replacing the legacy Home Assistant Lovelace dashboard UI with metrics collected by VictoriaMetrics.
+This app ingests Zigbee IoT telemetry into ClickHouse via Vector and provisions home environment and power monitoring dashboards into Grafana.
 
 ## Overview
 
-- **Source Metrics**: Sensor and power metrics collected from Zigbee devices via `zigbee2mqtt` and pushed into VictoriaMetrics through the InfluxDB line-protocol compatibility endpoint (`influxdb.k8s.kevinastone.com`).
+- **Source Metrics**: Sensor and power readings published by `zigbee2mqtt` to `pgmqtt` (`zigbee2mqtt/+`), ingested by [`home-monitoring-vector`](helmrelease.yaml) ([`config/vector.yaml`](config/vector.yaml)), and stored in ClickHouse (`metrics.zigbee2mqtt`, schema managed via [`migrations/`](migrations/)).
 - **Templating**: The dashboard is modeled in **[CUE](https://cuelang.org/)** under [`dashboards/home.cue`](dashboards/home.cue), providing strongly-typed, reusable components for room cards and power tiles without hand-writing monolithic JSON files.
 - **GitOps & Deployment**: The compiled [`dashboards/home.json`](dashboards/home.json) is packaged into a Kubernetes `ConfigMap` labeled `grafana_dashboard: "true"` by [`kustomization.yaml`](kustomization.yaml). Grafana's sidecar automatically discovers this ConfigMap across namespaces and imports it.
 
 ## Dashboard Components
 
-The dashboard mimics [`apps/home-assistant/resources/ui-lovelace.yaml`](../home-assistant/resources/ui-lovelace.yaml):
+The dashboard provides:
 
 1. **Room Environment Cards** (Bedroom, Office, Living Room):
    - Stat panels with sparklines for **Temperature** (`°F`), **Humidity** (`%`), and **Pressure** (`inHg`).
