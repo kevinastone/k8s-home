@@ -6,5 +6,6 @@ metadata:
 spec:
   dependsOn:
   - name: repos
+  - name: system-cilium
   path: "./system/vertical-pod-autoscaler"
   wait: true

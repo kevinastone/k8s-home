@@ -4,4 +4,6 @@ metadata:
   name: system-k8tz
   namespace: flux-system
 spec:
+  dependsOn:
+  - name: system-cilium
   path: "./system/k8tz"

@@ -6,5 +6,6 @@ metadata:
 spec:
   dependsOn:
   - name: crds-prometheus
+  - name: system-cilium
   path: "./operators/external-secrets"
   wait: true
