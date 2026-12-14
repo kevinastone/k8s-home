@@ -103,13 +103,6 @@ ______________________________________________________________________
     - Copied `@repo/components/netpol/**` in [`operators/artifact.yaml`](./operators/artifact.yaml) and added `isolate-ingress`, `allow-envoy`, `allow-monitoring`, and `goldilocks` to [`operators/argo/kustomization.yaml`](./operators/argo/kustomization.yaml) (keeping `authModes: [server]` safely behind `auth-gateway`).
     - Added [`components/netpol/allow-external-secrets`](./components/netpol/allow-external-secrets/kustomization.yaml) and applied `isolate-ingress` + `allow-external-secrets` to [`backends/one-password/kustomization.yaml`](./backends/one-password/kustomization.yaml) and [`backends/openbao/kustomization.yaml`](./backends/openbao/kustomization.yaml).
 
-- [ ] **Authenticate `pgmqtt`**:
-
-  - **Why it matters:** Unauthenticated MQTT allows any pod or network client to publish/subscribe anonymously to Zigbee topics.
-  - **Current state:** [`backends/mqtt/pgmqtt/helmrelease.yaml`](./backends/mqtt/pgmqtt/helmrelease.yaml) runs with `allowAnonymous: true` on `:1883`.
-  - **Changes:**
-    - Enable MQTT authentication on `pgmqtt` (backed by OpenBao) and wire credentials into `zigbee2mqtt` and `home-monitoring`.
-
 - [x] **Remove `10.96.0.0/12` ClusterIP Advertisement from Tailscale**:
 
   - **Why it matters:** Advertising the `10.96.0.0/12` Service CIDR with `TS_USERSPACE: "true"` SNATs tailnet clients into the cluster network so they can hit internal `ClusterIP`s directly (bypassing Envoy Gateway OIDC).
