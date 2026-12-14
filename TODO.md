@@ -162,7 +162,7 @@ ______________________________________________________________________
     - Decouple `backend-rustfs` startup from `backend-pocket-id` (mark `rustfs-oidc-credentials` `optional: true` or split `oauth2-client.yaml` into a sub-kustomization) and add `wait: true` to `backends/rustfs/ks.yaml`.
     - Add `backend-rustfs` to `dependsOn` in `backends/postgres/ks.yaml` and `backends/clickhouse/ks.yaml` (and add `backend-openbao` + `backend-postgres` to [`backends/mqtt/ks.yaml`](./backends/mqtt/ks.yaml)).
 
-- [ ] **Complete Flux `dependsOn` Graph (`backend-envoy-gateway`, Storage CSIs, `crds-prometheus`)**:
+- [x] **Complete Flux `dependsOn` Graph (`backend-envoy-gateway`, Storage CSIs, `crds-prometheus`)**:
 
   - **Why it matters:** Cold-boot reconciliations hit transient `NoMatchingParent`, missing `StorageClass`, and missing CRD failures.
   - **Current state:**

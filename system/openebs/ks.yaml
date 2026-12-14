@@ -7,3 +7,4 @@ spec:
   dependsOn:
   - name: crds-prometheus
   path: "./system/openebs"
+  wait: true

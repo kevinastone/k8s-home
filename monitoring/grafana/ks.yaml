@@ -6,6 +6,7 @@ metadata:
 spec:
   dependsOn:
   - name: backend-clickhouse
+  - name: backend-envoy-gateway
   - name: backend-openbao
   - name: backend-pocket-id
   - name: crds-prometheus

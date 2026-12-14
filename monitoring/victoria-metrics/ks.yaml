@@ -5,7 +5,9 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
+  - name: backend-envoy-gateway
   - name: crds-prometheus
   - name: operator-victoria-metrics
   - name: system-envoy-gateway
+  - name: system-longhorn
   path: "./monitoring/victoria-metrics"

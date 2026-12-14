@@ -8,3 +8,4 @@ spec:
   - name: backend-one-password
   - name: operator-external-secrets
   path: "./system/csi-driver-smb"
+  wait: true

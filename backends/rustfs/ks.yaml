@@ -12,6 +12,8 @@ spec:
   - name: operator-pocket-id
   - name: operator-tofu-controller
   - name: repos
+  - name: system-csi-driver-smb
   - name: system-envoy-gateway
   - name: system-external-secrets
+  - name: system-openebs
   path: "./backends/rustfs"

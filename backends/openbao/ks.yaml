@@ -11,6 +11,7 @@ spec:
   - name: operator-tofu-controller
   - name: repos
   - name: system-kopiur
+  - name: system-longhorn
   path: "./backends/openbao"
   wait: true
   healthCheckExprs:

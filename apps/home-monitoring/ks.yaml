@@ -8,6 +8,7 @@ spec:
   - name: backend-clickhouse
   - name: backend-mqtt
   - name: backend-openbao
+  - name: crds-prometheus
   - name: operator-external-secrets
   - name: operator-tofu-controller
   path: "./apps/home-monitoring"

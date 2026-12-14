@@ -8,5 +8,6 @@ spec:
   - name: backend-one-password
   - name: operator-external-secrets
   - name: operator-kopiur
+  - name: system-csi-driver-smb
   path: "./system/kopiur"
   wait: true

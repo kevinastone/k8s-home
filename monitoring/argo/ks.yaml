@@ -5,6 +5,7 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
+  - name: backend-envoy-gateway
   - name: operator-argo
   - name: system-envoy-gateway
   path: "./monitoring/argo"

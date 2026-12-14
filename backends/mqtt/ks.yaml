@@ -11,4 +11,5 @@ spec:
   - name: operator-external-secrets
   - name: operator-postgres
   - name: system-external-secrets
+  - name: system-openebs
   path: "./backends/mqtt"

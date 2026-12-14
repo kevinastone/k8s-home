@@ -9,3 +9,4 @@ spec:
   - name: operator-pocket-id
   - name: system-envoy-gateway
   path: "./backends/envoy-gateway"
+  wait: true

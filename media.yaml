@@ -30,6 +30,7 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
+  - name: backend-envoy-gateway
   - name: backend-one-password
   - name: backend-openbao
   - name: backend-postgres
@@ -38,7 +39,10 @@ spec:
   - name: operator-postgres
   - name: operator-tofu-controller
   - name: repos
+  - name: system-csi-driver-smb
   - name: system-envoy-gateway
+  - name: system-longhorn
+  - name: system-openebs
   sourceRef:
     kind: ExternalArtifact
     name: media

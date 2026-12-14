@@ -5,6 +5,7 @@ metadata:
   namespace: flux-system
 spec:
   dependsOn:
+  - name: backend-envoy-gateway
   - name: backend-openbao
   - name: backend-pocket-id
   - name: backend-postgres
@@ -14,4 +15,5 @@ spec:
   - name: repos
   - name: system-envoy-gateway
   - name: system-external-secrets
+  - name: system-openebs
   path: "./apps/peek"
