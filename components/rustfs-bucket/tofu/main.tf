@@ -30,32 +30,11 @@ resource "rustfs_policy" "policy" {
   ]
 }
 
-locals {
-  access_key = "${var.bucket_name}-${substr(sha256(time_rotating.s3_creds.id), 0, 6)}"
-}
-
 resource "rustfs_user" "user" {
-  access_key = local.access_key
+  access_key = var.bucket_name
   secret_key = random_password.s3_secret_key.result
   policy     = rustfs_policy.policy.name
   status     = "enabled"
-
-  lifecycle {
-    create_before_destroy = true
-    ignore_changes        = [secret_key]
-    replace_triggered_by = [
-      terraform_data.secret_rotation,
-      terraform_data.user_replacement
-    ]
-  }
-}
-
-resource "terraform_data" "secret_rotation" {
-  input = random_password.s3_secret_key.result
-}
-
-resource "terraform_data" "user_replacement" {
-  input = var.bucket_name
 }
 
 resource "vault_kv_secret_v2" "s3_creds" {

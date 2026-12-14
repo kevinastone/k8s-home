@@ -188,7 +188,7 @@ ______________________________________________________________________
   - **Current state:** [`components/rustfs-bucket/terraform.yaml`](./components/rustfs-bucket/terraform.yaml), [`components/clickhouse-user/terraform.yaml`](./components/clickhouse-user/terraform.yaml), and [`backends/rustfs/backup/terraform.yaml`](./backends/rustfs/backup/terraform.yaml) set `destroyResourcesOnDeletion: true`, and [`components/rustfs-bucket/tofu/main.tf`](./components/rustfs-bucket/tofu/main.tf) overwrites a single static `access_key = var.bucket_name` on `time_rotating` rollover.
   - **Changes:**
     - Set `destroyResourcesOnDeletion: false` on stateful bucket/user `Terraform` CRs.
-    - Use epoch-suffixed `access_key`s with `create_before_destroy = true` (or dual A/B credentials) so new keys exist in RustFS before OpenBao/`ExternalSecret` cut over.
+    - Rotate `rustfs_user.secret_key` in-place (removing the legacy `ignore_changes` + `replace_triggered_by` user-replacement workaround) so `rustfs_user` is never destroyed/recreated during rotation.
 
 - [ ] **Harmonize `media.yaml` Layout, Scope `ArtifactGenerator` Copies & Prune Unused Dragonfly Stack**:
 
