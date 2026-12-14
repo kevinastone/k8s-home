@@ -19,6 +19,7 @@ resources:
 - longhorn/ks.yaml
 - node-feature-discovery/ks.yaml
 - openebs/ks.yaml
+- pss-defaults/ks.yaml
 - reloader/ks.yaml
 - tailscale-operator/ks.yaml
 - vertical-pod-autoscaler/ks.yaml
