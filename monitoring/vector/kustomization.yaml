@@ -16,6 +16,7 @@ components:
 - ../../components/clickhouse-migrator
 - ../../components/helmrelease
 - ../../components/namespace
+- ../../components/goldilocks
 - ../../components/kustomizeconfig
 - ../../components/netpol/isolate-ingress
 - ../../components/netpol/allow-envoy

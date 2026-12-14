@@ -18,6 +18,12 @@ spec:
       enabled: false
     podMonitor:
       enabled: true
+    resources:
+      requests:
+        cpu: 50m
+        memory: 256Mi
+      limits:
+        memory: 1Gi
     customConfig:
       data_dir: /vector-data-dir
       api:

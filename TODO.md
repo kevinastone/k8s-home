@@ -225,7 +225,10 @@ ______________________________________________________________________
   - **Why it matters:** Without PDBs and hostname spread constraints, voluntary disruptions or scheduling collisions can drop ingress (`envoy-proxy`), S3 quorum (`rustfs`), SSO (`pocket-id`), MQTT (`pgmqtt`), or VPN (`tailscale`).
   - **Changes:** Added PDBs (`minAvailable: 1`, `minAvailable: 2` for `rustfs`) and hostname `topologySpreadConstraints` (`ScheduleAnyway`) to `envoy-proxy`, `rustfs`, `pocket-id`, `pgmqtt`, and `tailscale`. Kept Descheduler thresholds and single-replica operators unchanged.
 
-- [x] **Fix Unintended Memory Reservations (`requests.memory`)**:
+- [x] **Fix Unintended Memory Reservations & Standardize Resource Requests / `goldilocks`**:
 
-  - **Why it matters:** Setting `limits.memory` without `requests.memory` caused Kubernetes to default `requests.memory = limits.memory`, silently reserving ~12 GiB of schedulable RAM across CNPG pods and `radarr`/`sonarr`.
-  - **Changes:** Set explicit `requests.memory: 256Mi` in [`components/postgres/cluster.yaml`](./components/postgres/cluster.yaml) and `requests.memory: 512Mi` in [`media/radarr/helmrelease.yaml`](./media/radarr/helmrelease.yaml) and [`media/sonarr/helmrelease.yaml`](./media/sonarr/helmrelease.yaml).
+  - **Why it matters:** Setting `limits.memory` without `requests.memory` caused Kubernetes to default `requests.memory = limits.memory`, silently reserving ~12 GiB of schedulable RAM across CNPG pods and `radarr`/`sonarr`, while `vector` agent and `pocket-id` ran unbounded and several active namespaces lacked `goldilocks`.
+  - **Changes:**
+    - Set explicit `requests.memory: 256Mi` in [`components/postgres/cluster.yaml`](./components/postgres/cluster.yaml) and `requests.memory: 512Mi` in [`media/radarr/helmrelease.yaml`](./media/radarr/helmrelease.yaml) and [`media/sonarr/helmrelease.yaml`](./media/sonarr/helmrelease.yaml).
+    - Set baseline requests/limits on [`monitoring/vector/helmrelease-agent.yaml`](./monitoring/vector/helmrelease-agent.yaml) (`50m`/`256Mi` req, `1Gi` limit) and [`backends/pocket-id/instance.yaml`](./backends/pocket-id/instance.yaml) (`25m`/`64Mi` req, `256Mi` limit).
+    - Removed duplicate `components/goldilocks` from [`crds/prometheus/kustomization.yaml`](./crds/prometheus/kustomization.yaml) and enabled `components/goldilocks` on `media`, `monitoring/vector`, `apps/home-monitoring`, `apps/httpbox`, `apps/isponsorblocktv`, `apps/super-sudoku`, and `apps/ws4kp`.

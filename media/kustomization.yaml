@@ -21,6 +21,7 @@ resources:
 components:
 - ../components/helmrelease
 - ../components/namespace
+- ../components/goldilocks
 - ../components/tf-runner
 - ../components/netpol/isolate-ingress
 - ../components/netpol/allow-envoy
