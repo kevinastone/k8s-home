@@ -126,18 +126,18 @@ ______________________________________________________________________
     - Restrict `ClusterRepository/nas-smb` `allowedNamespaces` via a namespace label selector patched by `components/kopiur`.
     - Add `${pvc.metadata.namespace}/${pvc.metadata.name}` and `0770`/`0660` permissions to a general-purpose SMB `StorageClass` (or bind `rustfs-backup` to a static PV).
 
-- [ ] **Harden `cloudflared`, Enforce Egress Policies & Roll Out Pod Security Standards**:
+- [x] **Harden `cloudflared` & Grafana Config**:
 
-  - **Why it matters:** `cloudflared` and headless-browser scrapers (`changedetection` `trawl`, `peek` `chromium`/`trawl`) are high-exposure internet-facing/fetching workloads with unrestricted egress to LAN hosts (`192.168.0.0/16`) and cluster internals.
-  - **Current state:**
-    - [`system/cloudflared/helmrelease.yaml`](./system/cloudflared/helmrelease.yaml) runs `--loglevel debug` (logging Flux `/hook/<token>` paths into VictoriaLogs) with no `securityContext`, `automountServiceAccountToken: false`, `resources`, or egress `NetworkPolicy`.
-    - [`monitoring/grafana/helmrelease.yaml`](./monitoring/grafana/helmrelease.yaml) sets `panels.disable_sanitize_html: true` (XSS risk) and `reloader.stakater.com/auto: "true"` with SQLite on `emptyDir` (wiping `365d` login sessions on every dashboard ConfigMap update even though the sidecar hot-reloads).
-    - Zero namespaces enforce `pod-security.kubernetes.io/*`, and several `app-template` releases omit `seccompProfile: { type: RuntimeDefault }`.
   - **Changes:**
-    - Switch `cloudflared` to `--loglevel info`, harden its `securityContext` + `resources`, and add an `Egress` `NetworkPolicy` permitting only `kube-dns:53`, `webhook-receiver.flux-system:80`, and non-RFC1918 internet egress.
+    - Switched [`system/cloudflared/helmrelease.yaml`](./system/cloudflared/helmrelease.yaml) to `--loglevel info`, hardened `securityContext` + `automountServiceAccountToken: false` + `resources`, and added [`system/cloudflared/network-policy.yaml`](./system/cloudflared/network-policy.yaml) (`Egress` restricted to DNS, `flux-system` `notification-controller`, and public Cloudflare edge ports) + `isolate-ingress`/`allow-monitoring`/`goldilocks`.
+    - Set `disable_sanitize_html: false` and scoped Reloader (`deploymentAnnotations` `secret.reloader.stakater.com/reload: "grafana-oidc-credentials"`) in [`monitoring/grafana/helmrelease.yaml`](./monitoring/grafana/helmrelease.yaml).
+
+- [ ] **Enforce Egress Policies on Headless Browsers & Roll Out Pod Security Standards**:
+
+  - **Why it matters:** Headless-browser scrapers (`changedetection` `trawl`, `peek` `chromium`/`trawl`) fetch arbitrary external sites with unrestricted egress to LAN hosts (`192.168.0.0/16`) and cluster internals, and zero namespaces enforce `pod-security.kubernetes.io/*`.
+  - **Changes:**
     - Add an RFC1918-denying `Egress` `NetworkPolicy` component for `changedetection` and `peek`.
-    - Set `disable_sanitize_html: false` and remove `reloader.stakater.com/auto` on Grafana.
-    - Add `seccompProfile: { type: RuntimeDefault }` and enforce `pod-security.kubernetes.io/enforce: restricted` on non-privileged namespaces.
+    - Add `seccompProfile: { type: RuntimeDefault }` across `app-template` releases and enforce `pod-security.kubernetes.io/enforce: restricted` on non-privileged namespaces.
 
 ______________________________________________________________________
 
