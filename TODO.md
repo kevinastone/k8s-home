@@ -121,10 +121,13 @@ ______________________________________________________________________
     - Added [`components/netpol/deny-lan-egress`](./components/netpol/deny-lan-egress/network-policy.yaml) (allowing same-namespace, DNS, and public internet while blocking RFC1918 CIDRs) and applied it to [`apps/changedetection/kustomization.yaml`](./apps/changedetection/kustomization.yaml).
     - Added pod-scoped [`apps/peek/network-policy.yaml`](./apps/peek/network-policy.yaml) targeting `app.kubernetes.io/name: peek` (allowing same-namespace, DNS, `envoy`, and public internet while leaving CNPG `postgres` and `gotrue` unaffected).
 
-- [x] **Roll Out `seccompProfile: RuntimeDefault` Across `app-template` Releases**:
+- [x] **Roll Out `seccompProfile: RuntimeDefault` & PSS `restricted` Audit/Warn**:
 
-  - **Why it matters:** `app-template` releases omitted `seccompProfile: { type: RuntimeDefault }`, leaving container syscall filtering unconfigured.
-  - **Changes:** Added `seccompProfile: { type: RuntimeDefault }` under `defaultPodOptions.securityContext` across all 26 remaining `app-template` `HelmRelease`s. *(Namespace-level `pod-security.kubernetes.io/enforce` requires switching `k8tz` from `injectionStrategy: hostPath` to `initContainer` first and is intentionally left for later.)*
+  - **Why it matters:** `app-template` releases omitted `seccompProfile: { type: RuntimeDefault }`, `k8tz` injected `hostPath` volumes cluster-wide, and zero namespaces labelled `pod-security.kubernetes.io/*`.
+  - **Changes:**
+    - Added `seccompProfile: { type: RuntimeDefault }` under `defaultPodOptions.securityContext` across all 26 remaining `app-template` `HelmRelease`s.
+    - Switched `system/k8tz` from `injectionStrategy: hostPath` to its default `initContainer`.
+    - Added [`components/pss/restricted-audit`](./components/pss/restricted-audit/kustomization.yaml) (`audit: restricted`, `warn: restricted`) and attached it to 19 non-privileged namespaces so violations can be verified before flipping to `enforce: restricted`.
 
 ______________________________________________________________________
 

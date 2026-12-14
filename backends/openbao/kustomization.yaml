@@ -11,6 +11,7 @@ resources:
 components:
 - ../../components/helmrelease
 - ../../components/namespace
+- ../../components/pss/restricted-audit
 - ../../components/goldilocks
 - ../../components/kopiur/rolling
 - ../../components/kustomizeconfig

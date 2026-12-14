@@ -12,6 +12,7 @@ configMapGenerator:
 components:
 - ../../components/helmrelease
 - ../../components/namespace
+- ../../components/pss/restricted-audit
 - ../../components/kustomizeconfig
 - ../../components/netpol/isolate-ingress
 - ../../components/netpol/allow-envoy

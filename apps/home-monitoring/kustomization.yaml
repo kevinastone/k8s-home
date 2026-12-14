@@ -23,6 +23,7 @@ components:
 - ../../components/clickhouse-migrator
 - ../../components/helmrelease
 - ../../components/namespace
+- ../../components/pss/restricted-audit
 - ../../components/goldilocks
 - ../../components/kustomizeconfig
 - ../../components/netpol/isolate-ingress
