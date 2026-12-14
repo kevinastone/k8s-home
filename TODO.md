@@ -112,23 +112,6 @@ ______________________________________________________________________
   - **Changes:**
     - Enable MQTT authentication on `pgmqtt` (backed by OpenBao) and attach an Envoy `SecurityPolicy` + `BackendTrafficPolicy` rate limit to `vector-gateway`.
 
-- [ ] **Scope OpenBao `tf-runner` Roles by Domain & Tighten Secret RBAC**:
-
-  - **Why it matters:** A `tf-runner` ServiceAccount in `media` or `home-monitoring` currently has OpenBao permissions to read `internal/data/rustfs/root` (root S3 admin keys for all database backups) and `internal/data/clickhouse/provisioning`, plus wildcard Kubernetes RBAC over every `Secret` in its namespace (including `openbao-unseal-key` in `openbao`).
-  - **Current state:** [`backends/openbao/tofu/main.tf`](./backends/openbao/tofu/main.tf) binds a single `tf-runner` policy to `bound_service_account_namespaces = ["*"]`, and [`components/tf-runner/rbac.yaml`](./components/tf-runner/rbac.yaml) grants `verbs: ["*"]` on all `resources: ["secrets"]`.
-  - **Changes:**
-    - Split OpenBao Kubernetes auth roles and policies into domain-scoped roles (`tf-runner-s3` bound to `["clickhouse", "postgres", "rustfs"]`, `tf-runner-clickhouse` bound to `["grafana", "vector", "home-monitoring"]`, and `tf-runner-media` bound to `["media"]`).
-    - Scope `get`/`update`/`patch`/`delete` in [`components/tf-runner/rbac.yaml`](./components/tf-runner/rbac.yaml) via `resourceNames` to `tfstate-default-*` secrets where feasible (or move `media` `Terraform` runners out of the shared workload namespace).
-
-- [ ] **Tighten Envoy Gateway OIDC Cookie Scope, Wildcard CORS, Session Lifetimes & Public Routes**:
-
-  - **Why it matters:** Plaintext 1-year `IdToken-pid`/`BearerToken-pid`/`RefreshToken-pid` cookies scoped to `cookieDomain: k8s.kevinastone.com` are sent to unauthenticated `public-gateway` apps (including the `httpbox` request-echo service), and wildcard credentialed CORS lets XSS on any `*.k8s.kevinastone.com` app make authenticated cross-origin requests to admin UIs (`longhorn`, `argo`, `clickhouse-ui`).
-  - **Current state:**
-    - [`backends/envoy-gateway/security-policy.yaml`](./backends/envoy-gateway/security-policy.yaml) sets `cookieDomain: k8s.kevinastone.com`, `disableTokenEncryption: true`, `defaultRefreshTokenTTL: 8760h` (1 year, matching [`backends/pocket-id/instance.yaml`](./backends/pocket-id/instance.yaml)), and `cors.allowOrigins: ["https://*.k8s.kevinastone.com"]` with `allowCredentials: true`.
-    - [`apps/ws4kp/http-route.yaml`](./apps/ws4kp/http-route.yaml) (containing SOPS-encrypted home coordinates) and [`apps/httpbox/http-route.yaml`](./apps/httpbox/http-route.yaml) sit on unauthenticated `public-gateway`.
-  - **Changes:**
-    - Move `ws4kp` and `httpbox` onto `auth-gateway` (`components/auth/any`), isolate OIDC cookie scope (or host untrusted public apps outside the OIDC cookie domain), remove global wildcard credentialed CORS from `auth-gateway-policy`, reduce 1-year token TTLs to `720h` (30d), and add Envoy `BackendTrafficPolicy` rate limits / `ClientTrafficPolicy` TLS floors.
-
 - [ ] **Remove `10.96.0.0/12` ClusterIP Advertisement from Tailscale & Harden eBGP Peering**:
 
   - **Why it matters:** Advertising the `10.96.0.0/12` Service CIDR with `TS_USERSPACE: "true"` SNATs tailnet clients into the cluster network so they can hit internal `ClusterIP`s directly (bypassing Envoy Gateway OIDC); meanwhile, unauthenticated dynamic eBGP listen ranges without prefix filtering allow any host on `192.168.120.0/24` to inject routes into the upstream router.
