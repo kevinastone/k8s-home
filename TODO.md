@@ -63,7 +63,7 @@ ______________________________________________________________________
     - Convert `components/kopiur/_base/kustomization.yaml` to a strategic merge patch on `Namespace` metadata.
     - Set `destinationPath: s3://postgres/CHANGE_ME` in [`components/postgres/objectstore.yaml`](./components/postgres/objectstore.yaml) (matching [`components/rustfs-bucket/terraform.yaml`](./components/rustfs-bucket/terraform.yaml)) and stagger `media/postgres` backup timing.
 
-- [ ] **Fix CUE Dashboard Stat Tile Threshold Coloring & `#LayoutRows` Width Sentinel Bugs**:
+- [x] **Fix CUE Dashboard Stat Tile Threshold Coloring & `#LayoutRows` Width Sentinel Bugs**:
 
   - **Why it matters:** Alert count tiles on the Alerts Overview dashboard render permanently red/orange even when `0` alerts are firing, and `#LayoutRows` silently overwrites explicit `w: 12` / `h: 9` panel dimensions.
   - **Current state:**

@@ -21,10 +21,7 @@ import (
 			colorMode:   "background"
 		}
 		fieldConfig: defaults: {
-			color: {
-				mode:       "fixed"
-				fixedColor: T.color
-			}
+			color: mode: "thresholds"
 			thresholds: {
 				mode: "absolute"
 				steps: [

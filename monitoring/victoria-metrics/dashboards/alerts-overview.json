@@ -62,28 +62,26 @@
     ],
     "panels": [
         {
-            "type": "stat",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "mappings": [],
                     "color": {
-                        "mode": "fixed",
-                        "fixedColor": "red"
+                        "mode": "thresholds"
                     },
+                    "mappings": [],
                     "thresholds": {
                         "mode": "absolute",
                         "steps": [
                             {
-                                "color": "green",
-                                "value": null
+                                "value": null,
+                                "color": "green"
                             },
                             {
-                                "color": "red",
-                                "value": 1
+                                "value": 1,
+                                "color": "red"
                             }
                         ]
                     }
@@ -121,31 +119,30 @@
                     "instant": true
                 }
             ],
-            "title": "Critical Alerts"
+            "title": "Critical Alerts",
+            "type": "stat"
         },
         {
-            "type": "stat",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "mappings": [],
                     "color": {
-                        "mode": "fixed",
-                        "fixedColor": "orange"
+                        "mode": "thresholds"
                     },
+                    "mappings": [],
                     "thresholds": {
                         "mode": "absolute",
                         "steps": [
                             {
-                                "color": "green",
-                                "value": null
+                                "value": null,
+                                "color": "green"
                             },
                             {
-                                "color": "orange",
-                                "value": 1
+                                "value": 1,
+                                "color": "orange"
                             }
                         ]
                     }
@@ -183,34 +180,34 @@
                     "instant": true
                 }
             ],
-            "title": "Warning Alerts"
+            "title": "Warning Alerts",
+            "type": "stat"
         },
         {
-            "type": "stat",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "mappings": [],
                     "color": {
                         "mode": "thresholds"
                     },
+                    "mappings": [],
                     "thresholds": {
                         "mode": "absolute",
                         "steps": [
                             {
-                                "color": "green",
-                                "value": null
+                                "value": null,
+                                "color": "green"
                             },
                             {
-                                "color": "semi-dark-yellow",
-                                "value": 1
+                                "value": 1,
+                                "color": "semi-dark-yellow"
                             },
                             {
-                                "color": "red",
-                                "value": 5
+                                "value": 5,
+                                "color": "red"
                             }
                         ]
                     }
@@ -248,31 +245,30 @@
                     "instant": true
                 }
             ],
-            "title": "Total Firing Alerts"
+            "title": "Total Firing Alerts",
+            "type": "stat"
         },
         {
-            "type": "stat",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
             "fieldConfig": {
                 "defaults": {
-                    "mappings": [],
                     "color": {
-                        "mode": "fixed",
-                        "fixedColor": "yellow"
+                        "mode": "thresholds"
                     },
+                    "mappings": [],
                     "thresholds": {
                         "mode": "absolute",
                         "steps": [
                             {
-                                "color": "green",
-                                "value": null
+                                "value": null,
+                                "color": "green"
                             },
                             {
-                                "color": "yellow",
-                                "value": 1
+                                "value": 1,
+                                "color": "yellow"
                             }
                         ]
                     }
@@ -310,10 +306,10 @@
                     "instant": true
                 }
             ],
-            "title": "Pending Alerts"
+            "title": "Pending Alerts",
+            "type": "stat"
         },
         {
-            "type": "alertlist",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
@@ -339,10 +335,10 @@
                     "recovering": false
                 }
             },
-            "title": "Active & Firing Alerts"
+            "title": "Active & Firing Alerts",
+            "type": "alertlist"
         },
         {
-            "type": "state-timeline",
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
@@ -361,14 +357,14 @@
                             "type": "value",
                             "options": {
                                 "0": {
+                                    "text": "Inactive",
                                     "color": "green",
-                                    "index": 0,
-                                    "text": "Inactive"
+                                    "index": 0
                                 },
                                 "1": {
+                                    "text": "Firing",
                                     "color": "red",
-                                    "index": 1,
-                                    "text": "Firing"
+                                    "index": 1
                                 }
                             }
                         }
@@ -404,7 +400,8 @@
                     "instant": false
                 }
             ],
-            "title": "Alert Timeline (Last 24 Hours)"
+            "title": "Alert Timeline (Last 24 Hours)",
+            "type": "state-timeline"
         }
     ]
 }

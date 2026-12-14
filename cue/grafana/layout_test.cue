@@ -83,6 +83,24 @@ _testLayoutRows: {
 		]
 		assert: input.out & expected
 	}
+
+	// Test 6: Explicit #Span {w: 12, h: 9} overrides upstream panel defaults cleanly
+	testExplicitSentinelOverrides: {
+		input: #LayoutRows & {
+			defaultHeight: 6
+			rows: [[
+				#StatPanel & {gridPos: w: 6},
+				#Span & {panel: #TimeSeriesPanel, w: 12, h: 9},
+				#StatPanel & {gridPos: w: 6},
+			]]
+		}
+		expected: [
+			{gridPos: {h: 6, w: 6, x: 0, y: 0}},
+			{gridPos: {h: 9, w: 12, x: 6, y: 0}},
+			{gridPos: {h: 6, w: 6, x: 18, y: 0}},
+		]
+		assert: input.out & expected
+	}
 }
 
 // Tests for #LayoutColumns
@@ -123,6 +141,31 @@ _testRowSection: {
 			{gridPos: {h: 9, w: 12, x: 12, y: 1}},
 			// Row 2: single panel auto-width (w: 24) at y: 10
 			{gridPos: {h: 7, w: 24, x: 0, y: 10}},
+		]
+		assert: input.out & expected
+	}
+
+	testRowSectionExplicitWidth12: {
+		input: #LayoutSections & {
+			sections: [
+				#RowSection & {
+					title:         "Power Health"
+					defaultHeight: 6
+					rows: [[
+						#GaugePanel & {gridPos: w: 4},
+						#Span & {panel: #TimeSeriesPanel, w: 12},
+						#GaugePanel & {gridPos: w: 4},
+						#GaugePanel & {gridPos: w: 4},
+					]]
+				},
+			]
+		}
+		expected: [
+			{type: "row", title: "Power Health", gridPos: {h: 1, w: 24, x: 0, y: 0}},
+			{gridPos: {h: 6, w: 4, x: 0, y: 1}},
+			{gridPos: {h: 6, w: 12, x: 4, y: 1}},
+			{gridPos: {h: 6, w: 4, x: 16, y: 1}},
+			{gridPos: {h: 6, w: 4, x: 20, y: 1}},
 		]
 		assert: input.out & expected
 	}
