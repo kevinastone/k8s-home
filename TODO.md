@@ -6,7 +6,7 @@ ______________________________________________________________________
 
 ## 1. Quick Wins & Active Bugs
 
-- [ ] **Fix Broken Prometheus Alert Expressions (`CNPGClusterDown`, `VectorDown`, `VectorDiscardedEvents`)**:
+- [x] **Fix Broken Prometheus Alert Expressions (`CNPGClusterDown`, `VectorDown`, `VectorDiscardedEvents`)**:
 
   - **Why it matters:** Single-cluster Postgres outages never page, `vector-aggregator` / `home-monitoring-vector` crashes go undetected, and intentional VRL `abort` drops trigger false-positive alerts.
   - **Current state:**
@@ -16,7 +16,7 @@ ______________________________________________________________________
     - Group `CNPGClusterDown` and `CNPGReplicationLag` by `(namespace, cluster)` and include scrape down checks (`or max by (namespace, job) (up{job=~".*/postgres"}) == 0`).
     - Check `up` presence for `vector`, `vector-aggregator`, and `home-monitoring-vector`, and filter `vector_component_discarded_events_total{intentional="false"}`.
 
-- [ ] **Expose Flux `ArtifactGenerator` & `ExternalArtifact` Metrics to `kube-state-metrics`**:
+- [x] **Expose Flux `ArtifactGenerator` & `ExternalArtifact` Metrics to `kube-state-metrics`**:
 
   - **Why it matters:** Every top-level layer (`crds`, `operators`, `system`, `monitoring`, `backends`, `media`, `apps`) reconciles from `ExternalArtifact`s, yet failures in `ArtifactGenerator` or `ExternalArtifact` are completely invisible to alerting.
   - **Current state:** `FluxReconciliationFailure` in [`monitoring/fluxcd/prometheus-rule.yaml`](./monitoring/fluxcd/prometheus-rule.yaml) matches `customresource_group=~".*\\.(toolkit|extensions)\\.fluxcd\\.io"`, but `kube-state-metrics` in [`monitoring/victoria-metrics/helmrelease.yaml`](./monitoring/victoria-metrics/helmrelease.yaml) omits `source.extensions.fluxcd.io` (`artifactgenerators`, `externalartifacts`) from both `rbac.extraRules` and `customResourceState.config.spec.resources` (while watching unused `Bucket` and `ImageUpdateAutomation` CRDs).

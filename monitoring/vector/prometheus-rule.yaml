@@ -10,12 +10,28 @@ spec:
     rules:
     - alert: VectorDown
       annotations:
-        summary: "Vector metrics target is down"
-        description: "No Vector pods are currently being scraped by VictoriaMetrics."
-      expr: absent(up{job="vector"} == 1)
+        summary: "Vector agent metrics target is down"
+        description: "No Vector agent DaemonSet pods are currently being scraped by VictoriaMetrics."
+      expr: absent(up{namespace="vector", pod=~"vector-[a-z0-9]{5}"} == 1)
       for: 5m
       labels:
         severity: critical
+    - alert: VectorAggregatorDown
+      annotations:
+        summary: "Vector aggregator metrics target is down"
+        description: "No vector-aggregator pods are currently being scraped by VictoriaMetrics."
+      expr: absent(up{namespace="vector", pod=~"vector-aggregator-.*"} == 1)
+      for: 5m
+      labels:
+        severity: critical
+    - alert: HomeMonitoringVectorDown
+      annotations:
+        summary: "Home-monitoring Vector metrics target is down"
+        description: "No home-monitoring-vector pods are currently being scraped by VictoriaMetrics."
+      expr: absent(up{namespace="home-monitoring", pod=~"home-monitoring-vector-.*"} == 1)
+      for: 5m
+      labels:
+        severity: warning
     - alert: VectorComponentErrors
       annotations:
         summary: "Vector component is reporting errors"
@@ -27,8 +43,8 @@ spec:
     - alert: VectorDiscardedEvents
       annotations:
         summary: "Vector is discarding events"
-        description: "Vector pod {{ $labels.namespace }}/{{ $labels.pod }} component {{ $labels.component_id }} is discarding events ({{ $value | humanize }}/s)."
-      expr: sum by (namespace, pod, component_id) (rate(vector_component_discarded_events_total[5m])) > 0
+        description: "Vector pod {{ $labels.namespace }}/{{ $labels.pod }} component {{ $labels.component_id }} is unintentionally discarding events ({{ $value | humanize }}/s)."
+      expr: sum by (namespace, pod, component_id) (rate(vector_component_discarded_events_total{intentional="false"}[5m])) > 0
       for: 5m
       labels:
         severity: warning

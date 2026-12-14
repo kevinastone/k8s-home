@@ -11,15 +11,16 @@ spec:
     - alert: CNPGClusterDown
       annotations:
         summary: "PostgreSQL cluster is down"
-        description: "All instances in PostgreSQL cluster {{ $labels.cluster }} are unreachable."
-      expr: sum by (cluster) (cnpg_collector_up) == 0
+        description: "All instances in PostgreSQL cluster {{ $labels.namespace }}/{{ $labels.cluster }} are unreachable."
+      expr: >-
+        sum by (namespace, cluster) (cnpg_collector_up) == 0 or max by (namespace, cluster) (label_replace(up{job=~".*/postgres"}, "cluster", "$1", "job", ".*/(.*)")) == 0
       for: 2m
       labels:
         severity: critical
     - alert: CNPGInstanceDown
       annotations:
         summary: "PostgreSQL instance down"
-        description: "PostgreSQL instance {{ $labels.pod }} in cluster {{ $labels.cluster }} is down."
+        description: "PostgreSQL instance {{ $labels.namespace }}/{{ $labels.pod }} in cluster {{ $labels.cluster }} is down."
       expr: cnpg_collector_up == 0
       for: 5m
       labels:
@@ -51,8 +52,8 @@ spec:
     - alert: CNPGReplicationLag
       annotations:
         summary: "PostgreSQL replication lag high"
-        description: "Standby replica in cluster {{ $labels.cluster }} is lagging behind primary by {{ $value }}s."
-      expr: cnpg_pg_replication_lag > 30
+        description: "Standby replica {{ $labels.namespace }}/{{ $labels.pod }} in cluster {{ $labels.cluster }} is lagging behind primary by {{ $value }}s."
+      expr: max by (namespace, cluster, pod) (cnpg_pg_replication_lag) > 30
       for: 5m
       labels:
         severity: warning

@@ -198,17 +198,21 @@ spec:
         extraRules:
         - apiGroups:
           - source.toolkit.fluxcd.io
+          - source.extensions.fluxcd.io
           - kustomize.toolkit.fluxcd.io
           - helm.toolkit.fluxcd.io
           - notification.toolkit.fluxcd.io
           - image.toolkit.fluxcd.io
           - infra.contrib.fluxcd.io
+          - fluxcd.controlplane.io
           resources:
           - gitrepositories
           - buckets
           - helmrepositories
           - helmcharts
           - ocirepositories
+          - artifactgenerators
+          - externalartifacts
           - kustomizations
           - helmreleases
           - alerts
@@ -218,6 +222,7 @@ spec:
           - imagepolicies
           - imageupdateautomations
           - terraforms
+          - fluxinstances
           verbs: ["list", "watch"]
       customResourceState:
         enabled: true
@@ -481,3 +486,54 @@ spec:
                   exported_namespace: [metadata, namespace]
                   ready: [status, conditions, "[type=Ready]", status]
                   suspended: [spec, suspend]
+            - groupVersionKind:
+                group: source.extensions.fluxcd.io
+                version: v1beta1
+                kind: ArtifactGenerator
+              metricNamePrefix: gotk
+              metrics:
+              - name: "resource_info"
+                help: "The current state of a Flux ArtifactGenerator resource."
+                each:
+                  type: Info
+                  info:
+                    labelsFromPath:
+                      name: [metadata, name]
+                labelsFromPath:
+                  exported_namespace: [metadata, namespace]
+                  ready: [status, conditions, "[type=Ready]", status]
+                  suspended: [spec, suspend]
+            - groupVersionKind:
+                group: source.extensions.fluxcd.io
+                version: v1beta1
+                kind: ExternalArtifact
+              metricNamePrefix: gotk
+              metrics:
+              - name: "resource_info"
+                help: "The current state of a Flux ExternalArtifact resource."
+                each:
+                  type: Info
+                  info:
+                    labelsFromPath:
+                      name: [metadata, name]
+                labelsFromPath:
+                  exported_namespace: [metadata, namespace]
+                  ready: [status, conditions, "[type=Ready]", status]
+                  revision: [status, artifact, revision]
+            - groupVersionKind:
+                group: fluxcd.controlplane.io
+                version: v1
+                kind: FluxInstance
+              metricNamePrefix: gotk
+              metrics:
+              - name: "resource_info"
+                help: "The current state of a FluxInstance resource."
+                each:
+                  type: Info
+                  info:
+                    labelsFromPath:
+                      name: [metadata, name]
+                labelsFromPath:
+                  exported_namespace: [metadata, namespace]
+                  ready: [status, conditions, "[type=Ready]", status]
+                  revision: [status, lastAppliedRevision]
