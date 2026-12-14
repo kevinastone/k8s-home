@@ -8,5 +8,6 @@ resources:
 - image-catalog.yaml
 components:
 - ../../components/helmrelease
+- ../../components/helmrelease/wait
 - ../../components/namespace
 - ../../components/goldilocks

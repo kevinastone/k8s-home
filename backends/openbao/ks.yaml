@@ -13,6 +13,7 @@ spec:
   - name: system-kopiur
   - name: system-longhorn
   path: "./backends/openbao"
+  timeout: 5m
   wait: true
   healthCheckExprs:
   - apiVersion: external-secrets.io/v1

@@ -15,6 +15,7 @@ spec:
   - name: system-external-secrets
   - name: system-openebs
   path: "./backends/pocket-id"
+  timeout: 5m
   wait: true
   healthCheckExprs:
   - apiVersion: pocketid.internal/v1alpha1

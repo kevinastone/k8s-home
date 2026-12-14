@@ -14,6 +14,7 @@ configMapGenerator:
   - dashboards/cert-manager.json
 components:
 - ../../components/helmrelease
+- ../../components/helmrelease/wait
 - ../../components/namespace
 - ../../components/goldilocks
 patches:
