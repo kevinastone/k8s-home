@@ -127,7 +127,7 @@ ______________________________________________________________________
   - **Changes:**
     - Added `seccompProfile: { type: RuntimeDefault }` under `defaultPodOptions.securityContext` across all 26 remaining `app-template` `HelmRelease`s.
     - Switched `system/k8tz` from `injectionStrategy: hostPath` to its default `initContainer`.
-    - Added [`components/pss/restricted`](./components/pss/restricted/kustomization.yaml) (`enforce: restricted`) on 16 compliant namespaces (`openbao`, `one-password`, `clickhouse`, `rustfs`, `cloudflared`, `envoy`, `pocket-id`, `mqtt`, `peek`, `dns`, `homepage`, `httpbox`, `weather`, `isponsorblocktv`, `peanut`, `home-monitoring`) and [`components/pss/baseline`](./components/pss/baseline/kustomization.yaml) (`enforce: baseline`, `audit`/`warn: restricted`) on the remaining 3 non-privileged namespaces (`super-sudoku`, `changedetection`, `dao-2048`).
+    - Added [`components/pss/restricted`](./components/pss/restricted/kustomization.yaml) (`enforce: restricted`) on 15 compliant namespaces (`openbao`, `one-password`, `clickhouse`, `rustfs`, `cloudflared`, `envoy`, `pocket-id`, `mqtt`, `peek`, `dns`, `homepage`, `httpbox`, `isponsorblocktv`, `peanut`, `home-monitoring`) and [`components/pss/baseline`](./components/pss/baseline/kustomization.yaml) (`enforce: baseline`, `audit`/`warn: restricted`) on the remaining 4 non-privileged namespaces (`super-sudoku`, `changedetection`, `dao-2048`, `weather`).
 
 ______________________________________________________________________
 
