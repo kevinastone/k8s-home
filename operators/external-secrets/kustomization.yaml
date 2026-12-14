@@ -8,4 +8,5 @@ components:
 - ../../components/helmrelease
 - ../../components/helmrelease/wait
 - ../../components/namespace
+- ../../components/pss/restricted
 - ../../components/goldilocks
