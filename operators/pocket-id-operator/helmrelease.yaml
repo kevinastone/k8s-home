@@ -11,7 +11,7 @@ spec:
       interval: 12h
       url: oci://ghcr.io/aclerici38/charts/pocket-id-operator
       ref:
-        tag: 1.0.1
+        tag: 1.1.0
   install:
     crds: CreateReplace
   upgrade:
