@@ -47,3 +47,6 @@ spec:
       defaultReplicaCount: "2"
       replicaAutoBalance: best-effort
       removeSnapshotsDuringFilesystemTrim: true
+      concurrentAutomaticEngineUpgradePerNodeLimit: "1"
+      nodeDownPodDeletionPolicy: delete-both-statefulset-and-deployment-pod
+      orphanResourceAutoDeletion: "replica-data"

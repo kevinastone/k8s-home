@@ -204,24 +204,10 @@ ______________________________________________________________________
   - **Why it matters:** Kopiur PVC snapshots of ClickHouse's `/data` (`s3_cold` metadata pointers) at `02:00` are inherently out of sync with `rustfs-backup`'s `06:00` `rclone sync`, producing unrecoverable `NO_SUCH_KEY` restores.
   - **Changes:** Removed `components/kopiur/rolling` and the Kopiur backup label from [`backends/clickhouse/`](./backends/clickhouse/) and updated [`backends/rustfs/BACKUP.md`](./backends/rustfs/BACKUP.md). Kept `components/kopiur/rolling` on OpenBao (only latest state is needed for rotating internal secrets).
 
-- [ ] **Expand Kopiur Backup Coverage to Unprotected Stateful PVCs (`changedetection`, `qbittorrent`, `sabnzbd`)**:
+- [x] **Automate Longhorn Maintenance & Node-Down Pod Recovery**:
 
-  - **Why it matters:** Losing the Longhorn volume for `changedetection` permanently loses all configured watch definitions and snapshot history, and `qbittorrent`/`sabnzbd` lose active torrent fastresume/queue state.
-  - **Current state:** Only `zigbee2mqtt`, `openbao`, and `clickhouse` enable `components/kopiur`; [`apps/changedetection/helmrelease.yaml`](./apps/changedetection/helmrelease.yaml) (`/datastore`), [`media/qbittorrent/helmrelease.yaml`](./media/qbittorrent/helmrelease.yaml), and [`media/sabnzbd/helmrelease.yaml`](./media/sabnzbd/helmrelease.yaml) have no Kopiur backup labels (and `qbittorrent`/`sabnzbd` omit `longhorn-retain`).
-  - **Changes:**
-    - Enable `components/kopiur` + `kopiur.home-operations.com/backup: "true"` on `changedetection`, and enable `components/kopiur/rolling` + `longhorn-retain` on `qbittorrent` and `sabnzbd` `config` PVCs.
-
-- [ ] **Increase CNPG `walStorage`, Automate Longhorn Maintenance & Route In-Cluster S3 Directly**:
-
-  - **Why it matters:** A `256Mi` WAL volume (~225Mi usable ext4) fills and PANICs Postgres during brief S3 hiccups; Longhorn requires manual UI engine upgrades and leaves StatefulSet pods stuck `Terminating` on dead nodes; and hairpinning S3 traffic through `https://s3.k8s.kevinastone.com` couples database WAL/tiering health to external DNS, BGP VIPs, Envoy, and Let's Encrypt.
-  - **Current state:**
-    - [`components/postgres/cluster.yaml`](./components/postgres/cluster.yaml) sets `walStorage.size: 256Mi` on thin-provisioned `openebs-rawfile`.
-    - [`system/longhorn/helmrelease.yaml`](./system/longhorn/helmrelease.yaml) leaves `concurrentAutomaticEngineUpgradePerNodeLimit` (`0`) and `nodeDownPodDeletionPolicy` (`do-nothing`) unset.
-    - [`components/postgres/objectstore.yaml`](./components/postgres/objectstore.yaml), [`backends/clickhouse/config/config.yaml`](./backends/clickhouse/config/config.yaml), and [`backends/rustfs/backup/helmrelease.yaml`](./backends/rustfs/backup/helmrelease.yaml) connect via `https://s3.k8s.kevinastone.com`, while [`backends/cert-manager/internal-ca-bundle.yaml`](./backends/cert-manager/internal-ca-bundle.yaml) distributes a 1-year root CA to every namespace with zero consumers.
-  - **Changes:**
-    - Raise CNPG `walStorage.size` to `1Gi`–`2Gi`.
-    - Set `concurrentAutomaticEngineUpgradePerNodeLimit: "1"`, `nodeDownPodDeletionPolicy: delete-both-statefulset-and-deployment-pod`, and `orphanResourceAutoDeletion: "replica-data"` in `system/longhorn/helmrelease.yaml`.
-    - Point in-cluster S3 consumers directly to `http://rustfs-main.rustfs.svc.cluster.local:9000` (or internal-CA TLS), scope `Bundle/internal-ca` with `target.namespaceSelector`, extend root CA `duration` to `87600h`, and set `spec.acme.email` on `ClusterIssuer/letsencrypt`.
+  - **Why it matters:** Longhorn required manual UI engine upgrades and left StatefulSet pods stuck `Terminating` on dead nodes.
+  - **Changes:** Set `concurrentAutomaticEngineUpgradePerNodeLimit: "1"`, `nodeDownPodDeletionPolicy: delete-both-statefulset-and-deployment-pod`, and `orphanResourceAutoDeletion: "replica-data"` in [`system/longhorn/helmrelease.yaml`](./system/longhorn/helmrelease.yaml).
 
 ______________________________________________________________________
 
