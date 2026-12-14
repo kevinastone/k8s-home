@@ -16,6 +16,10 @@ spec:
     replicaCount: 2
     namespace: null
     timezone: America/Los_Angeles
+    webhook:
+      ignoredNamespaces:
+      - kube-system
+      - kopiur-system
     topologySpreadConstraints:
     - maxSkew: 1
       topologyKey: kubernetes.io/hostname
