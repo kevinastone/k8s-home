@@ -23,11 +23,6 @@ spec:
       enableHA: true
       deployment:
         replicas: 2
-        containerSecurityContext:
-          allowPrivilegeEscalation: false
-          capabilities:
-            drop:
-            - ALL
       readOnlyRootFileSystem: true
       podMonitor:
         enabled: true

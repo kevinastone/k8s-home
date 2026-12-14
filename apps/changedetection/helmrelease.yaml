@@ -39,11 +39,6 @@ spec:
                 spec:
                   periodSeconds: 2
                   failureThreshold: 30
-            securityContext: &securityContext
-              allowPrivilegeEscalation: false
-              capabilities:
-                drop:
-                - ALL
             resources:
               requests:
                 cpu: 100m
@@ -65,7 +60,6 @@ spec:
               ca_bundle = pathlib.Path(certifi.where()).read_bytes()
               trawl_ca = urllib.request.urlopen("http://127.0.0.1:8191/proxy-ca.crt", timeout=30).read()
               pathlib.Path("/certs/ca-bundle.pem").write_bytes(ca_bundle + b"\n" + trawl_ca)
-            securityContext: *securityContext
         containers:
           app:
             image:
@@ -87,7 +81,6 @@ spec:
                 enabled: true
                 type: HTTP
               readiness: *probes
-            securityContext: *securityContext
             resources:
               requests:
                 cpu: 25m
@@ -138,10 +131,7 @@ spec:
               readOnly: true
     defaultPodOptions:
       securityContext:
-        runAsNonRoot: true
         runAsUser: 1000
         runAsGroup: 1000
         fsGroup: 1000
         fsGroupChangePolicy: OnRootMismatch
-        seccompProfile:
-          type: RuntimeDefault

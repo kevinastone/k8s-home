@@ -16,18 +16,6 @@ spec:
   - patchType: ApplyConfiguration
     applyConfiguration:
       expression: |
-        !has(object.spec.securityContext) || !has(object.spec.securityContext.runAsNonRoot) ?
-          Object{
-            spec: Object.spec{
-              securityContext: Object.spec.securityContext{
-                runAsNonRoot: true
-              }
-            }
-          } :
-          Object{}
-  - patchType: ApplyConfiguration
-    applyConfiguration:
-      expression: |
         !has(object.spec.securityContext) || !has(object.spec.securityContext.seccompProfile) ?
           Object{
             spec: Object.spec{
@@ -36,6 +24,43 @@ spec:
                   type: "RuntimeDefault"
                 }
               }
+            }
+          } :
+          Object{}
+  - patchType: ApplyConfiguration
+    applyConfiguration:
+      expression: |
+        Object{
+          spec: Object.spec{
+            securityContext: Object.spec.securityContext{
+              runAsNonRoot: has(object.spec.securityContext) && has(object.spec.securityContext.runAsNonRoot) ? object.spec.securityContext.runAsNonRoot : true
+            },
+            containers: object.spec.containers.map(c, Object.spec.containers{
+              name: c.name,
+              securityContext: Object.spec.containers.securityContext{
+                allowPrivilegeEscalation: has(c.securityContext) && has(c.securityContext.allowPrivilegeEscalation) ? c.securityContext.allowPrivilegeEscalation : false,
+                capabilities: Object.spec.containers.securityContext.capabilities{
+                  drop: has(c.securityContext) && has(c.securityContext.capabilities) && has(c.securityContext.capabilities.drop) ? c.securityContext.capabilities.drop : ["ALL"]
+                }
+              }
+            })
+          }
+        }
+  - patchType: ApplyConfiguration
+    applyConfiguration:
+      expression: |
+        has(object.spec.initContainers) ?
+          Object{
+            spec: Object.spec{
+              initContainers: object.spec.initContainers.map(c, Object.spec.initContainers{
+                name: c.name,
+                securityContext: Object.spec.initContainers.securityContext{
+                  allowPrivilegeEscalation: has(c.securityContext) && has(c.securityContext.allowPrivilegeEscalation) ? c.securityContext.allowPrivilegeEscalation : false,
+                  capabilities: Object.spec.initContainers.securityContext.capabilities{
+                    drop: has(c.securityContext) && has(c.securityContext.capabilities) && has(c.securityContext.capabilities.drop) ? c.securityContext.capabilities.drop : ["ALL"]
+                  }
+                }
+              })
             }
           } :
           Object{}

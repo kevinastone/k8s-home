@@ -70,10 +70,6 @@ spec:
       install: true
       full: false
     controller:
-      podSecurityContext:
-        runAsNonRoot: true
-        seccompProfile:
-          type: RuntimeDefault
       deploymentAnnotations:
         reloader.stakater.com/auto: "true"
       metricsConfig:
@@ -82,9 +78,5 @@ spec:
         enabled: true
     server:
       enabled: true
-      podSecurityContext:
-        runAsNonRoot: true
-        seccompProfile:
-          type: RuntimeDefault
       authModes:
       - server
