@@ -4,6 +4,7 @@ kind: Kustomization
 namespace: tailscale
 resources:
 - connector.yaml
+- poddisruptionbudget.yaml
 - proxyclass.yaml
 configMapGenerator:
 - name: tailscale-dashboard

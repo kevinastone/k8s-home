@@ -17,6 +17,18 @@ spec:
     crds:
       install: false
     replicaCount: 2
+    podDisruptionBudget:
+      enabled: true
+      minAvailable: 1
+    topologySpreadConstraints:
+    - maxSkew: 1
+      topologyKey: kubernetes.io/hostname
+      whenUnsatisfiable: ScheduleAnyway
+      labelSelector:
+        matchLabels:
+          app.kubernetes.io/name: pgmqtt
+          app.kubernetes.io/instance: pgmqtt
+          app.kubernetes.io/component: broker
     database:
       existingSecret: postgres-app
       existingSecretKey: uri

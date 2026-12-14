@@ -7,6 +7,18 @@ spec:
   uiConfigDisabled: true
   analyticsDisabled: true
   replicas: 2
+  podDisruptionBudget:
+    enabled: true
+  podTemplate:
+    spec:
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: pocket-id
+            app.kubernetes.io/instance: pocket-id
   fileBackend: database
   ui:
     appName: Homelab

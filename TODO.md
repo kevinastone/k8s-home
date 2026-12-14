@@ -220,13 +220,10 @@ ______________________________________________________________________
     - Added `PrometheusRule` alerts for OpenBao (`OpenBaoDown`, `OpenBaoSealed`), Pocket ID (`PocketIDDown`, `PocketIDDegraded`, `PocketIDHigh5xxRate`), Envoy Gateway (`EnvoyProxyNotLive`, `EnvoyUpstream5xxRate`), Argo (`ArgoWorkflowControllerDown`, `ArgoEventsControllerDown`, `ArgoWorkflowFailed`), ClickHouse (`ClickHouseHotDiskLow`, `ClickHouseHotDiskCritical`, `ClickHouseBrokenDisks`, `ClickHouseTooManyParts`), `rustfs-backup` (`RustFSBackupStale`, `RustFSBackupFailed`), Blackbox (`BlackboxProbeFailed`), Cloudflared (`CloudflaredDown`, `CloudflaredNoHAConnections`), and Cilium BGP (`CiliumBGPSessionDown`).
     - Re-enabled `serviceMonitor.enabled: true` on `victoria-metrics-operator` and enabled `prometheus.service` + `prometheus.monitor` on `k8s-gateway`.
 
-- [ ] **Add `PodDisruptionBudget`s, Anti-Affinity, Operator HA & Tune Descheduler Thresholds**:
+- [x] **Add `PodDisruptionBudget`s & Hostname Spread to Multi-Replica Tier-0 Workloads**:
 
-  - **Why it matters:** Descheduler's ±8% utilization band and `evictLocalStoragePods: true` aggressively evict pods while almost no workloads define PDBs or anti-affinity, allowing single drains or evictions to drop ingress (`envoy-proxy`), S3 quorum (`rustfs`), SSO (`pocket-id`), or webhook admission (`k8tz`).
-  - **Current state:** [`system/descheduler/helmrelease.yaml`](./system/descheduler/helmrelease.yaml) uses `thresholds`/`targetThresholds` of `8` with `evictLocalStoragePods: true` (and misplaces `reloader.stakater.com/auto` under `podAnnotations`), while only `k8s-gateway` has an active PDB. `envoy-proxy`, `pocket-id`, and `pgmqtt` lack anti-affinity and PDBs; `rustfs` and `tailscale` lack PDBs; and `cloudnative-pg`, `external-secrets`, `k8tz`, `onepassword-connect`, and `cloudflared` run single replicas.
-  - **Changes:**
-    - Widen Descheduler deviation bands (`15`–`20`), set `evictLocalStoragePods: false`, and move the Reloader annotation to controller metadata.
-    - Add PDBs (`minAvailable: 1`, `minAvailable: 2` for `rustfs`) and hostname `topologySpreadConstraints` to `envoy-proxy`, `rustfs`, `pocket-id`, `pgmqtt`, and `tailscale`, and scale stateless tier-0 controllers (`cloudnative-pg`, `k8tz`, `onepassword-connect`, `cloudflared`) to 2 replicas.
+  - **Why it matters:** Without PDBs and hostname spread constraints, voluntary disruptions or scheduling collisions can drop ingress (`envoy-proxy`), S3 quorum (`rustfs`), SSO (`pocket-id`), MQTT (`pgmqtt`), or VPN (`tailscale`).
+  - **Changes:** Added PDBs (`minAvailable: 1`, `minAvailable: 2` for `rustfs`) and hostname `topologySpreadConstraints` (`ScheduleAnyway`) to `envoy-proxy`, `rustfs`, `pocket-id`, `pgmqtt`, and `tailscale`. Kept Descheduler thresholds and single-replica operators unchanged.
 
 - [ ] **Fix 14 GiB of Unintended Memory Reservations & Standardize Resource Requests / `goldilocks`**:
 

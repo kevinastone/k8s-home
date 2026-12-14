@@ -12,5 +12,18 @@ spec:
     kubernetes:
       envoyDeployment:
         replicas: 2
+        pod:
+          topologySpreadConstraints:
+          - maxSkew: 1
+            topologyKey: kubernetes.io/hostname
+            whenUnsatisfiable: ScheduleAnyway
+            labelSelector:
+              matchLabels:
+                app.kubernetes.io/name: envoy
+            matchLabelKeys:
+            - gateway.envoyproxy.io/owning-gateway-name
+            - gateway.envoyproxy.io/owning-gateway-namespace
+      envoyPDB:
+        minAvailable: 1
       envoyService:
         externalTrafficPolicy: Cluster
