@@ -36,3 +36,7 @@ spec:
         existingClaim: media-incoming
         globalMounts:
         - path: /media
+    defaultPodOptions:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault

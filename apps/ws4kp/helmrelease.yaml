@@ -36,3 +36,7 @@ spec:
         ports:
           http:
             port: 8080
+    defaultPodOptions:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault

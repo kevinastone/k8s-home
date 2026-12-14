@@ -129,3 +129,7 @@ spec:
             app:
             - path: /certs
               readOnly: true
+    defaultPodOptions:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault

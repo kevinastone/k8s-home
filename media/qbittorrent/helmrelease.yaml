@@ -214,3 +214,7 @@ spec:
           main:
             app:
             - path: /media
+    defaultPodOptions:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault

@@ -101,6 +101,8 @@ spec:
     defaultPodOptions:
       automountServiceAccountToken: true
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         runAsNonRoot: true
         runAsUser: 100
         runAsGroup: 1000

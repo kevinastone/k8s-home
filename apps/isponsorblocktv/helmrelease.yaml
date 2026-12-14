@@ -28,3 +28,7 @@ spec:
         globalMounts:
         - path: /app/data/config.json
           subPath: config.json
+    defaultPodOptions:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault

@@ -120,6 +120,8 @@ spec:
     defaultPodOptions:
       automountServiceAccountToken: false
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         runAsNonRoot: true
         # rustfs requires the user to be in the group 10001
         runAsUser: 10001

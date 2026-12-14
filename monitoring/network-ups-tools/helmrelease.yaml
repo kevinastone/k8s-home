@@ -124,3 +124,7 @@ spec:
             - path: /etc/nut/upsd.users
               subPath: upsd.users
               readOnly: true
+    defaultPodOptions:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault

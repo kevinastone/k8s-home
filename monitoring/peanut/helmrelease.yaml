@@ -46,3 +46,7 @@ spec:
         globalMounts:
         - path: /config/settings.yml
           subPath: settings.yml
+    defaultPodOptions:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault

@@ -87,6 +87,8 @@ spec:
                 memory: 2Gi
     defaultPodOptions:
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         runAsNonRoot: true
         runAsUser: 1000
         runAsGroup: 100

@@ -34,6 +34,9 @@ spec:
                 drop:
                 - ALL
     defaultPodOptions:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       priorityClassName: system-node-critical
     persistence:
       config:
