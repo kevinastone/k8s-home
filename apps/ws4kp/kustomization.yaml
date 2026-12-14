@@ -13,6 +13,7 @@ components:
 - ../../components/kustomizeconfig
 - ../../components/netpol/isolate-ingress
 - ../../components/netpol/allow-envoy
+- ../../components/netpol/deny-lan-egress
 secretGenerator:
 - name: ws4kp-secrets
   files:

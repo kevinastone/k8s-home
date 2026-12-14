@@ -12,3 +12,4 @@ components:
 - ../../components/goldilocks
 - ../../components/netpol/isolate-ingress
 - ../../components/netpol/allow-envoy
+- ../../components/netpol/deny-lan-egress
