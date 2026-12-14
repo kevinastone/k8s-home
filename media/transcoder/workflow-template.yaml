@@ -55,7 +55,8 @@ spec:
     persistentVolumeClaim:
       claimName: media-incoming
   - name: temp
-    emptyDir: {}
+    emptyDir:
+      sizeLimit: 30Gi
   - name: scripts
     configMap:
       name: transcoder-scripts
@@ -89,10 +90,20 @@ spec:
             value: "{{workflow.parameters.encoder}}"
           - name: target_codec
             value: "{{workflow.parameters.target_codec}}"
-      - name: transcode
-        template: transcode
+      - name: transcode-software
+        template: transcode-software
         depends: "evaluate-rules.Succeeded"
-        when: "{{tasks.evaluate-rules.outputs.parameters.should_transcode}} == true"
+        when: "{{tasks.evaluate-rules.outputs.parameters.should_transcode}} == true && {{workflow.parameters.encoder}} == software"
+        arguments:
+          parameters:
+          - name: transcode_params
+            value: "{{tasks.evaluate-rules.outputs.parameters.transcode_params}}"
+          - name: output_filepath
+            value: "{{tasks.evaluate-rules.outputs.parameters.output_filepath}}"
+      - name: transcode-hardware
+        template: transcode-hardware
+        depends: "evaluate-rules.Succeeded"
+        when: "{{tasks.evaluate-rules.outputs.parameters.should_transcode}} == true && {{workflow.parameters.encoder}} == hardware"
         arguments:
           parameters:
           - name: transcode_params
@@ -102,7 +113,7 @@ spec:
       - name: move-file
         template: move-file
         depends: "evaluate-rules.Succeeded"
-        when: "{{tasks.evaluate-rules.outputs.parameters.should_transcode}} == false"
+        when: "{{tasks.evaluate-rules.outputs.parameters.should_transcode}} == false && {{tasks.evaluate-rules.outputs.parameters.has_error}} == false"
         arguments:
           parameters:
           - name: input_filepath
@@ -114,16 +125,16 @@ spec:
       - name: delete-original
         template: delete-original
         when: "{{workflow.parameters.replace_original}} == true"
-        depends: "transcode.Succeeded"
+        depends: "transcode-software.Succeeded || transcode-hardware.Succeeded"
         arguments:
           parameters:
           - name: input_filepath
             value: "{{workflow.parameters.filepath}}"
           - name: output_filepath
-            value: "{{tasks.transcode.outputs.parameters.transcoded_filepath}}"
+            value: "{{tasks.evaluate-rules.outputs.parameters.output_filepath}}"
 
-  # Transcode step: runs ffmpeg via the external script
-  - name: transcode
+  # Software transcode step: runs CPU ffmpeg without claiming a VAAPI GPU slot
+  - name: transcode-software
     inputs:
       parameters:
       - name: filepath
@@ -145,8 +156,12 @@ spec:
         topologyKey: kubernetes.io/hostname
         whenUnsatisfiable: ScheduleAnyway
         labelSelector:
-          matchLabels:
-            workflows.argoproj.io/template-name: transcode
+          matchExpressions:
+          - key: workflows.argoproj.io/template-name
+            operator: In
+            values:
+            - transcode-software
+            - transcode-hardware
 
     container:
       image: ghcr.io/kevinastone/nix-containers/ffmpeg-argo:9.0.2@sha256:bc99c1152cbb0c398b223c75b0afc1ab6c1030ecc8d1808af309e9646f0c118f
@@ -162,9 +177,68 @@ spec:
         requests:
           cpu: 4000m
           memory: 1Gi
+          ephemeral-storage: 15Gi
         limits:
           cpu: 8000m
           memory: 4Gi
+          ephemeral-storage: 30Gi
+      volumeMounts:
+      - name: media
+        mountPath: /media
+      - name: temp
+        mountPath: /tmp
+      - name: scripts
+        mountPath: /scripts
+
+  # Hardware transcode step: runs VAAPI-accelerated ffmpeg with a GPU device slot
+  - name: transcode-hardware
+    inputs:
+      parameters:
+      - name: filepath
+        value: "{{workflow.parameters.filepath}}"
+      - name: output_filepath
+      - name: transcode_params
+
+    outputs:
+      parameters:
+      - name: transcoded_filepath
+        valueFrom:
+          path: /tmp/transcoded_filepath.txt
+          default: ""
+
+    # Inject topology spread constraints via podSpecPatch for schema compatibility
+    podSpecPatch: |
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector:
+          matchExpressions:
+          - key: workflows.argoproj.io/template-name
+            operator: In
+            values:
+            - transcode-software
+            - transcode-hardware
+
+    container:
+      image: ghcr.io/kevinastone/nix-containers/ffmpeg-argo:9.0.2@sha256:bc99c1152cbb0c398b223c75b0afc1ab6c1030ecc8d1808af309e9646f0c118f
+      command: [/scripts/transcode.sh]
+      env:
+      - name: FILEPATH
+        value: "{{inputs.parameters.filepath}}"
+      - name: OUTPUT_FILEPATH
+        value: "{{inputs.parameters.output_filepath}}"
+      - name: TRANSCODE_PARAMS
+        value: "{{inputs.parameters.transcode_params}}"
+      resources:
+        requests:
+          cpu: 1000m
+          memory: 1Gi
+          ephemeral-storage: 15Gi
+        limits:
+          cpu: 4000m
+          memory: 4Gi
+          ephemeral-storage: 30Gi
           device/vaapi: 1
       volumeMounts:
       - name: media
@@ -232,6 +306,10 @@ spec:
       - name: should_transcode
         valueFrom:
           path: /tmp/should_transcode.txt
+      - name: has_error
+        valueFrom:
+          path: /tmp/has_error.txt
+          default: "false"
       - name: reasons
         valueFrom:
           path: /tmp/reasons.json
@@ -265,12 +343,16 @@ spec:
 
         # Evaluate pre-compiled OPA bundle mounted from the OCI image volume
         /opa eval --format=raw --bundle=/policy/bundle.tar.gz --input=/tmp/input.json "data.policy.should_transcode" > /tmp/should_transcode.txt
+        /opa eval --format=raw --bundle=/policy/bundle.tar.gz --input=/tmp/input.json "data.policy.error" > /tmp/errors.json
+        /opa eval --format=raw --bundle=/policy/bundle.tar.gz --input=/tmp/input.json "count(data.policy.error) > 0" > /tmp/has_error.txt
         /opa eval --format=raw --bundle=/policy/bundle.tar.gz --input=/tmp/input.json "data.policy.reasons" > /tmp/reasons.json
         /opa eval --format=raw --bundle=/policy/bundle.tar.gz --input=/tmp/input.json "data.policy.transcode_params" > /tmp/transcode_params.json
         /opa eval --format=raw --bundle=/policy/bundle.tar.gz --input=/tmp/input.json "data.policy.final_output_filepath" > /tmp/output_filepath.txt
 
         echo "OPA evaluation complete:"
         echo "  should_transcode: $(cat /tmp/should_transcode.txt)"
+        echo "  has_error: $(cat /tmp/has_error.txt)"
+        echo "  errors: $(cat /tmp/errors.json)"
         echo "  reasons: $(cat /tmp/reasons.json)"
         echo "  transcode_params: $(cat /tmp/transcode_params.json)"
         echo "  output_filepath: $(cat /tmp/output_filepath.txt)"

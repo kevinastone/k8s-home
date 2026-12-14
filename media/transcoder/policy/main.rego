@@ -65,7 +65,11 @@ reasons := (error | skip) | deny
 
 default final_output_filepath := ""
 
-final_output_filepath := file.final_output_filepath
+final_output_filepath := file.final_output_filepath if {
+	should_transcode
+} else := file.dir_resolved_output if {
+	input.filepath
+}
 
 # -------------------------------------------------------------
 # Helper Rules & Definitions

@@ -28,6 +28,13 @@ test_audio_codec_detection if {
 	audio.codec == "aac" with input as raw_audio("aac")
 }
 
+test_audio_codec_detection_case_insensitive if {
+	audio.codec == "aac" with input as raw_audio("AAC")
+	audio.args == ["-c:a", "copy"] with input as raw_audio("AAC")
+	audio.codec == "flac" with input as raw_audio("FLAC")
+	audio.args == ["-c:a", "aac", "-b:a", "192k"] with input as raw_audio("FLAC")
+}
+
 test_audio_args_default if {
 	audio.args == [] with input as {}
 }

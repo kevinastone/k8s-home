@@ -51,6 +51,12 @@ readarray -t PRE_INPUT_ARGS < <(echo "$TRANSCODE_PARAMS" | jq -r '.pre_input_arg
 readarray -t VIDEO_ARGS < <(echo "$TRANSCODE_PARAMS" | jq -r '.video_args[] // empty')
 readarray -t AUDIO_ARGS < <(echo "$TRANSCODE_PARAMS" | jq -r '.audio_args[] // empty')
 
+# Preserve primary video stream and all audio streams; copy subtitles when outputting MKV
+MAP_ARGS=(-map 0:v:0 -map 0:a?)
+if [[ "${OUTPUT_FILE,,}" == *.mkv ]]; then
+	MAP_ARGS+=(-map 0:s? -c:s copy)
+fi
+
 # Disable set -e temporarily to check ffmpeg's exit code
 set +e
 ffmpeg \
@@ -59,6 +65,7 @@ ffmpeg \
 	-y \
 	"${PRE_INPUT_ARGS[@]}" \
 	-i "$INPUT_FILE" \
+	"${MAP_ARGS[@]}" \
 	"${VIDEO_ARGS[@]}" \
 	"${AUDIO_ARGS[@]}" \
 	-progress >(argo-ffmpeg-progress "$TOTAL_DURATION" "$ARGO_PROGRESS_FILE") \

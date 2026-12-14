@@ -9,7 +9,7 @@ default codec := "none"
 codec := name if {
 	audio_streams := [s | some s in input.media_info.streams; s.codec_type == "audio"]
 	count(audio_streams) > 0
-	name := audio_streams[0].codec_name
+	name := lower(audio_streams[0].codec_name)
 }
 
 default is_copying := false

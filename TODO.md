@@ -30,7 +30,7 @@ ______________________________________________________________________
   - **Changes:**
     - Add `fluxcd.kevinastone.com` to `domainFilters` and add `extraArgs.annotation-filter: "external-dns.alpha.kubernetes.io/hostname"` in [`backends/external-dns/helmrelease.yaml`](./backends/external-dns/helmrelease.yaml) so `external-dns` reconciles `fluxcd.kevinastone.com` without broadening scope to all of `kevinastone.com` or publishing unannotated internal RFC1918 Services.
 
-- [ ] **Fix `media/transcoder` Error-Swallowing, Extension-Renaming & GPU-Locking Bugs**:
+- [x] **Fix `media/transcoder` Error-Swallowing, Extension-Renaming & GPU-Locking Bugs**:
 
   - **Why it matters:** Partial SMB copies or unreadable files are moved out of `Transcode/` into `Output/` without retrying; skipped `.avi`/`.mov`/`.wmv`/`.m2ts` files have their filenames renamed to `.mp4` without remuxing; and CPU software transcodes lock physical VAAPI GPU slots and unscheduled node root-disk `/tmp` space.
   - **Current state:**

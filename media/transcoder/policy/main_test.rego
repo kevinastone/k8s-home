@@ -431,3 +431,27 @@ test_skip_when_both_copying if {
 	not policy.should_transcode with input as inp
 	policy.should_transcode with input as object.union(inp, {"force_transcode": true})
 }
+
+test_final_output_filepath_preserves_extension_when_skipped if {
+	inp := object.union(
+		raw_video_force("h264", 1920, 1080, "24/1", 49000000, 5000000, false),
+		{
+			"filepath": "Transcode/clip.avi",
+			"output_filepath": "Output/",
+		},
+	)
+	not policy.should_transcode with input as inp
+	policy.final_output_filepath == "Output/clip.avi" with input as inp
+}
+
+test_final_output_filepath_rewrites_extension_when_transcoding if {
+	inp := object.union(
+		raw_video_force("h264", 1920, 1080, "24/1", 1000000000, 5000000, false),
+		{
+			"filepath": "Transcode/movie.avi",
+			"output_filepath": "Output/",
+		},
+	)
+	policy.should_transcode with input as inp
+	policy.final_output_filepath == "Output/movie.mp4" with input as inp
+}
