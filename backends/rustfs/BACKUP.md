@@ -8,7 +8,7 @@ ______________________________________________________________________
 
 - **Storage (`system/csi-driver-smb/storage-class.yaml` & `backends/rustfs/backup/pvc.yaml`):** `PVC/rustfs-backup` (`ReadWriteMany`, `storageClassName: storage-nas`) dynamically provisions and mounts `//storage.home.kevinastone.com/NAS/rustfs-backup` with `onDelete: "retain"`, preserving NAS data across cluster teardowns and rebuilds.
 - **Read-Only S3 Credentials (`backends/rustfs/backup/backup-creds.yaml`, `terraform.yaml`, `tofu/`):** OpenTofu reads `internal/rustfs/root` from OpenBao via `tf-runner` Kubernetes auth, provisions a dedicated `rustfs-backup` IAM user with wildcard read-only permissions (`s3:ListAllMyBuckets`, `s3:GetBucketLocation`, `s3:ListBucket`, `s3:GetObject`, `s3:GetObjectVersion` on `arn:aws:s3:::*` and `arn:aws:s3:::*/*`), rotates the secret key every 30 days (`time_rotating` + `random_password`), and writes the active credentials to OpenBao (`internal/s3/rustfs-backup`). `ExternalSecret/rustfs-backup-creds` syncs them from `ClusterSecretStore/openbao`.
-- **Scheduled Replication (`backends/rustfs/backup/helmrelease.yaml`):** `CronJob/rustfs-backup` runs daily at `06:00` (`America/Los_Angeles`, after `kopiur` and `postgres` backups complete) using `ghcr.io/rclone/rclone` with `rclone sync rustfs: /backup`, streaming objects in memory directly from `https://s3.k8s.kevinastone.com` to SMB3 with zero local node disk staging (`RCLONE_CONFIG: /dev/null`, `ephemeral-storage` limit `64Mi`).
+- **Scheduled Replication (`backends/rustfs/backup/helmrelease.yaml`):** `CronJob/rustfs-backup` runs daily at `06:00` (`America/Los_Angeles`, after Longhorn and `postgres` backups complete) using `ghcr.io/rclone/rclone` with `rclone sync rustfs: /backup`, streaming objects in memory directly from `https://s3.k8s.kevinastone.com` to SMB3 with zero local node disk staging (`RCLONE_CONFIG: /dev/null`, `ephemeral-storage` limit `64Mi`).
 - **Alerting:** Job failures are covered cluster-wide by `victoria-metrics-k8s-stack`'s built-in `KubeJobFailed` and `KubeCronJobRunning` rules.
 
 ```mermaid
@@ -32,8 +32,8 @@ flowchart LR
 
 ### Backup Posture & ClickHouse `s3_cold` Coupling
 
-- **`clickhouse` (`s3_cold`):** ClickHouse tiers partitions older than 3 days onto `s3://clickhouse` with **no `DELETE` TTL**, and `/NAS/rustfs-backup/clickhouse` mirrors those objects off-cluster. Local metadata pointers on `data-clickhouse-0` (Longhorn) are not backed up via Kopiur due to split-brain skew between PVC snapshots and async S3 replication; if full ClickHouse DR is needed later, use ClickHouse native `BACKUP DATABASE` instead.
-- **`postgres` (including `pocket-id`, `peek`, `media`, `mqtt`) & `dragonfly`:** Live state resides on worker node disks (**Copy 1**), backups stream to `rustfs` (**Copy 2**), and `/NAS/rustfs-backup` provides the off-cluster **Copy 3**.
+- **`clickhouse` (`s3_cold`):** ClickHouse tiers partitions older than 3 days onto `s3://clickhouse` with **no `DELETE` TTL**, and `/NAS/rustfs-backup/clickhouse` mirrors those objects off-cluster. Local metadata pointers on `data-clickhouse-0` (Longhorn) are intentionally excluded from Longhorn S3 backups due to split-brain skew between PVC snapshots and async S3 replication; if full ClickHouse DR is needed later, use ClickHouse native `BACKUP DATABASE` instead.
+- **`longhorn` (opt-in stateful PVCs via `recurring-job-group.longhorn.io/backup=enabled`), `postgres` (including `pocket-id`, `peek`, `media`, `mqtt`) & `dragonfly`:** Live state resides on worker node disks (**Copy 1**), backups stream to `rustfs` (**Copy 2**), and `/NAS/rustfs-backup` provides the off-cluster **Copy 3**.
 
 ______________________________________________________________________
 
@@ -80,7 +80,7 @@ If all 3 `openebs-rawfile` drives backing `rustfs` are lost simultaneously:
 1. **Let GitOps rebuild empty `rustfs` infrastructure:**
 
    - Flux reconciles `StatefulSet/rustfs` (`rustfs-0..2`) and initializes a fresh 3-drive erasure set.
-   - `tofu-controller` reconciles the `rustfs-bucket` `Terraform` CRs in `clickhouse`, `postgres`, and `dragonfly-operator-system` (plus `rustfs-backup` in `rustfs`), automatically recreating the empty buckets and IAM users.
+   - `tofu-controller` reconciles the `rustfs-bucket` `Terraform` CRs in `clickhouse`, `postgres`, `dragonfly-operator-system`, and `longhorn-system` (plus `rustfs-backup` in `rustfs`), automatically recreating the empty buckets and IAM users.
 
 1. **Repopulate all `rustfs` buckets in one command:**
    Run a one-shot restore `Job` in `rustfs` mounting `PVC/rustfs-backup` at `/backup` and authenticating with `rustfs-root-secret` (`RCLONE_CONFIG_RUSTFS_ACCESS_KEY_ID=$(RUSTFS_ACCESS_KEY)`, `RCLONE_CONFIG_RUSTFS_SECRET_ACCESS_KEY=$(RUSTFS_SECRET_KEY)`):
@@ -99,6 +99,7 @@ If all 3 `openebs-rawfile` drives backing `rustfs` are lost simultaneously:
    - **ClickHouse:**
      - If `data-clickhouse-0` (Longhorn) survived intact: resume `HelmRelease/clickhouse` once `rustfs:clickhouse` finishes restoring.
    - **PostgreSQL (CloudNativePG — `pocket-id`, `peek`, `media`, `mqtt`):** Follow [`components/postgres/README.md`](../../components/postgres/README.md) (`spec.bootstrap.recovery` against `s3://postgres/<app>`).
+   - **Longhorn:** Restore opted-in PVCs from the backups restored into `s3://longhorn` via Longhorn UI or `fromBackup` volume parameters.
    - **Dragonfly:** Restore from the snapshot restored into `s3://dragonfly`.
    - **Resume `HelmRelease/rustfs-backup`** once all buckets are verified populated.
 
@@ -106,5 +107,5 @@ ______________________________________________________________________
 
 ## Future Extensions
 
-- **NAS Snapshots & Off-Site Cloud Sync (Full 3-2-1):** Configure `storage.home.kevinastone.com` to take daily local snapshots (ZFS/Btrfs) of `/NAS/rustfs-backup` alongside `/NAS/kopiur` and replicate both shares to an encrypted Backblaze B2 or Cloudflare R2 bucket.
+- **NAS Snapshots & Off-Site Cloud Sync (Full 3-2-1):** Configure `storage.home.kevinastone.com` to take daily local snapshots (ZFS/Btrfs) of `/NAS/rustfs-backup` and replicate the share to an encrypted Backblaze B2 or Cloudflare R2 bucket.
 - **Self-Contained ClickHouse Native Backups *(Optional Hardening)*:** Periodic ClickHouse native `BACKUP DATABASE metrics` with incremental `base_backup` chaining decouples ClickHouse recovery from `s3_cold`'s split `/data/disks/s3_cold/` metadata pointers.

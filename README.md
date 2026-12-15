@@ -100,7 +100,7 @@ ______________________________________________________________________
 ### Storage & Databases
 
 - **Block Storage**: [Longhorn](https://longhorn.io/) distributed block storage with snapshotting, and [OpenEBS](https://openebs.io/) LocalPV for high-performance node-local data.
-- **PVC Backups**: [Kopiur](https://github.com/home-operations/kopiur) with CSI `snapshot-controller` backing up stateful Longhorn PVCs to the NAS over SMB (`components/kopiur/`).
+- **PVC Backups**: Native [Longhorn](https://longhorn.io/) recurring backups to in-cluster `rustfs` S3 (`backends/longhorn/`), replicated off-cluster to the NAS via `rustfs-backup`.
 - **Databases**: [CloudNativePG](https://cloudnative-pg.io/) managing high-availability PostgreSQL clusters with Barman Cloud backups to S3.
 - **Time-Series / Analytics**: [ClickHouse](https://clickhouse.com/) with Longhorn hot storage, tiered S3 offloading to `rustfs`, and [CH-UI](https://github.com/caioricciuti/ch-ui) for ad-hoc querying.
 - **Object Storage**: [rustfs](https://github.com/rustfs) S3-compatible in-cluster object storage.
