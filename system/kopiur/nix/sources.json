@@ -3,19 +3,19 @@
   "platforms": {
     "x86_64-linux": {
       "asset": "linux_amd64",
-      "hash": "sha256-eFqoCbUZE8hLJStdgr2M3sWL1688R8WUb2KyRCHx1bA="
+      "hash": "sha256-0LZYU6Jb0iiN2BygD1OWhhw0Ga95xBHkPoM1OAAIM60="
     },
     "aarch64-linux": {
       "asset": "linux_arm64",
-      "hash": "sha256-d7HE3mHWmAb7Md7hzQ8wItokKUFGIAlH57R8PjHUWjk="
+      "hash": "sha256-aTPLr7kWdpD/yPg6X4cK4CMLdIpb3jxcgjmweoGcHQQ="
     },
     "x86_64-darwin": {
       "asset": "darwin_amd64",
-      "hash": "sha256-MA799tgJpMaEwgvZVRHVPKu5rYOgoeYA8+gdeHy7wGI="
+      "hash": "sha256-/D9EnHrlhGqeIZ9rWmv1AmAAHjgSD5ybnvBnLE3bxHg="
     },
     "aarch64-darwin": {
       "asset": "darwin_arm64",
-      "hash": "sha256-ISsxEvzez1F/+aYAOcTS/fajRUM4JB4CqBBSA8sp2dg="
+      "hash": "sha256-AINw2chnDgDQY+eWh9LBdBCjorqN9LaempsFmPvIPAM="
     }
   }
 }
