@@ -60,27 +60,9 @@
       "matchStrings": [
         "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n.*?--image=[^\\s:]+:(?<currentValue>[^\\s\"'@]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?"
       ]
-    },
-    {
-      "customType": "regex",
-      "description": "Track kubectl-kopiur CLI version in Nix sources.json",
-      "managerFilePatterns": [
-        "/^system/kopiur/nix/sources\\.json$/"
-      ],
-      "matchStrings": [
-        "\"version\":\\s*\"(?<currentValue>[^\"]+)\""
-      ],
-      "depNameTemplate": "home-operations/kopiur",
-      "datasourceTemplate": "github-releases",
-      "extractVersionTemplate": "^v?(?<version>.*)$"
     }
   ],
   "packageRules": [
-    {
-      "description": ["Disable automerge for kubectl-kopiur sources.json (requires running update script for SRI hashes)"],
-      "matchFileNames": ["system/kopiur/nix/sources.json"],
-      "automerge": false
-    },
     {
       "description": ["Group container digest updates into a single PR"],
       "matchDatasources": ["docker"],

@@ -15,7 +15,6 @@ resources:
 - fluxcd/ks.yaml
 - generic-device-plugin/ks.yaml
 - k8tz/ks.yaml
-- kopiur/ks.yaml
 - longhorn/ks.yaml
 - node-feature-discovery/ks.yaml
 - openebs/ks.yaml

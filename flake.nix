@@ -35,7 +35,6 @@
         ./operators/tofu-controller
         ./system/cert-manager
         ./system/cilium
-        ./system/kopiur
       ];
 
       perSystem =
