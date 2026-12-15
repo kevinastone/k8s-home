@@ -14,7 +14,6 @@ components:
 - ../../components/namespace
 - ../../components/goldilocks
 - ../../components/kustomizeconfig
-- ../../components/kopiur
 - ../../components/netpol/isolate-ingress
 - ../../components/netpol/allow-envoy
 secretGenerator:

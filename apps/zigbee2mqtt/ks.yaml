@@ -7,10 +7,8 @@ spec:
   dependsOn:
   - name: backend-envoy-gateway
   - name: backend-mqtt
-  - name: operator-kopiur
   - name: repos
   - name: system-envoy-gateway
-  - name: system-kopiur
   - name: system-longhorn
   - name: system-node-feature-discovery
   path: "./apps/zigbee2mqtt"
