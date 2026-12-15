@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/longhorn.io/recurringjob_v1beta2.json
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: backup-daily
+  namespace: longhorn-system
+spec:
+  concurrency: 1
+  cron: "0 10 * * *"
+  groups:
+  - backup
+  labels: {}
+  name: backup-daily
+  retain: 7
+  task: backup
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/longhorn.io/recurringjob_v1beta2.json
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: backup-weekly
+  namespace: longhorn-system
+spec:
+  concurrency: 1
+  cron: "30 10 * * 0"
+  groups:
+  - backup
+  labels: {}
+  name: backup-weekly
+  retain: 4
+  task: backup
