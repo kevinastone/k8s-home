@@ -6,8 +6,11 @@ metadata:
 spec:
   allowedNamespaces:
     all: true
+  catalog:
+    adoption: Adopt
   credentialProjection:
     allowed: true
+  onNamespaceDelete: Delete
   backend:
     filesystem:
       path: /repo

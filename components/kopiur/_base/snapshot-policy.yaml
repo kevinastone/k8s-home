@@ -9,6 +9,8 @@ spec:
     name: nas-smb
   credentialProjection:
     enabled: true
+  deletion:
+    onPolicyDelete: Delete
   mover:
     privilegedMode: true
     securityContext:

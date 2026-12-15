@@ -6,6 +6,8 @@ metadata:
 spec:
   policyRef:
     name: kopiur-backup
+  deletion:
+    onScheduleDelete: Delete
   schedule:
     cron: "H 2 * * *"
     timezone: "America/Los_Angeles"
