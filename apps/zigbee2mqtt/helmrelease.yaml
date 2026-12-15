@@ -69,6 +69,9 @@ spec:
         accessMode: ReadWriteOnce
         labels:
           kopiur.home-operations.com/backup: "true"
+          recurring-job.longhorn.io/source: enabled
+          recurring-job-group.longhorn.io/default: enabled
+          recurring-job-group.longhorn.io/backup: enabled
         globalMounts:
         - path: /data
       config:
