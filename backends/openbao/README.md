@@ -8,7 +8,7 @@ ______________________________________________________________________
 
 ## Architecture
 
-- **Deployment ([`helmrelease.yaml`](./helmrelease.yaml)):** Single-node `StatefulSet` (`replicas: 1`) using Raft integrated storage on `longhorn-retain` (backed up daily via `components/kopiur/rolling`), pre-wired with a `headless` service, `podAntiAffinity`, and `retry_join` stanzas so scaling to 3-node Raft HA later requires no `StatefulSet` recreation.
+- **Deployment ([`helmrelease.yaml`](./helmrelease.yaml)):** Single-node `StatefulSet` (`replicas: 1`) using Raft integrated storage on `longhorn-retain` (no PVC backups; all secrets are ephemeral/regenerable via OpenTofu and `PushSecret`), pre-wired with a `headless` service, `podAntiAffinity`, and `retry_join` stanzas so scaling to 3-node Raft HA later requires no `StatefulSet` recreation.
 - **Static Auto-Unseal ([`config/config.hcl`](./config/config.hcl), `secrets/unseal-key.encrypted`):** Uses OpenBao's native `seal "static"` with a SOPS-encrypted 32-byte key mounted at `/openbao/unseal/current.key`.
 - **Declarative Bootstrap (`initialize "bootstrap"`):** Runs once on an empty Raft volume to enable `auth/kubernetes` and create a single `openbao-admin` policy + role bound exclusively to `ServiceAccount/tf-runner` in the `openbao` namespace.
 - **Continuous GitOps Configuration ([`terraform.yaml`](./terraform.yaml), [`tofu/`](./tofu/)):** Managed by `tofu-controller` (`Terraform/openbao-config`), authenticating via `openbao-admin` to declaratively reconcile the `internal/` KV v2 mount, ACL policies (`external-secrets`, `tf-runner`), and Kubernetes auth roles.
@@ -44,4 +44,4 @@ ______________________________________________________________________
 Because `openbao-0` already runs Raft with `serviceName: headless` and `retry_join` configured for `openbao-{0,1,2}`:
 
 1. Bump `replicas: 1` → `replicas: 3` in [`helmrelease.yaml`](./helmrelease.yaml) and add a `PodDisruptionBudget` (`minAvailable: 2`).
-1. Replace Kopiur PVC snapshots with a `bao operator raft snapshot save` CronJob for Raft-consistent HA backups (and optionally switch `storageClass` to `openebs-rawfile-retain` via snapshot/restore).
+1. Optionally switch `storageClass` to `openebs-rawfile-retain` if local-path storage is preferred over Longhorn replication.

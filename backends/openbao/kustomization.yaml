@@ -13,7 +13,6 @@ components:
 - ../../components/namespace
 - ../../components/pss/restricted
 - ../../components/goldilocks
-- ../../components/kopiur/rolling
 - ../../components/kustomizeconfig
 - ../../components/tf-runner
 - ../../components/netpol/isolate-ingress

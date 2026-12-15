@@ -27,6 +27,7 @@ spec:
             size: 5Gi
             storageClass: longhorn-retain
             labels:
+              # Retained because StatefulSet volumeClaimTemplates is immutable; Kopiur is not deployed in openbao.
               kopiur.home-operations.com/backup: "true"
             globalMounts:
             - path: /openbao/data
