@@ -11,7 +11,6 @@ resources:
 - fluxcd/ks.yaml
 - goldilocks/ks.yaml
 - grafana/ks.yaml
-- longhorn/ks.yaml
 - metrics-server/ks.yaml
 - network-ups-tools/ks.yaml
 - openebs/ks.yaml
