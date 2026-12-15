@@ -7,7 +7,6 @@ resources:
 - http-route.yaml
 - prometheus-rule.yaml
 - storageclass-retain.yaml
-- volume-snapshot-class.yaml
 configMapGenerator:
 - name: longhorn-dashboard
   options:

@@ -6,7 +6,6 @@ metadata:
 spec:
   dependsOn:
   - name: crds-prometheus
-  - name: operator-snapshot-controller
   - name: system-envoy-gateway
   path: "./system/longhorn"
   timeout: 5m
