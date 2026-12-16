@@ -83,3 +83,4 @@ configMapGenerator:
   - migrations/00003_create_telegraf_rollup.sql
   - migrations/00004_backfill_telegraf_5m.sql
   - migrations/00005_telegraf_raw_ttl.sql
+  - migrations/00006_repartition_telegraf_5m.sql
