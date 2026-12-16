@@ -28,16 +28,16 @@ SETTINGS storage_policy = 'hot_to_cold';
 CREATE MATERIALIZED VIEW IF NOT EXISTS metrics.telegraf_5m_mv
 TO metrics.telegraf_5m
 AS SELECT
-    toStartOfFiveMinutes(timestamp) AS timestamp,
-    host,
-    name,
-    metric_type,
-    arraySort(CAST(tags, 'Array(Tuple(LowCardinality(String), String))')) AS tags_sorted,
-    avgState(value) AS value_avg,
-    min(value) AS value_min,
-    max(value) AS value_max,
-    argMaxState(value, timestamp) AS value_last
-FROM metrics.telegraf_raw
+    toStartOfFiveMinutes(r.timestamp) AS timestamp,
+    r.host AS host,
+    r.name AS name,
+    r.metric_type AS metric_type,
+    arraySort(CAST(r.tags, 'Array(Tuple(LowCardinality(String), String))')) AS tags_sorted,
+    avgState(r.value) AS value_avg,
+    min(r.value) AS value_min,
+    max(r.value) AS value_max,
+    argMaxState(r.value, r.timestamp) AS value_last
+FROM metrics.telegraf_raw AS r
 GROUP BY timestamp, host, name, metric_type, tags_sorted;
 
 CREATE VIEW IF NOT EXISTS metrics.telegraf AS

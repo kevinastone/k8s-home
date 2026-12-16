@@ -2,17 +2,17 @@
 -- +goose Up
 INSERT INTO metrics.telegraf_5m
 SELECT
-    toStartOfFiveMinutes(timestamp) AS timestamp,
-    host,
-    name,
-    metric_type,
-    arraySort(CAST(tags, 'Array(Tuple(LowCardinality(String), String))')) AS tags_sorted,
-    avgState(value) AS value_avg,
-    min(value) AS value_min,
-    max(value) AS value_max,
-    argMaxState(value, timestamp) AS value_last
-FROM metrics.telegraf_raw
-WHERE timestamp < (
+    toStartOfFiveMinutes(r.timestamp) AS timestamp,
+    r.host AS host,
+    r.name AS name,
+    r.metric_type AS metric_type,
+    arraySort(CAST(r.tags, 'Array(Tuple(LowCardinality(String), String))')) AS tags_sorted,
+    avgState(r.value) AS value_avg,
+    min(r.value) AS value_min,
+    max(r.value) AS value_max,
+    argMaxState(r.value, r.timestamp) AS value_last
+FROM metrics.telegraf_raw AS r
+WHERE r.timestamp < (
     SELECT coalesce(minOrNull(timestamp), toStartOfFiveMinutes(now()))
     FROM metrics.telegraf_5m
 )
