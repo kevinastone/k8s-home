@@ -78,3 +78,4 @@ configMapGenerator:
 - name: clickhouse-migrations
   files:
   - migrations/00001_create_telegraf.sql
+  - migrations/00002_add_metric_type.sql

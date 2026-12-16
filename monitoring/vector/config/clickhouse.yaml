@@ -14,9 +14,19 @@ transforms:
     inputs:
     - clickhouse_metric_to_log
     source: |
-      val, err = to_float(.gauge.value || .counter.value)
-      if err != null { abort }
-      .value = val
+      if exists(.gauge.value) {
+        val, err = to_float(.gauge.value)
+        if err != null { abort }
+        .metric_type = "gauge"
+        .value = val
+      } else if exists(.counter.value) {
+        val, err = to_float(.counter.value)
+        if err != null { abort }
+        .metric_type = "counter"
+        .value = val
+      } else {
+        abort
+      }
       del(.tags.db)
       .tags = object(.tags) ?? {}
 
