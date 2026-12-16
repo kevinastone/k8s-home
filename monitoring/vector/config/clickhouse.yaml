@@ -37,7 +37,7 @@ sinks:
     - clickhouse_format
     endpoint: http://clickhouse.clickhouse.svc.cluster.local:8123
     database: metrics
-    table: telegraf
+    table: telegraf_raw
     auth:
       strategy: basic
       user: "SECRET[clickhouse.CLICKHOUSE_USER]"

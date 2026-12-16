@@ -79,3 +79,6 @@ configMapGenerator:
   files:
   - migrations/00001_create_telegraf.sql
   - migrations/00002_add_metric_type.sql
+  - migrations/00003_create_telegraf_rollup.sql
+  - migrations/00004_backfill_telegraf_5m.sql
+  - migrations/00005_telegraf_raw_ttl.sql
