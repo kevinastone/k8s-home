@@ -22,6 +22,7 @@ spec:
       - name: goose
         image: ghcr.io/pressly/goose:v3.30.2@sha256:2575c586049687ce1c9e394d9b2a85cfc2f25937449ede1a0b1542f8145d2e29
         args:
+        - -v
         - up
         env:
         - name: CLICKHOUSE_USER
