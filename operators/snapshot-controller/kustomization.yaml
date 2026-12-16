@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: snapshot-controller
+resources:
+- helmrelease.yaml
+components:
+- ../../components/helmrelease
+- ../../components/namespace
+- ../../components/pss/restricted
+- ../../components/goldilocks
+- ../../components/netpol/isolate-ingress
+- ../../components/netpol/allow-monitoring

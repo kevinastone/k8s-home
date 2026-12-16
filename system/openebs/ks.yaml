@@ -6,5 +6,6 @@ metadata:
 spec:
   dependsOn:
   - name: crds-prometheus
+  - name: operator-snapshot-controller
   path: "./system/openebs"
   wait: true
