@@ -41,6 +41,17 @@
           python3 "${./scripts/download_dashboards.py}" "$@"
         '';
       };
+
+      grafana-dashboards = pkgs.writeShellApplication {
+        name = "grafana-dashboards";
+        runtimeInputs = [
+          download-dashboards
+          pkgs.fd
+        ];
+        text = ''
+          fd --type f --glob grafana_dashboards.toml "$@" --exec-batch download-dashboards
+        '';
+      };
     in
     {
       treefmt = {
@@ -52,7 +63,7 @@
       };
 
       packages = {
-        inherit build-dashboards download-dashboards;
+        inherit build-dashboards download-dashboards grafana-dashboards;
       };
 
       checks = {
@@ -80,6 +91,7 @@
       devShellPackages = [
         build-dashboards
         download-dashboards
+        grafana-dashboards
       ];
     };
 }
