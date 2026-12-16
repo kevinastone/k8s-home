@@ -35,7 +35,7 @@ spec:
           init-config:
             image:
               repository: cuelang/cue
-              tag: 0.18.0@sha256:6e394433bfcfb87848ab824f294264b667535c3de53051715637d328d01eddc7
+              tag: 0.18.1@sha256:c4fcfeeac532d63f4c6621a6e0708cf1ab9e8eb0ceda62f49fc9666ac8bf800a
             command:
             - cue
             - export
