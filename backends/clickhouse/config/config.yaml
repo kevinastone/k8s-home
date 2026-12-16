@@ -24,23 +24,23 @@ prometheus:
   asynchronous_metrics: true
   errors: true
 
-metric_log:
+metric_log: &remove_log
   "@remove": "1"
-asynchronous_metric_log:
-  "@remove": "1"
-trace_log:
-  "@remove": "1"
-processors_profile_log:
-  "@remove": "1"
-text_log:
-  "@remove": "1"
+asynchronous_metric_log: *remove_log
+trace_log: *remove_log
+processors_profile_log: *remove_log
+text_log: *remove_log
+background_schedule_pool_log: *remove_log
+query_metric_log: *remove_log
+query_views_log: *remove_log
+latency_log: *remove_log
 
-query_log:
-  ttl: event_date + INTERVAL 7 DAY DELETE
-part_log:
-  ttl: event_date + INTERVAL 7 DAY DELETE
-error_log:
-  ttl: event_date + INTERVAL 7 DAY DELETE
+query_log: &log_ttl
+  ttl: event_date + INTERVAL 3 DAY DELETE
+part_log: *log_ttl
+error_log: *log_ttl
+asynchronous_insert_log: *log_ttl
+blob_storage_log: *log_ttl
 
 storage_configuration:
   disks:
