@@ -24,6 +24,20 @@ import "strings"
 	}
 }
 
+// Whether to check for new SABnzbd releases:
+// off    (0) = Do not check for new releases
+// stable (1) = Check for stable releases only
+// all    (2) = Check for all releases (including alpha/beta/RC)
+#CheckNewRel: {
+	#Value: "off" | "stable" | "all"
+
+	#ToInt: {
+		"off":    0
+		"stable": 1
+		"all":    2
+	}
+}
+
 // Helper to format a string value according to Python ConfigObj quoting rules:
 // - Quotes if empty, contains commas, comments (#), or has leading/trailing whitespace
 // - Uses single quotes if string contains double quotes

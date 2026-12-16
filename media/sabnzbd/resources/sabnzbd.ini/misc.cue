@@ -28,6 +28,7 @@ import "strings"
 	no_smart_dupes:              #DupeAction.#Value | *"off"
 	notified_new_skin:           int | *0
 	helpful_warnings:            bool | *true
+	check_new_rel:               #CheckNewRel.#Value | *"stable"
 	cache_limit:                 #DataSize | *""
 	ignore_samples:              bool | *false
 
@@ -58,6 +59,7 @@ import "strings"
 		no_smart_dupes = \(#DupeAction.#ToInt[no_smart_dupes])
 		notified_new_skin = \(notified_new_skin)
 		helpful_warnings = \(#BoolToInt["\(helpful_warnings)"])
+		check_new_rel = \(#CheckNewRel.#ToInt[check_new_rel])
 		cache_limit = \((#QuoteIni & {"in": cache_limit}).out)
 		ignore_samples = \(#BoolToInt["\(ignore_samples)"])
 		"""
@@ -84,5 +86,6 @@ misc: #Misc & {
 	no_smart_dupes:    "off"
 	notified_new_skin: 2
 	helpful_warnings:  false
+	check_new_rel:     "off"
 	ignore_samples:    true
 }
