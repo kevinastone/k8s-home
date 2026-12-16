@@ -323,7 +323,7 @@ spec:
           path: /tmp/output_filepath.txt
           default: ""
     container:
-      image: openpolicyagent/opa:1.23.2-debug@sha256:fb3597a14d4241cd135d482d018663e93c853364e4486ad40526bca4dae41a6b
+      image: openpolicyagent/opa:1.23.3-debug@sha256:877de693b48f1265e5df925ec4759f6e55cd538df5b6b87a9ff5bb7946667d9d
       command: [/bin/sh, -c]
       args:
       - |
