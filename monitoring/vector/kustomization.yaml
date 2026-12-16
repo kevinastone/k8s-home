@@ -39,6 +39,7 @@ patches:
       - name: privileges
         value:
         - INSERT
+        - SELECT
 - target:
     group: batch
     version: v1
