@@ -41,9 +41,12 @@ spec:
         csi.storage.k8s.io/fstype: ext4
         thinProvision: "true"
         storagePool: default
+    snapshotClasses: []
     crds:
       enabled: false
     capabilities:
+      snapshots:
+        enabled: false
       apiServer:
         enabled: false
     metrics:
