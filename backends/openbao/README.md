@@ -35,7 +35,7 @@ ______________________________________________________________________
 `role_tf_runner` binds `bound_service_account_names = ["tf-runner"]` across `bound_service_account_namespaces = ["*"]`, and `openbao-allow-clients` allows ingress on port `8200` from pods labeled `app.kubernetes.io/name: tf-runner` in any namespace.
 
 1. Include `components/tf-runner` (or `components/rustfs-bucket`, which includes it) in the target namespace's `kustomization.yaml` so it creates the `tf-runner` ServiceAccount and pod labels.
-1. If the new workflow writes to a new KV v2 prefix outside `internal/{s3,media,homepage}/*`, update `vault_policy.tf_runner` in [`tofu/main.tf`](./tofu/main.tf) — `tofu-controller` will automatically apply the change.
+1. If the new workflow writes to a new KV v2 prefix outside `internal/{s3,media,homepage}/*`, update `vault_policy.tf_runner` in [`tofu/tf_runner.tf`](./tofu/tf_runner.tf) — `tofu-controller` will automatically apply the change.
 
 ______________________________________________________________________
 
