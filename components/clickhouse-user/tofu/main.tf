@@ -12,9 +12,14 @@ resource "random_password" "clickhouse_password" {
 }
 
 resource "clickhousedbops_user" "user" {
-  name                            = var.username
-  password_sha256_hash_wo         = sha256(random_password.clickhouse_password.result)
-  password_sha256_hash_wo_version = time_rotating.clickhouse_creds.unix
+  name = var.username
+
+  auth {
+    sha256_hash {
+      value_wo         = sha256(random_password.clickhouse_password.result)
+      value_wo_version = time_rotating.clickhouse_creds.unix
+    }
+  }
 }
 
 resource "clickhousedbops_grant_privilege" "grants" {
