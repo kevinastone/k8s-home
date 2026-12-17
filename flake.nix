@@ -36,33 +36,5 @@
         ./system/cert-manager
         ./system/cilium
       ];
-
-      perSystem =
-        {
-          config,
-          pkgs,
-          ...
-        }:
-        {
-          devShells.default = pkgs.mkShell {
-            nativeBuildInputs = [ config.treefmt.build.wrapper ];
-            packages =
-              with pkgs;
-              [
-                # keep-sorted start
-                age
-                crane
-                fluxcd
-                kubectl
-                kubectl-cnpg
-                kubectl-view-secret
-                kubernetes-helm
-                kustomize
-                sops
-                # keep-sorted end
-              ]
-              ++ config.devShellPackages;
-          };
-        };
     };
 }
