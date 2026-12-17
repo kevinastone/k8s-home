@@ -17,6 +17,7 @@ configMapGenerator:
 components:
 - ../../components/helmrelease
 - ../../components/helmrelease/wait
+- ../../components/namespace
 - ../../components/netpol/isolate-ingress
 - ../../components/netpol/allow-envoy
 - ../../components/netpol/allow-homepage

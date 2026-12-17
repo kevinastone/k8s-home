@@ -22,8 +22,6 @@ spec:
         kind: HelmRepository
         name: longhorn
       interval: 5m
-  install:
-    createNamespace: true
   values:
     global:
       imageRegistry: docker.io
