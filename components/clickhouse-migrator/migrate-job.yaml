@@ -42,7 +42,7 @@ spec:
         - name: GOOSE_MIGRATION_DIR
           value: /migrations
         - name: GOOSE_TABLE
-          value: CHANGE_ME
+          value: ""
         securityContext:
           allowPrivilegeEscalation: false
           readOnlyRootFilesystem: true

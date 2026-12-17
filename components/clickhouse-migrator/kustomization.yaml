@@ -4,3 +4,14 @@ kind: Component
 resources:
 - external-secret.yaml
 - migrate-job.yaml
+replacements:
+- source:
+    kind: ConfigMap
+    name: clickhouse-migrations
+    fieldPath: metadata.annotations.clickhouse-migrator/table
+  targets:
+  - select:
+      kind: Job
+      name: clickhouse-migrate
+    fieldPaths:
+    - spec.template.spec.containers.[name=goose].env.[name=GOOSE_TABLE].value

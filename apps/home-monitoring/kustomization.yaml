@@ -16,6 +16,9 @@ configMapGenerator:
   files:
   - config/vector.yaml
 - name: clickhouse-migrations
+  options:
+    annotations:
+      clickhouse-migrator/table: goose_db_version_zigbee2mqtt
   files:
   - migrations/00001_create_zigbee2mqtt.sql
 components:
@@ -46,21 +49,3 @@ patches:
       - name: privileges
         value:
         - INSERT
-- target:
-    group: batch
-    version: v1
-    kind: Job
-    name: clickhouse-migrate
-  patch: |-
-    apiVersion: batch/v1
-    kind: Job
-    metadata:
-      name: clickhouse-migrate
-    spec:
-      template:
-        spec:
-          containers:
-          - name: goose
-            env:
-            - name: GOOSE_TABLE
-              value: goose_db_version_zigbee2mqtt
