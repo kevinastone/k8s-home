@@ -18,7 +18,6 @@
       ];
 
       imports = [
-        inputs.treefmt-nix.flakeModule
         ./nix/treefmt.nix
         ./nix/devshell.nix
         ./nix/nushell.nix

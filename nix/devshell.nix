@@ -16,7 +16,6 @@
     }:
     {
       devShells.default = pkgs.mkShell {
-        nativeBuildInputs = [ config.treefmt.build.wrapper ];
         packages =
           with pkgs;
           [
