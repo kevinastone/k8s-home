@@ -16,6 +16,7 @@ This cluster is managed entirely via GitOps. All infrastructure and application 
 - **Commit Rule:** AI agents must always commit their changes locally using `jj` once a task is finished (after formatting with `nix fmt` and running any relevant validation).
 - **Push Rule:** AI agents must **never** run `jj git push` (or `git push`) without explicit user consent. Always verify and ask the user before pushing changes to remote.
 - **Troubleshooting:** Read-only commands (e.g., `kubectl get`, `kubectl describe`, `kubectl logs`, `kubectl top`) are fully permitted for troubleshooting and inspection.
+  - Always place the `kubectl` verb immediately after `kubectl` and put flags like `-n <namespace>` after the verb (e.g., `kubectl get pods -n <ns>`, not `kubectl -n <ns> get pods`) so prefix-based command approvals match.
 
 ______________________________________________________________________
 
