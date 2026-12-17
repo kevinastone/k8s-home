@@ -26,12 +26,7 @@
         ./media/transcoder
         ./monitoring/grafana
         ./monitoring/vector
-        ./nix/devshell.nix
-        ./nix/nushell.nix
-        ./nix/oci.nix
-        ./nix/sofka
-        ./nix/tofu.nix
-        ./nix/treefmt.nix
+        ./nix
         ./operators/tofu-controller
         ./system/cert-manager
         ./system/cilium
