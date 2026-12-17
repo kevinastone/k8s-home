@@ -1,15 +1,12 @@
+module "external_secrets_policy" {
+  source      = "./modules/kv-policy"
+  mount       = vault_mount.internal.path
+  write_paths = ["*"]
+}
+
 resource "vault_policy" "external_secrets" {
-  name = "external-secrets"
-
-  policy = <<-EOP
-    path "internal/data/*" {
-      capabilities = ["create", "read", "update", "delete", "list"]
-    }
-
-    path "internal/metadata/*" {
-      capabilities = ["create", "read", "update", "delete", "list"]
-    }
-  EOP
+  name   = "external-secrets"
+  policy = module.external_secrets_policy.hcl
 }
 
 resource "vault_kubernetes_auth_backend_role" "external_secrets" {

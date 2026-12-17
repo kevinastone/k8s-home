@@ -1,55 +1,23 @@
+module "tf_runner_policy" {
+  source = "./modules/kv-policy"
+  mount  = vault_mount.internal.path
+
+  read_paths = [
+    "rustfs/root",
+    "clickhouse/provisioning",
+  ]
+
+  write_paths = [
+    "clickhouse/users/*",
+    "s3/*",
+    "media/*",
+    "homepage/*",
+  ]
+}
+
 resource "vault_policy" "tf_runner" {
-  name = "tf-runner"
-
-  policy = <<-EOP
-    path "internal/data/rustfs/root" {
-      capabilities = ["read"]
-    }
-
-    path "internal/metadata/rustfs/root" {
-      capabilities = ["read"]
-    }
-
-    path "internal/data/clickhouse/provisioning" {
-      capabilities = ["read"]
-    }
-
-    path "internal/metadata/clickhouse/provisioning" {
-      capabilities = ["read"]
-    }
-
-    path "internal/data/clickhouse/users/*" {
-      capabilities = ["create", "read", "update", "delete", "list"]
-    }
-
-    path "internal/metadata/clickhouse/users/*" {
-      capabilities = ["create", "read", "update", "delete", "list"]
-    }
-
-    path "internal/data/s3/*" {
-      capabilities = ["create", "read", "update", "delete", "list"]
-    }
-
-    path "internal/metadata/s3/*" {
-      capabilities = ["create", "read", "update", "delete", "list"]
-    }
-
-    path "internal/data/media/*" {
-      capabilities = ["create", "read", "update", "delete", "list"]
-    }
-
-    path "internal/metadata/media/*" {
-      capabilities = ["create", "read", "update", "delete", "list"]
-    }
-
-    path "internal/data/homepage/*" {
-      capabilities = ["create", "read", "update", "delete", "list"]
-    }
-
-    path "internal/metadata/homepage/*" {
-      capabilities = ["create", "read", "update", "delete", "list"]
-    }
-  EOP
+  name   = "tf-runner"
+  policy = module.tf_runner_policy.hcl
 }
 
 resource "vault_kubernetes_auth_backend_role" "tf_runner" {
