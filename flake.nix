@@ -18,12 +18,7 @@
       ];
 
       imports = [
-        ./nix/treefmt.nix
-        ./nix/devshell.nix
-        ./nix/nushell.nix
-        ./nix/oci.nix
-        ./nix/sofka
-        ./nix/tofu.nix
+        # keep-sorted start
         ./.github
         ./apps/home-monitoring
         ./bootstrap
@@ -31,9 +26,16 @@
         ./media/transcoder
         ./monitoring/grafana
         ./monitoring/vector
+        ./nix/devshell.nix
+        ./nix/nushell.nix
+        ./nix/oci.nix
+        ./nix/sofka
+        ./nix/tofu.nix
+        ./nix/treefmt.nix
         ./operators/tofu-controller
         ./system/cert-manager
         ./system/cilium
+        # keep-sorted end
       ];
     };
 }
