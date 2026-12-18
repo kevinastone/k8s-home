@@ -5,6 +5,7 @@
     ./cnpg.nix
     ./debug.nix
     ./dive.nix
+    ./view-secret.nix
   ];
 
   options.perSystem = flake-parts-lib.mkPerSystemOption (
@@ -64,7 +65,7 @@
             output=$(sofka info --offline)
             echo "$output"
             echo "$output" | grep -q "No config validation warnings."
-            for plugin in cnpg-logs cnpg-status debug dive terminate-workflow view-workflow watch-workflow; do
+            for plugin in cnpg-logs cnpg-status debug dive terminate-workflow view-secret view-workflow watch-workflow; do
               echo "$output" | grep -q "$plugin"
             done
             touch "$out"
