@@ -90,6 +90,11 @@
       "matchPackageNames": ["ghcr.io/netbymatt/ws4kp"],
       "allowedVersions": "<5.25.2 || >=6.0.0"
     },
+    // Block rustfs 1.1.0 due to OIDC state_cookie_mismatch bug (https://github.com/rustfs/rustfs/issues/10673)
+    {
+      "matchPackageNames": ["docker.io/rustfs/rustfs", "rustfs/rustfs"],
+      "allowedVersions": "!/^1\\.1\\.0$/"
+    },
     {
       "matchDatasources": ["kubernetes-api"],
       "enabled": false
