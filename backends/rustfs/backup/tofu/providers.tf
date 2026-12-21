@@ -7,7 +7,7 @@ terraform {
     }
     rustfs = {
       source  = "caberdo/rustfs"
-      version = "~> 0.11"
+      version = "~> 0.12"
     }
     time = {
       source  = "hashicorp/time"
