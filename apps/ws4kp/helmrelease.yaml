@@ -16,7 +16,7 @@ spec:
           main:
             image:
               repository: ghcr.io/netbymatt/ws4kp
-              tag: 8.2.4@sha256:535f4756947381aa9c6b180151462d433786dfdd96e4cabc1e6fca9ddbf7f918
+              tag: 8.2.5@sha256:02c5f96f0612a41362d902a6d7704c654612e9eb931bdf20e14a29fc1de1fb9d
             env:
               WSQS_wide: "true"
             envFrom:
