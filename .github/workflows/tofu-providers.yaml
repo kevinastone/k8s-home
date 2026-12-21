@@ -5,6 +5,7 @@ on:
     - main
     paths:
     - "**/tofu/providers.tf"
+    - "**/tofu/modules/**/*.tf"
     - "nix/tofu.nix"
     - ".github/workflows/tofu-providers.yaml"
   schedule:

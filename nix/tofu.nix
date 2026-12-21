@@ -44,9 +44,15 @@ in
             exit 1
           fi
 
+          TMP_DATA_DIR=$(mktemp -d)
+          trap 'rm -rf "$TMP_DATA_DIR"' EXIT
+
           for dir in "''${PROVIDER_DIRS[@]}"; do
             echo "Mirroring providers from $dir..."
-            tofu -chdir="$dir" providers mirror -platform=linux_amd64 "$OUT_DIR/plugins"
+            DATA_DIR="$TMP_DATA_DIR/$dir"
+            mkdir -p "$DATA_DIR"
+            TF_DATA_DIR="$DATA_DIR" tofu -chdir="$dir" get
+            TF_DATA_DIR="$DATA_DIR" tofu -chdir="$dir" providers mirror -platform=linux_amd64 "$OUT_DIR/plugins"
           done
 
           cat > "$OUT_DIR/cli.tfrc" <<'EOF'
