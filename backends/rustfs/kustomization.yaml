@@ -9,7 +9,6 @@ resources:
 - oauth2-client.yaml
 - rustfs-root-secret.yaml
 - prometheus-rule.yaml
-- backup
 configMapGenerator:
 - name: rustfs-dashboard
   options:
