@@ -39,6 +39,7 @@ spec:
     policyEnforcementMode: "default"
     l7Proxy: false
 
+    devices: "enp+"
     kubeProxyReplacement: true
 
     encryption:
