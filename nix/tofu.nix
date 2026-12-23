@@ -61,6 +61,7 @@ in
               path    = "/etc/tofu-providers/plugins"
               include = ["registry.opentofu.org/*/*"]
             }
+            direct {}
           }
           EOF
 
