@@ -7,7 +7,17 @@ spec:
   proxyClass: tailscale-connector-class
   replicas: 2
   hostnamePrefix: *name
-  exitNode: true
   subnetRouter:
     advertiseRoutes:
     - 192.168.0.0/16
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/tailscale.com/connector_v1alpha1.json
+apiVersion: tailscale.com/v1alpha1
+kind: Connector
+metadata:
+  name: &exit-name home-exit
+spec:
+  proxyClass: tailscale-exit-node-class
+  replicas: 2
+  hostnamePrefix: *exit-name
+  exitNode: true
