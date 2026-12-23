@@ -15,10 +15,6 @@ spec:
         labelSelector:
           matchLabels:
             tailscale.com/parent-resource: home-network
-      tailscaleContainer:
-        env:
-        - name: TS_USERSPACE
-          value: "true"
   metrics:
     enable: true
     serviceMonitor:
