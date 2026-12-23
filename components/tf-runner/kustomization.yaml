@@ -30,5 +30,5 @@ patches:
           volumes:
           - name: tofu-providers
             image:
-              reference: ghcr.io/kevinastone/k8s-home/tofu-providers:main@sha256:460d12ea62664b0e307468b07024a4be87a399cc4ae8e11bc2b287032e14cc19
+              reference: ghcr.io/kevinastone/k8s-home/tofu-providers:main@sha256:d13097f2ed8b800ede013422c80d116c3f61e56a77339812b589e60de394ad9b
               pullPolicy: IfNotPresent
