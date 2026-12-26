@@ -33,9 +33,11 @@ spec:
   - name: backend-envoy-gateway
   - name: backend-one-password
   - name: backend-openbao
+  - name: backend-pocket-id
   - name: backend-postgres
   - name: operator-argo
   - name: operator-external-secrets
+  - name: operator-pocket-id
   - name: operator-postgres
   - name: operator-tofu-controller
   - name: repos

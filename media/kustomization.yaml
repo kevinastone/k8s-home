@@ -15,6 +15,7 @@ resources:
 - radarr
 - recyclarr
 - prowlarr
+- miniflux
 - transcoder
 - http-route.yaml
 - security-policy.yaml
