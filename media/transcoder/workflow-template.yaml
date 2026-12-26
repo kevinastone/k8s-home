@@ -164,7 +164,7 @@ spec:
             - transcode-hardware
 
     container:
-      image: ghcr.io/kevinastone/nix-containers/ffmpeg-argo:9.0.2@sha256:bc99c1152cbb0c398b223c75b0afc1ab6c1030ecc8d1808af309e9646f0c118f
+      image: ghcr.io/kevinastone/nix-containers/ffmpeg-argo:9.1@sha256:9931dc20d673a069ec3d846d8ae5828eca8ca1568259ade1899907455c7902f8
       command: [/scripts/transcode.sh]
       env:
       - name: FILEPATH
@@ -221,7 +221,7 @@ spec:
             - transcode-hardware
 
     container:
-      image: ghcr.io/kevinastone/nix-containers/ffmpeg-argo:9.0.2@sha256:bc99c1152cbb0c398b223c75b0afc1ab6c1030ecc8d1808af309e9646f0c118f
+      image: ghcr.io/kevinastone/nix-containers/ffmpeg-argo:9.1@sha256:9931dc20d673a069ec3d846d8ae5828eca8ca1568259ade1899907455c7902f8
       command: [/scripts/transcode.sh]
       env:
       - name: FILEPATH
@@ -280,7 +280,7 @@ spec:
         valueFrom:
           path: /tmp/media-info.json
     container:
-      image: ghcr.io/kevinastone/nix-containers/ffmpeg-argo:9.0.2@sha256:bc99c1152cbb0c398b223c75b0afc1ab6c1030ecc8d1808af309e9646f0c118f
+      image: ghcr.io/kevinastone/nix-containers/ffmpeg-argo:9.1@sha256:9931dc20d673a069ec3d846d8ae5828eca8ca1568259ade1899907455c7902f8
       command: [/scripts/probe-file.sh]
       args: ["{{inputs.parameters.filepath}}"]
       volumeMounts:
