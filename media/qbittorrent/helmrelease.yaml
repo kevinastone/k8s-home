@@ -23,7 +23,7 @@ spec:
           app:
             image:
               repository: ghcr.io/kevinastone/nix-containers/qbittorrent
-              tag: 5.3.1@sha256:94218e896695309b132e2b02eb8c5b82983653fca957415da4d0e4d04749d82a
+              tag: 5.3.1@sha256:a56f3df672faad8fbfa1ec5819bc5b69ee797235ec3df228ab9ef5f653de3a07
             env:
               UMASK: "022"
               QBT_TORRENTING_PORT:
@@ -49,7 +49,7 @@ spec:
           init-config:
             image: &busyboxImage
               repository: ghcr.io/kevinastone/nix-containers/busybox
-              tag: 1.37.0@sha256:c80ed8eb6bea3a4132608e6817d6f2ac33d2ab232076eba6c7146800c097fe41
+              tag: 1.37.0@sha256:7451daf7a288a842ae395cb1e4ffd32e72a8dbc6e34e794c8ceee17bb5a6aaf7
             command:
             - sh
             - -c

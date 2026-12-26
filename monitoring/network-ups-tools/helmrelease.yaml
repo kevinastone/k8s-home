@@ -26,7 +26,7 @@ spec:
           app:
             image:
               repository: ghcr.io/kevinastone/nix-containers/nut
-              tag: 2.8.5@sha256:905239b36ec23dffb0120337c9fea597f6de0ce29cbb48e4895391cec15893b2
+              tag: 2.8.5@sha256:9c59dfaccc78842d2b0ab9c527cfbe0dadb0f4e20e3c62ecde6e8259ae465499
             resources:
               limits:
                 device/ups: 1
@@ -38,7 +38,7 @@ spec:
           exporter:
             image:
               repository: ghcr.io/kevinastone/nix-containers/prometheus-nut-exporter
-              tag: 3.3.0@sha256:904b2d54cf75b0fa6d4498096d41403fea831023783a143a77ecc97019c78d47
+              tag: 3.3.0@sha256:aa8d0b710adedd00b74d1a9f31a951b49bd3d2fc5f4b8a6a7e43b96c865c1dd4
             args:
             - --nut.vars_enable=
             securityContext:
