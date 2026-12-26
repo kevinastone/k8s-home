@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: ghcr.io/miniflux/miniflux
-              tag: 2.3.7-distroless
+              tag: 2.3.7-distroless@sha256:0e0f97ba1f908b026a53a79813971d87e449992b115a375a41e8006b043fc6ed
             env:
               LISTEN_ADDR: 0.0.0.0:8080
               BASE_URL: https://miniflux.k8s.kevinastone.com
