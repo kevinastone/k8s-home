@@ -29,6 +29,6 @@ spec:
     runner:
       image:
         repository: ghcr.io/kevinastone/nix-containers/opentofu-runner
-        tag: 0.17.0@sha256:5550eacb4b5ec4082dd8d2158f5717b0c122e7cc1c7366ce69cbd7757d315f18
+        tag: 0.17.0@sha256:9e96b3406fd332b5d46afd63a74cd1fa2b604e83b16b6293920120db77731530
     awsPackage:
       install: false
