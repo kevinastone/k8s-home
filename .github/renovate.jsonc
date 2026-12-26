@@ -106,6 +106,14 @@
       "automerge": true
     },
     {
+      "description": ["Automerge Chrome Headless Shell milestone updates"],
+      "matchDatasources": ["docker"],
+      "matchPackageNames": [
+        "ghcr.io/kevinastone/nix-containers/chrome-headless-shell"
+      ],
+      "automerge": true
+    },
+    {
       "description": [
         "Track ClickHouse LTS (.3/.8) releases and current minor patches on a monthly schedule"
       ],
