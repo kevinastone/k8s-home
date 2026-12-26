@@ -18,7 +18,7 @@ spec:
           grant-privileges:
             image: &image
               repository: ghcr.io/kevinastone/nix-containers/peek-delivery-tracker
-              tag: main@sha256:cba60b092025838fa07979eafcc84e555861883694b8803e49cbcce961c5b0da
+              tag: main@sha256:272f48713ff08dea66a30d52bb0bd7bef9b88cb65e05a8f8bd92546f52760f48
             command:
             - psql
             - -X
