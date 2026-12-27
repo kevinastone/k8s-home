@@ -4,6 +4,7 @@ kind: Kustomization
 namespace: argo
 resources:
 - helmrelease.yaml
+- network-policy.yaml
 - prometheus-rule.yaml
 components:
 - ../../components/helmrelease

@@ -16,14 +16,6 @@ spec:
       for: 5m
       labels:
         severity: critical
-    - alert: ArgoEventsControllerDown
-      annotations:
-        summary: "Argo Events controller is down"
-        description: "Argo Events controller metrics target is unavailable or not being scraped."
-      expr: absent(up{namespace="argo", job="argo-events-controller-manager-metrics"} == 1)
-      for: 5m
-      labels:
-        severity: critical
     - alert: ArgoWorkflowFailed
       annotations:
         summary: "Argo Workflows in {{ $labels.phase }} state"

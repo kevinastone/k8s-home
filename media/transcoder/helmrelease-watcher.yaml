@@ -29,7 +29,7 @@ spec:
             - "--pattern"
             - "**/*.{mp4,mkv,avi,wmv,mov,mpg,mpeg,m4v,f4v,flv,m2ts}"
             - "/media/Transcode"
-            - "http://transcoder-webhook-eventsource-svc:12000/webhook"
+            - "http://argo-workflows-server.argo.svc.cluster.local:2746/api/v1/events/media/transcode"
     persistence:
       media:
         type: persistentVolumeClaim

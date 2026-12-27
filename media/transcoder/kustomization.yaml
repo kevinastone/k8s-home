@@ -5,9 +5,7 @@ resources:
 - rbac.yaml
 - workflow-template.yaml
 - helmrelease-watcher.yaml
-- eventsource.yaml
-- sensor.yaml
-- eventbus.yaml
+- workflow-event-binding.yaml
 configMapGenerator:
 - name: transcoder-scripts
   options:

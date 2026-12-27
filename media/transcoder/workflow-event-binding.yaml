@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://datreeio.github.io/CRDs-catalog/argoproj.io/workfloweventbinding_v1alpha1.json
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowEventBinding
+metadata:
+  name: transcoder
+  namespace: media
+spec:
+  event:
+    selector: discriminator == "transcode" && payload.path != ""
+  submit:
+    workflowTemplateRef:
+      name: transcoder-workflow
+    metadata:
+      generateName: transcode-job-
+    arguments:
+      parameters:
+      - name: filepath
+        valueFrom:
+          event: payload.path
+      - name: output_filepath
+        valueFrom:
+          event: payload.output_path
+          default: "Output/"
+      - name: replace_original
+        value: "true"
