@@ -22,14 +22,22 @@ spec:
               # Need to escape the braces for helm
               LYNCEUS_WEBHOOK_TEMPLATE: |-
                 {
-                  "path": "Transcode/{{ "{{" }} path {{ "}}" }}",
-                  "output_path": "Output/{{ "{{" }} path {{ "}}" }}"
+                  "resourceKind": "WorkflowTemplate",
+                  "resourceName": "transcoder-workflow",
+                  "submitOptions": {
+                    "generateName": "transcode-job-",
+                    "parameters": [
+                      "filepath=Transcode/{{ "{{" }} path {{ "}}" }}",
+                      "output_filepath=Output/{{ "{{" }} path {{ "}}" }}",
+                      "replace_original=true"
+                    ]
+                  }
                 }
             args:
             - "--pattern"
             - "**/*.{mp4,mkv,avi,wmv,mov,mpg,mpeg,m4v,f4v,flv,m2ts}"
             - "/media/Transcode"
-            - "http://argo-workflows-server.argo.svc.cluster.local:2746/api/v1/events/media/transcode"
+            - "http://argo-workflows-server.argo.svc.cluster.local:2746/api/v1/workflows/media/submit"
     persistence:
       media:
         type: persistentVolumeClaim
