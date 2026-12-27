@@ -82,7 +82,7 @@ spec:
           app:
             image:
               repository: ghcr.io/kevinastone/nix-containers/sabnzbd
-              tag: 5.2.0@sha256:23a049b1d5ac7856eede7a7c94a61dfdac7d2744378c90538f56d6d115c61960
+              tag: 5.2.0@sha256:a0bd207e913160a2e3a4242b31ac01ab5c751d69e3f9d37ccf9765eda3750353
             env:
               UMASK: "022"
             probes:
