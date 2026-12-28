@@ -18,5 +18,7 @@ nameReference:
     kind: HelmRelease
   - path: spec/values/controllers/main/containers/main/envFrom/secretRef/name
     kind: HelmRelease
+  - path: spec/values/extraConfigSecrets/name
+    kind: HelmRelease
   - path: spec/secretRef/name
     kind: Receiver

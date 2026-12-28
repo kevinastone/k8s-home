@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- database.yaml
+- helmrelease.yaml
+- http-route.yaml
+components:
+- ../../components/kustomizeconfig
+secretGenerator:
+- name: blip-watchlists
+  files:
+  - 20-watchlists.yaml=secrets/watchlists.yaml.encrypted
