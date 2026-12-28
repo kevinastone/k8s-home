@@ -5,7 +5,6 @@ resources:
 - database.yaml
 - helmrelease.yaml
 - http-route.yaml
-- network-policy.yaml
 components:
 - ../../components/kustomizeconfig
 secretGenerator:

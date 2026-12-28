@@ -11,7 +11,7 @@ spec:
       interval: 12h
       url: oci://ghcr.io/kevinastone/blip/charts/blip
       ref:
-        tag: 0.1.0
+        tag: 0.1.2
   values:
     database:
       url: "postgres://$(postgres_user):$(postgres_password)@$(postgres_host):$(postgres_port)/blip?sslmode=require"
@@ -38,3 +38,30 @@ spec:
       tags:
       - blip
       auto_mark_read: true
+    networkPolicy:
+      enabled: true
+      extraEgress:
+      - to:
+        - podSelector:
+            matchLabels:
+              cnpg.io/cluster: postgres
+        ports:
+        - protocol: TCP
+          port: 5432
+      - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: sabnzbd
+        ports:
+        - protocol: TCP
+          port: 8080
+      - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: qbittorrent
+        ports:
+        - protocol: TCP
+          port: 8080
+    metrics:
+      serviceMonitor:
+        enabled: true
