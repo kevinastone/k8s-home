@@ -15,7 +15,6 @@ resources:
 - radarr
 - recyclarr
 - prowlarr
-- miniflux
 - blip
 - transcoder
 - http-route.yaml
