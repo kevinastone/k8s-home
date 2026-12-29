@@ -6,7 +6,7 @@ metadata:
   annotations:
     gethomepage.dev/enabled: "true"
     gethomepage.dev/group: Media
-    gethomepage.dev/icon: mdi-rss
+    gethomepage.dev/icon: /assets/custom/blip.svg
     gethomepage.dev/name: Blip
     gethomepage.dev/weight: "65"
 spec:
