@@ -6,6 +6,7 @@ metadata:
   annotations:
     gethomepage.dev/enabled: "true"
     gethomepage.dev/group: Media
+    gethomepage.dev/href: https://blip.k8s.kevinastone.com
     gethomepage.dev/icon: /assets/custom/blip.svg
     gethomepage.dev/name: Blip
     gethomepage.dev/weight: "65"
@@ -17,6 +18,16 @@ spec:
   hostnames:
   - blip.k8s.kevinastone.com
   rules:
+  - backendRefs:
+    - name: blip
+      port: 80
+    matches:
+    - path:
+        type: Exact
+        value: /api/v1/events
+    timeouts:
+      request: 0s
+      backendRequest: 0s
   - backendRefs:
     - name: blip
       port: 80
