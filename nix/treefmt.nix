@@ -12,6 +12,7 @@
 
         settings.global.excludes = [
           "**/secrets/*.encrypted"
+          "**/secrets/*.encrypted.*"
           "**/*sops.yaml"
           ".sops.yaml"
         ];

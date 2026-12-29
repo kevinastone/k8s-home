@@ -10,4 +10,4 @@ components:
 secretGenerator:
 - name: blip-watchlists
   files:
-  - 20-watchlists.yaml=secrets/watchlists.yaml.encrypted
+  - 20-watchlists.yaml=secrets/watchlists.encrypted.yaml
