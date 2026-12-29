@@ -11,7 +11,7 @@ spec:
       interval: 12h
       url: oci://ghcr.io/kevinastone/blip/charts/blip
       ref:
-        tag: 0.1.5
+        tag: 0.2.0
   values:
     database:
       url: "postgres://$(postgres_user):$(postgres_password)@$(postgres_host):$(postgres_port)/blip?sslmode=require"
@@ -27,17 +27,17 @@ spec:
     secretTargets:
     - id: sabnzbd
       name: SABnzbd
-      kind: sabnzbd
-      url: http://sabnzbd.media.svc:8080
-      api_key: "${SABNZBD__API_KEY}"
       auto_mark_read: true
+      sabnzbd:
+        url: http://sabnzbd.media.svc:8080
+        api_key: "${SABNZBD__API_KEY}"
     - id: qbittorrent
       name: qBittorrent
-      kind: qbittorrent
-      url: http://qbittorrent.media.svc:8080
-      tags:
-      - blip
       auto_mark_read: true
+      qbittorrent:
+        url: http://qbittorrent.media.svc:8080
+        tags:
+        - blip
     networkPolicy:
       enabled: true
       extraEgress:
