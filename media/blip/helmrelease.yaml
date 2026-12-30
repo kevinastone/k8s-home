@@ -11,7 +11,7 @@ spec:
       interval: 12h
       url: oci://ghcr.io/kevinastone/blip/charts/blip
       ref:
-        tag: 0.2.2
+        tag: 0.3.0
   values:
     database:
       url: "postgres://$(postgres_user):$(postgres_password)@$(postgres_host):$(postgres_port)/blip?sslmode=require"
