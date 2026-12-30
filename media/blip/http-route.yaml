@@ -9,7 +9,7 @@ metadata:
     gethomepage.dev/href: https://blip.k8s.kevinastone.com
     gethomepage.dev/icon: /assets/custom/blip.svg
     gethomepage.dev/name: Blip
-    gethomepage.dev/weight: "65"
+    gethomepage.dev/weight: 15
     gethomepage.dev/widget.type: prometheusmetric
     gethomepage.dev/widget.url: http://vmselect-vm-stack.victoria-metrics.svc:8481/select/0/prometheus
     gethomepage.dev/widget.refreshInterval: "30000"
