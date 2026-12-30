@@ -10,6 +10,12 @@ metadata:
     gethomepage.dev/icon: /assets/custom/blip.svg
     gethomepage.dev/name: Blip
     gethomepage.dev/weight: "65"
+    gethomepage.dev/widget.type: prometheusmetric
+    gethomepage.dev/widget.url: http://vmselect-vm-stack.victoria-metrics.svc:8481/select/0/prometheus
+    gethomepage.dev/widget.refreshInterval: "30000"
+    gethomepage.dev/widget.metrics.0.label: Unread
+    gethomepage.dev/widget.metrics.0.query: sum(blip_entries_total{status="unread"})
+    gethomepage.dev/widget.metrics.0.format.type: number
 spec:
   parentRefs:
   - name: auth-gateway
