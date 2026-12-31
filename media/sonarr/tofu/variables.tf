@@ -41,15 +41,3 @@ variable "sabnzbd_tv_category" {
   default     = "tv"
 }
 
-variable "NZBGEEK_API_KEY" {
-  type        = string
-  description = "NZBGeek API key"
-  sensitive   = true
-}
-
-variable "NINJACENTRAL_API_KEY" {
-  type        = string
-  description = "NinjaCentral API key"
-  sensitive   = true
-}
-

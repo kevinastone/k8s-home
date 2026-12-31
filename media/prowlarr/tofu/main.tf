@@ -56,6 +56,14 @@ resource "prowlarr_indexer" "ninjacentral" {
       sensitive_value = var.NINJACENTRAL_API_KEY
     },
     {
+      name         = "baseSettings.queryLimit"
+      number_value = 100
+    },
+    {
+      name         = "baseSettings.grabLimit"
+      number_value = 20
+    },
+    {
       name         = "baseSettings.limitsUnit"
       number_value = 0
     },
@@ -74,6 +82,24 @@ resource "prowlarr_download_client_sabnzbd" "sabnzbd" {
   port     = var.sabnzbd_port
   api_key  = var.sabnzbd_api_key
   category = "*"
+}
+
+resource "prowlarr_application_radarr" "radarr" {
+  name            = "Radarr"
+  sync_level      = "fullSync"
+  base_url        = var.radarr_url
+  prowlarr_url    = var.prowlarr_url
+  api_key         = var.radarr_api_key
+  sync_categories = [2000, 2010, 2020, 2030, 2040, 2045, 2050, 2060]
+}
+
+resource "prowlarr_application_sonarr" "sonarr" {
+  name            = "Sonarr"
+  sync_level      = "fullSync"
+  base_url        = var.sonarr_url
+  prowlarr_url    = var.prowlarr_url
+  api_key         = var.sonarr_api_key
+  sync_categories = [5000, 5020, 5030, 5040, 5045]
 }
 
 
