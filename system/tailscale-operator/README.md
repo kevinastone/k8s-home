@@ -20,15 +20,18 @@ When creating the OAuth client in the Tailscale admin console, ensure the follow
 
 ### 3. Tailscale ACL Configuration
 
-To permit the operator to register and tag nodes, you must configure tag ownership in your Tailscale Access Control List (ACL) policy:
+To permit the operator to register and tag nodes—and to auto-approve subnet routes and exit nodes advertised by `Connector` resources—configure `tagOwners` and `autoApprovers` in your Tailscale Access Control List (ACL) policy:
 
 ```json
 "tagOwners": {
   "tag:k8s-operator": [],
   "tag:k8s": ["tag:k8s-operator"]
+},
+"autoApprovers": {
+  "routes": {
+    "192.168.0.0/16": ["tag:k8s"],
+    "10.96.0.0/12": ["tag:k8s"]
+  },
+  "exitNode": ["tag:k8s"]
 }
 ```
-
-### 4. Route Approval
-
-Once the operator deploys the subnet router, go to the Tailscale Admin Console, select the `home-network` device, click **Edit route settings**, and check the box to approve `192.168.0.0/16`. This only needs to be performed once.
