@@ -50,14 +50,3 @@ resource "sonarr_indexer_newznab" "ninjacentral" {
   categories                = [5000, 5020, 5030, 5040, 5045]
   priority                  = 25
 }
-
-resource "sonarr_indexer_newznab" "ninjacentral" {
-  name                      = "NinjaCentral"
-  enable_rss                = true
-  enable_automatic_search   = true
-  enable_interactive_search = true
-  base_url                  = "https://ninjacentral.co.za"
-  api_path                  = "/api"
-  api_key                   = var.NINJACENTRAL_API_KEY
-  categories                = [5000, 5020, 5030, 5040, 5045]
-}
