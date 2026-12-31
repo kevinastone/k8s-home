@@ -55,6 +55,10 @@ spec:
             - -t
             - TWEAKNEWS_PASSWORD=$(TWEAKNEWS_PASSWORD)
             - -t
+            - NEWSDEMON_USERNAME=$(NEWSDEMON_USERNAME)
+            - -t
+            - NEWSDEMON_PASSWORD=$(NEWSDEMON_PASSWORD)
+            - -t
             - SABNZBD_API_KEY=$(SABNZBD__API_KEY)
             - -t
             - SABNZBD_NZB_KEY=$(SABNZBD__NZB_KEY)
@@ -70,6 +74,8 @@ spec:
                 name: newshosting-secret
             - secretRef:
                 name: tweaknews-secret
+            - secretRef:
+                name: newsdemon-secret
             - secretRef:
                 name: nzbgeek-secret
             - secretRef:

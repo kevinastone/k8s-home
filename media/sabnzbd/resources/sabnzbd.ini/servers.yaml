@@ -11,5 +11,11 @@ servers:
   username_env: TWEAKNEWS_USERNAME
   password_env: TWEAKNEWS_PASSWORD
   priority: 1
+- name: news.newsdemon.com
+  displayname: NewsDemon
+  port: 563
+  connections: 50
+  username_env: NEWSDEMON_USERNAME
+  password_env: NEWSDEMON_PASSWORD
 
 
