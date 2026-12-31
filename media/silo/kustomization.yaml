@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- database.yaml
+- terraform.yaml
+- secret.yaml
+- oauth2-client.yaml
+- helmrelease.yaml
+- http-route.yaml
+components:
+- ../../components/kustomizeconfig
+configMapGenerator:
+- name: silo-config
+  files:
+  - resources/deployment.yaml
+secretGenerator:
+- name: silo-secret
+  options:
+    disableNameSuffixHash: true
+  files:
+  - SECRET_KEY=secrets/secret-key.encrypted

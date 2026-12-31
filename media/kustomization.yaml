@@ -9,6 +9,7 @@ resources:
 - volume-incoming.yaml
 - volume-media.yaml
 - postgres
+- dragonfly
 - qbittorrent
 - sabnzbd
 - sonarr
@@ -16,6 +17,7 @@ resources:
 - recyclarr
 - prowlarr
 - blip
+- silo
 - transcoder
 - http-route.yaml
 - security-policy.yaml

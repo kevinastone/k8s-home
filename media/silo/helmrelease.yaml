@@ -1,0 +1,167 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/refs/heads/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: silo
+spec:
+  interval: 5m
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+    namespace: flux-system
+  values:
+    controllers:
+      main:
+        strategy: Recreate
+        annotations:
+          reloader.stakater.com/auto: "true"
+        pod:
+          terminationGracePeriodSeconds: 60
+        containers:
+          app:
+            image:
+              repository: ghcr.io/silo-server/silo-server
+              tag: 0.24.1@sha256:21c6d5087aa5df480e1512c8681f8b4951bfd150bb76f7c4743abdf9cb5c1f86
+            command:
+            - silo
+            env:
+              MODE: integrated
+              PORT: &port 8080
+              JF_PORT: &jfPort 8096
+              ABS_PORT: "13378"
+              SILO_SERVER_NAME: Silo
+              SILO_PUBLIC_URL: https://silo.k8s.kevinastone.com
+              SILO_JELLYFIN_ENABLED: "true"
+              SILO_JELLYFIN_PUBLIC_URL: https://jellyfin.k8s.kevinastone.com
+              SILO_JELLYFIN_SERVER_NAME: Silo
+              SILO_AUDIOBOOKSHELF_ENABLED: "false"
+              SILO_SIGNUP_ENABLED: "false"
+              SILO_TRANSCODE_ENABLED: "false"
+              SILO_LOG_LEVEL: info
+              SILO_LOG_FORMAT: json
+              SILO_BACKUP_ENABLED: "false"
+              SILO_BACKUP_BEFORE_UPGRADE: "false"
+              POSTGRES_TUNE: "off"
+              SILO_NET_TCP_CONGESTION: "off"
+              SILO_NET_TCP_SEND_BUFFER: "off"
+              SILO_PLUGIN_CACHE_DIR: /var/lib/silo/plugins
+              SILO_CONFIG_FILE: /config/deployment.yaml
+              SILO_METRICS_LISTEN: "0.0.0.0:9091"
+              SILO_ARTWORK_STORAGE: s3
+              SILO_S3_PUBLIC_ENDPOINT: https://s3.k8s.kevinastone.com
+              SILO_S3_PUBLIC_REGION: us-east-1
+              SILO_S3_PUBLIC_BUCKET: silo-artwork
+              SILO_S3_PUBLIC_PATH_STYLE: "true"
+              SILO_S3_PUBLIC_URL_AUTH: presigned
+              SILO_S3_PUBLIC_ACCESS_KEY: "$(s3_AWS_ACCESS_KEY_ID)"
+              SILO_S3_PUBLIC_SECRET_KEY: "$(s3_AWS_SECRET_ACCESS_KEY)"
+              DATABASE_URL: "postgres://$(postgres_user):$(postgres_password)@$(postgres_host):$(postgres_port)/silo?sslmode=require"
+              REDIS_URL: "redis://dragonfly.media.svc:6379/0"
+            envFrom:
+            - prefix: postgres_
+              secretRef:
+                name: postgres-app
+            - prefix: s3_
+              secretRef:
+                name: silo-s3-creds
+            - secretRef:
+                name: silo-secret
+            - secretRef:
+                name: silo-oidc-credentials
+            probes:
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/v1/ready
+                    port: *port
+                  initialDelaySeconds: 5
+                  periodSeconds: 5
+                  timeoutSeconds: 3
+                  failureThreshold: 60
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/v1/ready
+                    port: *port
+                  periodSeconds: 10
+                  timeoutSeconds: 3
+                  failureThreshold: 3
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/v1/health
+                    port: *port
+                  periodSeconds: 10
+                  timeoutSeconds: 3
+                  failureThreshold: 3
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: {drop: ["ALL"]}
+            resources:
+              requests:
+                cpu: 200m
+                memory: 512Mi
+              limits:
+                memory: 2Gi
+    defaultPodOptions:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 100
+        fsGroup: 100
+        fsGroupChangePolicy: OnRootMismatch
+    service:
+      app:
+        controller: main
+        ports:
+          http:
+            port: *port
+          jellyfin:
+            port: *jfPort
+          metrics:
+            port: 9091
+    serviceMonitor:
+      app:
+        serviceName: silo
+        endpoints:
+        - port: metrics
+          scheme: http
+          path: /metrics
+          interval: 30s
+    persistence:
+      config:
+        type: configMap
+        name: silo-config
+        globalMounts:
+        - path: /config/deployment.yaml
+          subPath: deployment.yaml
+          readOnly: true
+      data:
+        type: persistentVolumeClaim
+        storageClass: longhorn
+        accessMode: ReadWriteOnce
+        size: 5Gi
+        globalMounts:
+        - path: /var/lib/silo/plugins
+          subPath: plugins
+        - path: /var/lib/silo/compat
+          subPath: compat
+      tmp:
+        type: emptyDir
+        globalMounts:
+        - path: /tmp
+      media:
+        type: persistentVolumeClaim
+        existingClaim: media-media
+        globalMounts:
+        - path: /mnt/media
+          readOnly: true

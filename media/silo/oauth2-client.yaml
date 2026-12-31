@@ -1,0 +1,21 @@
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+  name: silo
+spec:
+  name: Silo
+  clientID: silo
+  callbackUrls:
+  - https://silo.k8s.kevinastone.com/api/v2/auth/oauth/callback
+  pkceEnabled: false
+  skipConsent: true
+  allowedUserGroups:
+  - name: media
+    namespace: pocket-id
+  - name: admins
+    namespace: pocket-id
+  # 1 year (in minutes)
+  refreshTokenDurationMinutes: 525600
+  secret:
+    keys:
+      clientSecret: OIDC_CLIENT_SECRET

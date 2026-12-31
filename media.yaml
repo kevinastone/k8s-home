@@ -35,7 +35,9 @@ spec:
   - name: backend-openbao
   - name: backend-pocket-id
   - name: backend-postgres
+  - name: backend-rustfs
   - name: operator-argo
+  - name: operator-dragonfly
   - name: operator-external-secrets
   - name: operator-pocket-id
   - name: operator-postgres

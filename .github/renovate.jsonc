@@ -43,7 +43,8 @@
       "description": "Track OCI image volume references",
       "managerFilePatterns": [
         "/(^|/)workflow-template\\.yaml$/",
-        "/^components/tf-runner/kustomization\\.yaml$/"
+        "/^components/tf-runner/kustomization\\.yaml$/",
+        "/^media/postgres/kustomization\\.yaml$/"
       ],
       "matchStrings": [
         "reference:\\s*[\"']?(?<depName>[^\\s\"':@]+):(?<currentValue>[^\\s\"':@]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?[\"']?"
