@@ -21,6 +21,8 @@ spec:
   - kind: Secret
     name: nzbgeek-secret
   - kind: Secret
+    name: ninjacentral-secret
+  - kind: Secret
     name: sabnzbd-secret
     varsKeys:
     - sabnzbd_api_key
