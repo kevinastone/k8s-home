@@ -57,11 +57,11 @@ resource "prowlarr_indexer" "ninjacentral" {
     },
     {
       name         = "baseSettings.queryLimit"
-      number_value = 100
+      number_value = 2000
     },
     {
       name         = "baseSettings.grabLimit"
-      number_value = 20
+      number_value = 450
     },
     {
       name         = "baseSettings.limitsUnit"
