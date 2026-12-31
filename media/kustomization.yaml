@@ -3,8 +3,6 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: media
 resources:
-- ninjacentral-secret.yaml
-- nzbgeek-secret.yaml
 - vpn-secret.yaml
 - volume-downloads.yaml
 - volume-incoming.yaml

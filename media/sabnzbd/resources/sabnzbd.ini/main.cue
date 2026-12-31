@@ -10,7 +10,4 @@ out: """
 
 	[servers]
 	\(strings.Join([for s in servers {s.out}], "\n\n"))
-
-	[rss]
-	\(strings.Join([for show in shows {show.out}], "\n\n"))
 	"""

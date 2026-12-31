@@ -41,11 +41,7 @@ spec:
             - export
             - /template:sabnzbd
             - /template/categories.yaml
-            - /template/filters.yaml
             - /template/servers.yaml
-            - /template/shows.yaml
-            - -t
-            - NZBGEEK_API_KEY=$(NZBGEEK_API_KEY)
             - -t
             - NEWSHOSTING_USERNAME=$(NEWSHOSTING_USERNAME)
             - -t
@@ -76,8 +72,6 @@ spec:
                 name: tweaknews-secret
             - secretRef:
                 name: newsdemon-secret
-            - secretRef:
-                name: nzbgeek-secret
             - secretRef:
                 name: sabnzbd-secret
             securityContext:
