@@ -9,7 +9,6 @@ resources:
 - volume-incoming.yaml
 - volume-media.yaml
 - postgres
-- dragonfly
 - qbittorrent
 - sabnzbd
 - sonarr
@@ -26,6 +25,7 @@ components:
 - ../components/namespace
 - ../components/goldilocks
 - ../components/tf-runner
+- ../components/dragonfly
 - ../components/netpol/isolate-ingress
 - ../components/netpol/allow-envoy
 - ../components/netpol/allow-homepage

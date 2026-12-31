@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+resources:
+- s3-creds.yaml
+patches:
+- target:
+    group: dragonflydb.io
+    version: v1alpha1
+    kind: Dragonfly
+    name: dragonfly
+  patch: |-
+    - op: add
+      path: /spec/args/-
+      value: --s3_endpoint=s3.k8s.kevinastone.com
+    - op: add
+      path: /spec/args/-
+      value: --dbfilename=dump
+- patch: |-
+    apiVersion: dragonflydb.io/v1alpha1
+    kind: Dragonfly
+    metadata:
+      name: dragonfly
+    spec:
+      env:
+      - name: AWS_ACCESS_KEY_ID
+        valueFrom:
+          secretKeyRef:
+            name: dragonfly-s3-creds
+            key: AWS_ACCESS_KEY_ID
+      - name: AWS_SECRET_ACCESS_KEY
+        valueFrom:
+          secretKeyRef:
+            name: dragonfly-s3-creds
+            key: AWS_SECRET_ACCESS_KEY
+      snapshot:
+        cron: "*/5 * * * *"
+        dir: "s3://dragonfly/CHANGE_ME"

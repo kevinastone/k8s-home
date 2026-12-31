@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/dragonflydb.io/dragonfly_v1alpha1.json
+apiVersion: dragonflydb.io/v1alpha1
+kind: Dragonfly
+metadata:
+  name: dragonfly
+spec:
+  replicas: 1
+  args:
+  - --proactor_threads=1
+  # Workaround for io_uring SQPOLL pinning an idle worker thread into iowait state on Core 0
+  # Fixed in Linux kernel 6.15+: https://github.com/axboe/liburing/issues/943
+  # Ref: https://github.com/dragonflydb/dragonfly/issues/2270#issuecomment-1845188470
+  - --force_epoll
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
