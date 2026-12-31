@@ -20,10 +20,8 @@ spec:
         containers:
           app:
             image:
-              repository: ghcr.io/silo-server/silo-server
-              tag: 0.24.1@sha256:21c6d5087aa5df480e1512c8681f8b4951bfd150bb76f7c4743abdf9cb5c1f86
-            command:
-            - silo
+              repository: ghcr.io/kevinastone/nix-containers/silo-plugins
+              tag: 0.24.1
             env:
               MODE: integrated
               PORT: &port 8080
