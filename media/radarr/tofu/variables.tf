@@ -46,6 +46,12 @@ variable "NZBGEEK_API_KEY" {
   sensitive   = true
 }
 
+variable "NINJACENTRAL_API_KEY" {
+  type        = string
+  description = "NinjaCentral API key"
+  sensitive   = true
+}
+
 
 variable "qbittorrent_host" {
   type        = string

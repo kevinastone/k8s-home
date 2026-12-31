@@ -24,3 +24,5 @@ spec:
     - sabnzbd_api_key
   - kind: Secret
     name: nzbgeek-secret
+  - kind: Secret
+    name: ninjacentral-secret
