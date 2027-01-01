@@ -31,6 +31,14 @@ spec:
     varsKeys:
     - radarr_api_key
   - kind: Secret
+    name: radarr-mobile-secret
+    varsKeys:
+    - radarr_mobile_api_key
+  - kind: Secret
     name: sonarr-secret
     varsKeys:
     - sonarr_api_key
+  - kind: Secret
+    name: sonarr-mobile-secret
+    varsKeys:
+    - sonarr_mobile_api_key

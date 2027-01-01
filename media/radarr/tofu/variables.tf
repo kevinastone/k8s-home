@@ -51,3 +51,33 @@ variable "qbittorrent_port" {
   description = "qBittorrent port"
   default     = 8080
 }
+
+variable "mobile_radarr_url" {
+  type        = string
+  description = "Radarr Mobile API URL"
+  default     = "http://radarr-mobile:7878"
+}
+
+variable "radarr_mobile_api_key" {
+  type        = string
+  description = "Radarr Mobile API key"
+  sensitive   = true
+}
+
+variable "mobile_root_folder_path" {
+  type        = string
+  description = "Radarr Mobile root folder path"
+  default     = "/storage/media/movies-mobile"
+}
+
+variable "mobile_quality_profile_name" {
+  type        = string
+  description = "Quality profile name synced by Recyclarr for Radarr Mobile"
+  default     = "Mobile (x265)"
+}
+
+variable "sabnzbd_movie_mobile_category" {
+  type        = string
+  description = "SABnzbd category for Movies Mobile"
+  default     = "movies-mobile"
+}

@@ -33,3 +33,39 @@ spec:
   localeCType: C
   template: template0
   databaseReclaimPolicy: delete
+---
+# yaml-language-server: $schema=https://datreeio.github.io/CRDs-catalog/postgresql.cnpg.io/database_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: sonarr-mobile-main-db
+spec:
+  name: sonarr_mobile_main
+  owner: app
+  cluster:
+    name: postgres
+  encoding: UTF8
+  localeProvider: builtin
+  builtinLocale: PG_UNICODE_FAST
+  localeCollate: C
+  localeCType: C
+  template: template0
+  databaseReclaimPolicy: retain
+---
+# yaml-language-server: $schema=https://datreeio.github.io/CRDs-catalog/postgresql.cnpg.io/database_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: sonarr-mobile-log-db
+spec:
+  name: sonarr_mobile_log
+  owner: app
+  cluster:
+    name: postgres
+  encoding: UTF8
+  localeProvider: builtin
+  builtinLocale: PG_UNICODE_FAST
+  localeCollate: C
+  localeCType: C
+  template: template0
+  databaseReclaimPolicy: delete

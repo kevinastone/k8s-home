@@ -63,3 +63,47 @@ radarr:
       assign_scores_to:
       - name: Mobile (x265)
         score: 2500
+
+  radarr-mobile:
+    base_url: http://radarr-mobile:7878
+    api_key: !env_var MOBILE_RADARR__AUTH__APIKEY
+    delete_old_custom_formats: true
+
+    media_management:
+      propers_and_repacks: do_not_prefer
+
+    media_naming:
+      folder: default
+      movie:
+        rename: true
+        standard: standard
+
+    quality_definition:
+      type: movie
+
+    quality_profiles:
+    - trash_id: e8c5acb741363a0dbda67d3978f4912f # WEB 1080p
+      name: Mobile (x265)
+      reset_unmatched_scores:
+        enabled: true
+      upgrade:
+        allowed: true
+        until_quality: 1080p (Combined)
+      qualities:
+      - name: 1080p (Combined)
+        qualities:
+        - WEBDL-1080p
+        - WEBRip-1080p
+        - Bluray-1080p
+      - name: 720p (Combined)
+        qualities:
+        - WEBDL-720p
+        - WEBRip-720p
+        - Bluray-720p
+
+    custom_formats:
+    - trash_ids:
+      - dc98083864ea246d05a42df0d05f81cc # x265 (HD)
+      assign_scores_to:
+      - name: Mobile (x265)
+        score: 2500

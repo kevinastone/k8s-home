@@ -1,0 +1,129 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/refs/heads/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: sonarr-mobile
+spec:
+  interval: 5m
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+    namespace: flux-system
+  values:
+    controllers:
+      main:
+        strategy: Recreate
+        annotations:
+          reloader.stakater.com/auto: "true"
+        initContainers:
+          init-dirs:
+            image:
+              repository: ghcr.io/kevinastone/nix-containers/busybox
+              tag: 1.37.0@sha256:7451daf7a288a842ae395cb1e4ffd32e72a8dbc6e34e794c8ceee17bb5a6aaf7
+            command:
+            - /bin/sh
+            - -c
+            args:
+            - mkdir -p /downloads/tv-mobile /storage/media/tv-mobile
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                - ALL
+        containers:
+          app:
+            image:
+              repository: ghcr.io/kevinastone/nix-containers/sonarr
+              tag: 5.0.0.2997@sha256:79aa73be4929f5e275a816d9015ff25eb0d8b43785e01c7af2940161465d1023
+            env:
+              SONARR__APP__INSTANCENAME: Sonarr Mobile
+              SONARR__APP__THEME: dark
+              SONARR__AUTH__METHOD: External
+              SONARR__AUTH__REQUIRED: DisabledForLocalAddresses
+              SONARR__LOG__ANALYTICSENABLED: "False"
+              SONARR__LOG__DBENABLED: "False"
+              SONARR__LOG__LEVEL: info
+              SONARR__PORT: &port 8989
+              SONARR__POSTGRES__HOST: "$(postgres_host)"
+              SONARR__POSTGRES__PORT: "$(postgres_port)"
+              SONARR__POSTGRES__USER: "$(postgres_user)"
+              SONARR__POSTGRES__PASSWORD: "$(postgres_password)"
+              SONARR__POSTGRES__MAINDB: sonarr_mobile_main
+              SONARR__POSTGRES__LOGDB: sonarr_mobile_log
+              SONARR__SERVER__ALLOWEDHOSTS: "sonarr-mobile,sonarr-mobile.media,sonarr-mobile.media.svc,sonarr-mobile.media.svc.cluster.local,sonarr-mobile.k8s.kevinastone.com"
+              SONARR__UPDATE__MECHANISM: None
+              SONARR__UPDATE__AUTOMATICALLY: "False"
+            envFrom:
+            - prefix: postgres_
+              secretRef:
+                name: postgres-app
+            - secretRef:
+                name: sonarr-mobile-secret
+            probes:
+              liveness: &probes
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /ping
+                    port: *port
+                    httpHeaders:
+                    - name: Host
+                      value: localhost
+                  initialDelaySeconds: 0
+                  periodSeconds: 10
+                  timeoutSeconds: 1
+                  failureThreshold: 3
+              readiness: *probes
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: {drop: ["ALL"]}
+            resources:
+              requests:
+                cpu: 100m
+                memory: 512Mi
+              limits:
+                memory: 2Gi
+    defaultPodOptions:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 100
+        fsGroup: 100
+        fsGroupChangePolicy: OnRootMismatch
+    service:
+      app:
+        controller: main
+        ports:
+          http:
+            port: *port
+    persistence:
+      config:
+        type: emptyDir
+        globalMounts:
+        - path: /config
+      tmp:
+        type: emptyDir
+        globalMounts:
+        - path: /tmp
+      media:
+        type: persistentVolumeClaim
+        existingClaim: media-media
+        globalMounts:
+        - path: /storage/media
+      downloads:
+        type: persistentVolumeClaim
+        existingClaim: media-downloads
+        globalMounts:
+        - path: /downloads
+          subPath: sabnzbd
+      media-cover:
+        type: persistentVolumeClaim
+        storageClass: longhorn
+        accessMode: ReadWriteOnce
+        size: 2Gi
+        globalMounts:
+        - path: /config/MediaCover

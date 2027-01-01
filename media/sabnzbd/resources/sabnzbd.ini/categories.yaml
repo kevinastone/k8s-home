@@ -5,5 +5,9 @@ categories:
   priority: 0
 - name: movies
   dir: /downloads/movies
+- name: movies-mobile
+  dir: /downloads/movies-mobile
 - name: tv
   dir: /downloads/tv
+- name: tv-mobile
+  dir: /downloads/tv-mobile

@@ -29,3 +29,34 @@ spec:
     - path:
         type: PathPrefix
         value: /
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/gateway.networking.k8s.io/httproute_v1.json
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: radarr-mobile
+  annotations:
+    gethomepage.dev/enabled: "true"
+    gethomepage.dev/group: Media
+    gethomepage.dev/icon: /assets/icons/svg/radarr.svg
+    gethomepage.dev/name: Radarr Mobile
+    gethomepage.dev/weight: 35
+    gethomepage.dev/widget.type: radarr
+    gethomepage.dev/widget.url: http://radarr-mobile.media.svc:7878
+    gethomepage.dev/widget.key: "{{HOMEPAGE_VAR_RADARR_MOBILE_API_KEY}}"
+    gethomepage.dev/widget.enableQueue: "false"
+spec:
+  parentRefs:
+  - name: auth-gateway
+    namespace: envoy
+    sectionName: https
+  hostnames:
+  - radarr-mobile.k8s.kevinastone.com
+  rules:
+  - backendRefs:
+    - name: radarr-mobile
+      port: 7878
+    matches:
+    - path:
+        type: PathPrefix
+        value: /

@@ -52,6 +52,18 @@ variable "radarr_api_key" {
   sensitive   = true
 }
 
+variable "radarr_mobile_url" {
+  type        = string
+  description = "Radarr Mobile API URL"
+  default     = "http://radarr-mobile:7878"
+}
+
+variable "radarr_mobile_api_key" {
+  type        = string
+  description = "Radarr Mobile API key"
+  sensitive   = true
+}
+
 variable "sonarr_url" {
   type        = string
   description = "Sonarr API URL"
@@ -61,6 +73,18 @@ variable "sonarr_url" {
 variable "sonarr_api_key" {
   type        = string
   description = "Sonarr API key"
+  sensitive   = true
+}
+
+variable "sonarr_mobile_url" {
+  type        = string
+  description = "Sonarr Mobile API URL"
+  default     = "http://sonarr-mobile:8989"
+}
+
+variable "sonarr_mobile_api_key" {
+  type        = string
+  description = "Sonarr Mobile API key"
   sensitive   = true
 }
 

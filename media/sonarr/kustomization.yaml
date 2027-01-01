@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
 - external-secret.yaml
 - helmrelease.yaml
+- helmrelease-mobile.yaml
 - http-route.yaml
 - terraform.yaml
 - databases.yaml

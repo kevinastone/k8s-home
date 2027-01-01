@@ -41,3 +41,33 @@ variable "sabnzbd_tv_category" {
   default     = "tv"
 }
 
+variable "mobile_sonarr_url" {
+  type        = string
+  description = "Sonarr Mobile API URL"
+  default     = "http://sonarr-mobile:8989"
+}
+
+variable "sonarr_mobile_api_key" {
+  type        = string
+  description = "Sonarr Mobile API key"
+  sensitive   = true
+}
+
+variable "mobile_root_folder_path" {
+  type        = string
+  description = "Sonarr Mobile root folder path"
+  default     = "/storage/media/tv-mobile"
+}
+
+variable "mobile_quality_profile_name" {
+  type        = string
+  description = "Quality profile name synced by Recyclarr for Sonarr Mobile"
+  default     = "Mobile (x265)"
+}
+
+variable "sabnzbd_tv_mobile_category" {
+  type        = string
+  description = "SABnzbd category for TV Mobile"
+  default     = "tv-mobile"
+}
+

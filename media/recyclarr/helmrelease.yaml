@@ -33,8 +33,16 @@ spec:
     - secretRef:
         name: sonarr-secret
         optional: true
+    - prefix: MOBILE_
+      secretRef:
+        name: sonarr-mobile-secret
+        optional: true
     - secretRef:
         name: radarr-secret
+        optional: true
+    - prefix: MOBILE_
+      secretRef:
+        name: radarr-mobile-secret
         optional: true
     persistence:
       state:

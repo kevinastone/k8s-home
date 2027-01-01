@@ -86,3 +86,52 @@ sonarr:
       assign_scores_to:
       - name: Mobile (x265)
         score: 2500
+
+  sonarr-mobile:
+    base_url: http://sonarr-mobile:8989
+    api_key: !env_var MOBILE_SONARR__AUTH__APIKEY
+    delete_old_custom_formats: true
+
+    media_management:
+      propers_and_repacks: do_not_prefer
+
+    media_naming:
+      series: default
+      season: default
+      episodes:
+        rename: true
+        standard: default
+        daily: default
+        anime: default
+
+    quality_definition:
+      type: series
+
+    quality_profiles:
+    - trash_id: 9d142234e45d6143785ac55f5a9e8dc9 # WEB-1080p (Alternative)
+      name: Mobile (x265)
+      reset_unmatched_scores:
+        enabled: true
+      upgrade:
+        allowed: true
+        until_quality: 1080p (Combined)
+      qualities:
+      - name: 1080p (Combined)
+        qualities:
+        - WEBDL-1080p
+        - WEBRip-1080p
+        - Bluray-1080p
+      - name: 720p (Combined)
+        qualities:
+        - WEBDL-720p
+        - WEBRip-720p
+        - Bluray-720p
+      - name: HDTV-1080p
+      - name: HDTV-720p
+
+    custom_formats:
+    - trash_ids:
+      - 47435ece6b99a0b477caf360e79ba0bb # x265 (HD)
+      assign_scores_to:
+      - name: Mobile (x265)
+        score: 2500

@@ -93,6 +93,15 @@ resource "prowlarr_application_radarr" "radarr" {
   sync_categories = [2000, 2010, 2020, 2030, 2040, 2045, 2050, 2060]
 }
 
+resource "prowlarr_application_radarr" "radarr_mobile" {
+  name            = "Radarr Mobile"
+  sync_level      = "fullSync"
+  base_url        = var.radarr_mobile_url
+  prowlarr_url    = var.prowlarr_url
+  api_key         = var.radarr_mobile_api_key
+  sync_categories = [2000, 2010, 2020, 2030, 2040, 2050, 2060]
+}
+
 resource "prowlarr_application_sonarr" "sonarr" {
   name            = "Sonarr"
   sync_level      = "fullSync"
@@ -100,6 +109,15 @@ resource "prowlarr_application_sonarr" "sonarr" {
   prowlarr_url    = var.prowlarr_url
   api_key         = var.sonarr_api_key
   sync_categories = [5000, 5020, 5030, 5040, 5045]
+}
+
+resource "prowlarr_application_sonarr" "sonarr_mobile" {
+  name            = "Sonarr Mobile"
+  sync_level      = "fullSync"
+  base_url        = var.sonarr_mobile_url
+  prowlarr_url    = var.prowlarr_url
+  api_key         = var.sonarr_mobile_api_key
+  sync_categories = [5000, 5020, 5030, 5040]
 }
 
 
