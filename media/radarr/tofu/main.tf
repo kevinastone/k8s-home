@@ -61,6 +61,11 @@ data "radarr_quality_profile" "mobile" {
   name     = var.mobile_quality_profile_name
 }
 
+resource "radarr_import_list_config" "mobile" {
+  provider   = radarr.mobile
+  sync_level = "removeAndDelete"
+}
+
 resource "radarr_import_list_radarr" "mobile" {
   provider             = radarr.mobile
   name                 = "Radarr (mobile)"
