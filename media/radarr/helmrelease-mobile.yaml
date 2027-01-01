@@ -19,7 +19,7 @@ spec:
           init-dirs:
             image:
               repository: ghcr.io/kevinastone/nix-containers/busybox
-              tag: 1.37.0@sha256:7451daf7a288a842ae395cb1e4ffd32e72a8dbc6e34e794c8ceee17bb5a6aaf7
+              tag: 1.37.0@sha256:fd98067b39583ecf75afd42add01e3f40c6e561803c45f7015051f2ddf99e68a
             command:
             - /bin/sh
             - -c
