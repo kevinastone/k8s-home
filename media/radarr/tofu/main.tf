@@ -2,6 +2,10 @@ resource "radarr_root_folder" "media" {
   path = var.root_folder_path
 }
 
+resource "radarr_root_folder" "movies" {
+  path = var.movies_root_folder_path
+}
+
 resource "radarr_download_client_config" "config" {
   check_for_finished_download_interval = 1
   enable_completed_download_handling   = true

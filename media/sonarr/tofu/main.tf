@@ -2,6 +2,10 @@ resource "sonarr_root_folder" "media" {
   path = var.root_folder_path
 }
 
+resource "sonarr_root_folder" "tv" {
+  path = var.tv_root_folder_path
+}
+
 resource "sonarr_download_client_config" "config" {
   enable_completed_download_handling = true
   auto_redownload_failed             = true

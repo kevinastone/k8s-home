@@ -12,8 +12,14 @@ variable "api_key" {
 
 variable "root_folder_path" {
   type        = string
-  description = "Sonarr root folder path"
+  description = "Legacy Sonarr root folder path (remove after migrating to /storage/media/tv)"
   default     = "/storage/media"
+}
+
+variable "tv_root_folder_path" {
+  type        = string
+  description = "Sonarr TV root folder path"
+  default     = "/storage/media/tv"
 }
 
 variable "sabnzbd_host" {

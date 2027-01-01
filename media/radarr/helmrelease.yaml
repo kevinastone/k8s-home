@@ -24,7 +24,7 @@ spec:
             - /bin/sh
             - -c
             args:
-            - mkdir -p /downloads/movies
+            - mkdir -p /downloads/movies /storage/media/movies
             securityContext:
               allowPrivilegeEscalation: false
               capabilities:

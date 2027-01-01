@@ -12,8 +12,14 @@ variable "api_key" {
 
 variable "root_folder_path" {
   type        = string
-  description = "Radarr root folder path"
+  description = "Legacy Radarr root folder path (remove after migrating to /storage/media/movies)"
   default     = "/storage/media"
+}
+
+variable "movies_root_folder_path" {
+  type        = string
+  description = "Radarr movies root folder path"
+  default     = "/storage/media/movies"
 }
 
 variable "sabnzbd_host" {
