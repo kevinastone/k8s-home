@@ -10,12 +10,6 @@ variable "api_key" {
   sensitive   = true
 }
 
-variable "root_folder_path" {
-  type        = string
-  description = "Legacy Sonarr root folder path (remove after migrating to /storage/media/tv)"
-  default     = "/storage/media"
-}
-
 variable "tv_root_folder_path" {
   type        = string
   description = "Sonarr TV root folder path"

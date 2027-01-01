@@ -1,7 +1,3 @@
-resource "radarr_root_folder" "media" {
-  path = var.root_folder_path
-}
-
 resource "radarr_root_folder" "movies" {
   path = var.movies_root_folder_path
 }

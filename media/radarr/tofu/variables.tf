@@ -10,12 +10,6 @@ variable "api_key" {
   sensitive   = true
 }
 
-variable "root_folder_path" {
-  type        = string
-  description = "Legacy Radarr root folder path (remove after migrating to /storage/media/movies)"
-  default     = "/storage/media"
-}
-
 variable "movies_root_folder_path" {
   type        = string
   description = "Radarr movies root folder path"
