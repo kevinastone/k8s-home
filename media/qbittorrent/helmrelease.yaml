@@ -23,7 +23,7 @@ spec:
           app:
             image:
               repository: ghcr.io/kevinastone/nix-containers/qbittorrent
-              tag: 5.3.1@sha256:a56f3df672faad8fbfa1ec5819bc5b69ee797235ec3df228ab9ef5f653de3a07
+              tag: 5.3.2@sha256:7f6e1b00751de2f5fcd9b766d00590de7bb8d8d9911be84a2c83011521604980
             env:
               UMASK: "022"
               QBT_TORRENTING_PORT:
