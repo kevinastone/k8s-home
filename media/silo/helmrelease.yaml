@@ -21,7 +21,7 @@ spec:
           app:
             image:
               repository: ghcr.io/kevinastone/nix-containers/silo-plugins
-              tag: 0.24.1@sha256:60897de7d2a8aa316a7f0c63f7414cc26f8547ec8de04a773e81948e944d9d9e
+              tag: 0.24.1@sha256:30b5cef36a0ee49c81862ac79b8f48a28ed21baad1e7cc28ba3840536d2bcd14
             env:
               MODE: integrated
               PORT: &port 8080
