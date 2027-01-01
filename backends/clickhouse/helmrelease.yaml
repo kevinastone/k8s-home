@@ -27,7 +27,7 @@ spec:
           main:
             image:
               repository: docker.io/clickhouse/clickhouse-server
-              tag: 26.11.36@sha256:a805b9d501764099c7d13087414a276bfb04e8f7c02889214772cfcb2893cdb0
+              tag: 26.11.37@sha256:847707b98ff9d71ea27e5b581c094d65e1ac23e89e4ff35f987d4e713a58c243
             env:
               CLICKHOUSE_ALWAYS_RUN_INITDB_SCRIPTS: "1"
               CLICKHOUSE_SKIP_USER_SETUP: "1"
