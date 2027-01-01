@@ -79,6 +79,39 @@ sonarr:
     quality_definition:
       type: series
       preferred_ratio: 0.2
+      qualities:
+      - name: WEBDL-1080p
+        min: 2
+        preferred: 12
+        max: 30
+      - name: WEBRip-1080p
+        min: 2
+        preferred: 12
+        max: 30
+      - name: Bluray-1080p
+        min: 2
+        preferred: 12
+        max: 30
+      - name: HDTV-1080p
+        min: 2
+        preferred: 12
+        max: 30
+      - name: WEBDL-720p
+        min: 1
+        preferred: 8
+        max: 20
+      - name: WEBRip-720p
+        min: 1
+        preferred: 8
+        max: 20
+      - name: Bluray-720p
+        min: 1
+        preferred: 8
+        max: 20
+      - name: HDTV-720p
+        min: 1
+        preferred: 8
+        max: 20
 
     quality_profiles:
     - trash_id: 9d142234e45d6143785ac55f5a9e8dc9 # WEB-1080p (Alternative)
@@ -108,3 +141,8 @@ sonarr:
       assign_scores_to:
       - name: Mobile (x265)
         score: 5000
+    - trash_ids:
+      - 9c11cd3f07101cdba90a2d81cf0e56b4 # LQ
+      assign_scores_to:
+      - name: Mobile (x265)
+        score: -500

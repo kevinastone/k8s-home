@@ -56,6 +56,31 @@ radarr:
     quality_definition:
       type: movie
       preferred_ratio: 0.2
+      qualities:
+      - name: WEBDL-1080p
+        min: 2
+        preferred: 20
+        max: 45
+      - name: WEBRip-1080p
+        min: 2
+        preferred: 20
+        max: 45
+      - name: Bluray-1080p
+        min: 2
+        preferred: 20
+        max: 45
+      - name: WEBDL-720p
+        min: 1
+        preferred: 10
+        max: 25
+      - name: WEBRip-720p
+        min: 1
+        preferred: 10
+        max: 25
+      - name: Bluray-720p
+        min: 1
+        preferred: 10
+        max: 25
 
     quality_profiles:
     - trash_id: e8c5acb741363a0dbda67d3978f4912f # WEB 1080p
@@ -83,3 +108,8 @@ radarr:
       assign_scores_to:
       - name: Mobile (x265)
         score: 5000
+    - trash_ids:
+      - 90a6f9a284dff5103f6346090e6280c8 # LQ
+      assign_scores_to:
+      - name: Mobile (x265)
+        score: -500
