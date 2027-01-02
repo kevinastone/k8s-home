@@ -97,7 +97,7 @@ spec:
           app:
             image:
               repository: python
-              tag: 3.13-alpine
+              tag: 3.13-alpine@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e
             command:
             - python3
             - /scripts/sync-mobile.py
