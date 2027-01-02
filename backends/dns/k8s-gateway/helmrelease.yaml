@@ -11,10 +11,12 @@ spec:
     kind: OCIRepository
     spec:
       interval: 12h
-      url: oci://codeberg.org/k8s-gateway/charts/k8s-gateway
+      url: oci://codefloe.com/k8s-gateway/charts/k8s-gateway
       ref:
         tag: 4.0.1
   values:
+    image:
+      repository: codefloe.com/k8s-gateway/k8s_gateway
     replicaCount: 2
 
     podDisruptionBudget:
