@@ -85,6 +85,49 @@ spec:
                 memory: 512Mi
               limits:
                 memory: 2Gi
+      sync:
+        type: cronjob
+        cronjob:
+          schedule: "*/10 * * * *"
+          concurrencyPolicy: Forbid
+          successfulJobsHistory: 1
+          failedJobsHistory: 3
+          ttlSecondsAfterFinished: 300
+        containers:
+          app:
+            image:
+              repository: python
+              tag: 3.13-alpine
+            command:
+            - python3
+            - /scripts/sync-mobile.py
+            env:
+              PYTHONUNBUFFERED: "1"
+              SYNC_TAG: mobile
+              QUALITY_PROFILE: Mobile (x265)
+              SONARR_URL: http://sonarr:8989
+              SONARR_MOBILE_URL: http://sonarr-mobile:8989
+              SONARR_MOBILE_ROOT: /storage/media/tv-mobile
+              SONARR_API_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: sonarr-secret
+                    key: api_key
+              SONARR_MOBILE_API_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: sonarr-mobile-secret
+                    key: api_key
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: {drop: ["ALL"]}
+            resources:
+              requests:
+                cpu: 10m
+                memory: 64Mi
+              limits:
+                memory: 128Mi
     defaultPodOptions:
       securityContext:
         seccompProfile:
@@ -103,27 +146,51 @@ spec:
     persistence:
       config:
         type: emptyDir
-        globalMounts:
-        - path: /config
+        advancedMounts:
+          main:
+            app:
+            - path: /config
       tmp:
         type: emptyDir
-        globalMounts:
-        - path: /tmp
+        advancedMounts:
+          main:
+            app:
+            - path: /tmp
       media:
         type: persistentVolumeClaim
         existingClaim: media-media
-        globalMounts:
-        - path: /storage/media
+        advancedMounts:
+          main:
+            init-dirs:
+            - path: /storage/media
+            app:
+            - path: /storage/media
       downloads:
         type: persistentVolumeClaim
         existingClaim: media-downloads
-        globalMounts:
-        - path: /downloads
-          subPath: sabnzbd
+        advancedMounts:
+          main:
+            init-dirs:
+            - path: /downloads
+              subPath: sabnzbd
+            app:
+            - path: /downloads
+              subPath: sabnzbd
       media-cover:
         type: persistentVolumeClaim
         storageClass: longhorn
         accessMode: ReadWriteOnce
         size: 2Gi
-        globalMounts:
-        - path: /config/MediaCover
+        advancedMounts:
+          main:
+            app:
+            - path: /config/MediaCover
+      sync-scripts:
+        type: configMap
+        name: sonarr-mobile-sync-scripts
+        defaultMode: 0555
+        advancedMounts:
+          sync:
+            app:
+            - path: /scripts
+              readOnly: true

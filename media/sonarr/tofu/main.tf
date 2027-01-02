@@ -53,22 +53,3 @@ resource "sonarr_download_client_sabnzbd" "mobile_sabnzbd" {
   tv_category                = var.sabnzbd_tv_mobile_category
   remove_completed_downloads = true
 }
-
-data "sonarr_quality_profile" "mobile" {
-  provider = sonarr.mobile
-  name     = var.mobile_quality_profile_name
-}
-
-resource "sonarr_import_list_sonarr" "mobile" {
-  provider             = sonarr.mobile
-  name                 = "Sonarr (mobile)"
-  enable_automatic_add = true
-  should_monitor       = "all"
-  series_type          = "standard"
-  season_folder        = true
-  root_folder_path     = sonarr_root_folder.tv_mobile.path
-  quality_profile_id   = data.sonarr_quality_profile.mobile.id
-  base_url             = var.sonarr_url
-  api_key              = var.api_key
-  tag_ids              = [sonarr_tag.mobile.id]
-}

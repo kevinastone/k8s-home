@@ -59,12 +59,6 @@ variable "mobile_root_folder_path" {
   default     = "/storage/media/tv-mobile"
 }
 
-variable "mobile_quality_profile_name" {
-  type        = string
-  description = "Quality profile name synced by Recyclarr for Sonarr Mobile"
-  default     = "Mobile (x265)"
-}
-
 variable "sabnzbd_tv_mobile_category" {
   type        = string
   description = "SABnzbd category for TV Mobile"

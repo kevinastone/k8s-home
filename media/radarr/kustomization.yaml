@@ -8,3 +8,10 @@ resources:
 - http-route.yaml
 - terraform.yaml
 - databases.yaml
+
+configMapGenerator:
+- name: radarr-mobile-sync-scripts
+  options:
+    disableNameSuffixHash: true
+  files:
+  - scripts/sync-mobile.py

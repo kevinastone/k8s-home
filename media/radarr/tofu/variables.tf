@@ -70,12 +70,6 @@ variable "mobile_root_folder_path" {
   default     = "/storage/media/movies-mobile"
 }
 
-variable "mobile_quality_profile_name" {
-  type        = string
-  description = "Quality profile name synced by Recyclarr for Radarr Mobile"
-  default     = "Mobile (x265)"
-}
-
 variable "sabnzbd_movie_mobile_category" {
   type        = string
   description = "SABnzbd category for Movies Mobile"

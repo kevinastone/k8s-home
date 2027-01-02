@@ -56,29 +56,4 @@ resource "radarr_download_client_sabnzbd" "mobile_sabnzbd" {
   remove_completed_downloads = true
 }
 
-data "radarr_quality_profile" "mobile" {
-  provider = radarr.mobile
-  name     = var.mobile_quality_profile_name
-}
-
-resource "radarr_import_list_config" "mobile" {
-  provider   = radarr.mobile
-  sync_level = "removeAndDelete"
-}
-
-resource "radarr_import_list_radarr" "mobile" {
-  provider             = radarr.mobile
-  name                 = "Radarr (mobile)"
-  enabled              = true
-  enable_auto          = true
-  search_on_add        = true
-  root_folder_path     = radarr_root_folder.movies_mobile.path
-  monitor              = "movieOnly"
-  minimum_availability = "released"
-  quality_profile_id   = data.radarr_quality_profile.mobile.id
-  base_url             = var.radarr_url
-  api_key              = var.api_key
-  tag_ids              = [radarr_tag.mobile.id]
-}
-
 
