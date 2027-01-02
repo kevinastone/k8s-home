@@ -74,6 +74,14 @@ def find_tag_id(client: SonarrClient, label: str) -> int | None:
     return None
 
 
+def ensure_tag_id(client: SonarrClient, label: str) -> int:
+    tag_id = find_tag_id(client, label)
+    if tag_id is not None:
+        return tag_id
+    created = client.post("/api/v3/tag", {"label": label.lower()})
+    return int(created["id"])
+
+
 def find_quality_profile_id(client: SonarrClient, name: str) -> int | None:
     for profile in client.get("/api/v3/qualityprofile"):
         if profile.get("name") == name:
@@ -102,6 +110,7 @@ def main() -> int:
         "sonarr-mobile",
     )
     tag_label = os.environ.get("SYNC_TAG", "mobile")
+    managed_tag_label = os.environ.get("MANAGED_TAG", "synced")
     quality_profile_name = os.environ.get("QUALITY_PROFILE", "Mobile (x265)")
     root_folder = os.environ.get("SONARR_MOBILE_ROOT", "/storage/media/tv-mobile")
 
@@ -117,6 +126,8 @@ def main() -> int:
         )
         return 0
 
+    managed_tag_id = ensure_tag_id(mobile, managed_tag_label)
+
     primary_all = primary.get("/api/v3/series")
     primary_tagged = {
         s["tvdbId"]: s
@@ -130,11 +141,11 @@ def main() -> int:
         f"[sonarr] primary tagged={len(primary_tagged)}, mobile existing={len(mobile_by_tvdb)}"
     )
 
-    # Delete series no longer tagged in primary
+    # Only delete synced (managed) series no longer tagged in primary; leave manually-added mobile-only series untouched
     for tvdb_id, mob in mobile_by_tvdb.items():
-        if tvdb_id not in primary_tagged:
+        if tvdb_id not in primary_tagged and managed_tag_id in (mob.get("tags") or []):
             print(
-                f"[sonarr] deleting untagged series '{mob['title']}' (id={mob['id']}, tvdb={tvdb_id})"
+                f"[sonarr] deleting untagged synced series '{mob['title']}' (id={mob['id']}, tvdb={tvdb_id})"
             )
             mobile.delete(
                 f"/api/v3/series/{mob['id']}",
@@ -164,6 +175,7 @@ def main() -> int:
                 "seasonFolder": True,
                 "seriesType": prim.get("seriesType", "standard"),
                 "monitored": bool(prim.get("monitored", True)),
+                "tags": [managed_tag_id],
                 "seasons": [
                     {
                         "seasonNumber": s["seasonNumber"],
@@ -179,6 +191,11 @@ def main() -> int:
             mob = mobile.post("/api/v3/series", payload)
         else:
             needs_update = False
+            mob_tags = list(mob.get("tags") or [])
+            if managed_tag_id not in mob_tags:
+                mob_tags.append(managed_tag_id)
+                mob["tags"] = mob_tags
+                needs_update = True
             if bool(mob.get("monitored")) != bool(prim.get("monitored")):
                 mob["monitored"] = bool(prim.get("monitored"))
                 needs_update = True

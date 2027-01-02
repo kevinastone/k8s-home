@@ -73,6 +73,14 @@ def find_tag_id(client: RadarrClient, label: str) -> int | None:
     return None
 
 
+def ensure_tag_id(client: RadarrClient, label: str) -> int:
+    tag_id = find_tag_id(client, label)
+    if tag_id is not None:
+        return tag_id
+    created = client.post("/api/v3/tag", {"label": label.lower()})
+    return int(created["id"])
+
+
 def find_quality_profile_id(client: RadarrClient, name: str) -> int | None:
     for profile in client.get("/api/v3/qualityprofile"):
         if profile.get("name") == name:
@@ -90,6 +98,7 @@ def main() -> int:
         "radarr-mobile",
     )
     tag_label = os.environ.get("SYNC_TAG", "mobile")
+    managed_tag_label = os.environ.get("MANAGED_TAG", "synced")
     quality_profile_name = os.environ.get("QUALITY_PROFILE", "Mobile (x265)")
     root_folder = os.environ.get("RADARR_MOBILE_ROOT", "/storage/media/movies-mobile")
 
@@ -105,6 +114,8 @@ def main() -> int:
         )
         return 0
 
+    managed_tag_id = ensure_tag_id(mobile, managed_tag_label)
+
     primary_all = primary.get("/api/v3/movie")
     primary_tagged = {
         m["tmdbId"]: m
@@ -118,11 +129,11 @@ def main() -> int:
         f"[radarr] primary tagged={len(primary_tagged)}, mobile existing={len(mobile_by_tmdb)}"
     )
 
-    # Delete movies no longer tagged in primary
+    # Only delete synced (managed) movies no longer tagged in primary; leave manually-added mobile-only movies untouched
     for tmdb_id, mob in mobile_by_tmdb.items():
-        if tmdb_id not in primary_tagged:
+        if tmdb_id not in primary_tagged and managed_tag_id in (mob.get("tags") or []):
             print(
-                f"[radarr] deleting untagged movie '{mob['title']}' (id={mob['id']}, tmdb={tmdb_id})"
+                f"[radarr] deleting untagged synced movie '{mob['title']}' (id={mob['id']}, tmdb={tmdb_id})"
             )
             mobile.delete(
                 f"/api/v3/movie/{mob['id']}",
@@ -142,24 +153,35 @@ def main() -> int:
                 "qualityProfileId": profile_id,
                 "rootFolderPath": root_folder,
                 "monitored": desired_monitored,
+                "tags": [managed_tag_id],
                 "minimumAvailability": prim.get("minimumAvailability", "released"),
                 "addOptions": {
                     "searchForMovie": desired_monitored,
                 },
             }
             mobile.post("/api/v3/movie", payload)
-        elif bool(mob.get("monitored")) != desired_monitored:
-            print(
-                f"[radarr] updating monitored={desired_monitored} for '{mob['title']}'"
-            )
-            mob["monitored"] = desired_monitored
-            mobile.put(f"/api/v3/movie/{mob['id']}", mob)
-            if desired_monitored and not mob.get("hasFile", False):
-                print(f"[radarr] triggering MoviesSearch for '{mob['title']}'")
-                mobile.post(
-                    "/api/v3/command",
-                    {"name": "MoviesSearch", "movieIds": [mob["id"]]},
+        else:
+            needs_update = False
+            monitored_changed = bool(mob.get("monitored")) != desired_monitored
+            if monitored_changed:
+                mob["monitored"] = desired_monitored
+                needs_update = True
+            mob_tags = list(mob.get("tags") or [])
+            if managed_tag_id not in mob_tags:
+                mob_tags.append(managed_tag_id)
+                mob["tags"] = mob_tags
+                needs_update = True
+            if needs_update:
+                print(
+                    f"[radarr] updating movie '{mob['title']}' (monitored={desired_monitored})"
                 )
+                mobile.put(f"/api/v3/movie/{mob['id']}", mob)
+                if monitored_changed and desired_monitored and not mob.get("hasFile", False):
+                    print(f"[radarr] triggering MoviesSearch for '{mob['title']}'")
+                    mobile.post(
+                        "/api/v3/command",
+                        {"name": "MoviesSearch", "movieIds": [mob["id"]]},
+                    )
 
     return 0
 
